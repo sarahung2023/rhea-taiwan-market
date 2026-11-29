@@ -330,8 +330,108 @@ def collect_official_flow(data_dir,day):
 
 
 
-# Targeted issuer fallback for the five repeatedly delayed funds.
-ISSUER_CODES={'00980A':'nomura','00985A':'nomura','00999A':'nomura','00984A':'allianz','00993A':'allianz'}
+# Taishin's publication date is T+1; NAV_DATE is the actual holding date.
+# Never infer the latter from the requested URL or the publication date.
+def parse_taishin_pcf(page,code,day):
+    from html.parser import HTMLParser
+    class PCF(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.nav=[]
+            self.headings=[]
+            self.heading=None
+            self.rows=[]
+            self.row=None
+            self.cell=None
+        def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            if tag=='input' and a.get('id','').upper()=='NAV_DATE':
+                self.nav.append(a.get('value',''))
+            elif tag in ('h1','h2','h3','h4','h5'):
+                self.heading=[]
+            elif tag=='tr':
+                self.row=[]
+            elif tag in ('td','th') and self.row is not None:
+                self.cell=[]
+        def handle_data(self,s):
+            if self.heading is not None:self.heading.append(s)
+            if self.cell is not None:self.cell.append(s)
+        def handle_endtag(self,tag):
+            if tag in ('h1','h2','h3','h4','h5') and self.heading is not None:
+                self.headings.append(''.join(self.heading))
+                self.heading=None
+            elif tag in ('td','th') and self.cell is not None and self.row is not None:
+                self.row.append(' '.join(''.join(self.cell).split()))
+                self.cell=None
+            elif tag=='tr' and self.row is not None:
+                self.rows.append(self.row)
+                self.row=None
+                self.cell=None
+    p=PCF()
+    p.feed(page)
+    p.close()
+    if not any(re.search(r'\(\s*'+re.escape(code)+r'\s*\)',h) for h in p.headings):
+        raise ValueError('Taishin fund identity missing')
+    dates=set()
+    for raw in p.nav:
+        m=re.match(r'^\s*(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:\s|T|$)',raw)
+        if not m:raise ValueError('invalid Taishin NAV_DATE')
+        dates.add(date(*map(int,m.groups())).isoformat())
+    if dates!={day}:raise ValueError('Taishin holding date '+str(sorted(dates)))
+    labels={'基金淨資產價值(元)':'scale','已發行受益權單位總數':'units',
+            '每受益權單位淨資產價值(元)':'nav_per_unit'}
+    def num(s):
+        v=float(s.replace('TWD','').replace(',','').replace('%','').strip())
+        if not math.isfinite(v):raise ValueError('invalid Taishin number')
+        return v
+    meta={}
+    rows=[]
+    total=None
+    in_stock=False
+    header_count=0
+    for r in p.rows:
+        if not r:continue
+        label=r[0].replace('（','(').replace('）',')')
+        if label in labels:
+            if len(r)!=2:raise ValueError('Taishin metadata format')
+            key=labels[label]
+            val=num(r[1])
+            if key in meta and meta[key]!=val:raise ValueError('conflicting Taishin metadata')
+            meta[key]=val
+        if r[:4]==['代號','名稱','股數','持股權重']:
+            in_stock=True
+            header_count+=1
+            continue
+        if not in_stock:continue
+        if '股票合計' in label:
+            total=num(r[-1])
+            in_stock=False
+            continue
+        if len(r)!=4:raise ValueError('Taishin stock table row format')
+        ticker,name,qty,weight=r
+        if not re.fullmatch(r'[0-9A-Z][0-9A-Z.]{0,15}(?:\s+[A-Z]{2})?',ticker):
+            raise ValueError('invalid Taishin ticker')
+        if ticker.endswith(' TT'):ticker=ticker[:-3].strip()
+        q=num(qty)
+        w=num(weight)
+        if q<0 or int(q)!=q or not 0<=w<=100 or not name:
+            raise ValueError('invalid Taishin stock row')
+        rows.append({'code':ticker,'name':name,'shares':int(q),'weight':w})
+    if header_count!=1 or total is None or in_stock or len(rows)<10:
+        raise ValueError('Taishin stock table incomplete')
+    if len({r['code'] for r in rows})!=len(rows) or not 0<total<=100.1 or abs(sum(r['weight'] for r in rows)-total)>.1:
+        raise ValueError('Taishin stock weight/duplicate check')
+    if set(meta)!=set(labels.values()) or not all(positive(v) for v in meta.values()) or int(meta['units'])!=meta['units']:
+        raise ValueError('Taishin invalid units/NAV/scale')
+    if abs(meta['units']*meta['nav_per_unit']-meta['scale'])/meta['scale']>.01:
+        raise ValueError('Taishin NAV mismatch')
+    meta['units']=int(meta['units'])
+    result={'status':'ok','data_date':day,'holdings':rows,'meta':meta}
+    holdings(result)
+    return result
+
+# Targeted issuer fallback; extend only after exact-date official-source validation.
+ISSUER_CODES={'00980A':'nomura','00985A':'nomura','00999A':'nomura','00984A':'allianz','00993A':'allianz','00416A':'taishin','00987A':'taishin'}
 
 def issuer_snapshots(day,next_day,codes):
     import http.cookiejar
@@ -406,6 +506,28 @@ def issuer_snapshots(day,next_day,codes):
                 except Exception as exc:errors[code]=str(exc)[:100]
         except Exception as exc:
             for code in targets:errors[code]=str(exc)[:100]
+    for code in codes:
+        if ISSUER_CODES.get(code)!='taishin':continue
+        base='https://www.tsit.com.tw/ETF/Home/'
+        try:
+            op=session()
+            failures=[]
+            urls=[base+'Pcf/'+code+'?'+urlencode({'DataDate':q,'FundType':'ALL'}) for q in (next_day,day)]
+            urls.append(base+'ETFSeriesDetail/'+code)
+            for u in urls:
+                try:
+                    req=urllib.request.Request(u,headers={'User-Agent':'RHEA-public-observation/1.0','Accept':'text/html','Cache-Control':'no-cache'})
+                    with op.open(req,timeout=12) as res:
+                        raw=res.read(4_000_001)
+                        charset=res.headers.get_content_charset() or 'utf-8'
+                    if len(raw)>4_000_000:raise ValueError('issuer payload too large')
+                    result=parse_taishin_pcf(raw.decode(charset),code,day)
+                    found[code]={'data':result,'batch':day,'hash':hashlib.sha256(raw).hexdigest(),'source':u}
+                    break
+                except Exception as exc:
+                    failures.append(str(exc)[:100])
+            if code not in found:raise ValueError(' / '.join(failures))
+        except Exception as exc:errors[code]=str(exc)[:300]
     return found,errors
 
 def descriptive_snapshot(day,prev,snaps,live,observed_at):

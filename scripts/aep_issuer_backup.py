@@ -87,12 +87,14 @@ class Http:
         with self.op.open(req,timeout=12) as res:
             raw=res.read(limit+1)
             charset=res.headers.get_content_charset() or 'utf-8'
-        if len(raw)>limit:raise ValueError('issuer payload too large')
+        prefix=kind=='html_prefix'
+        if len(raw)>limit and not prefix:raise ValueError('issuer payload too large')
+        if prefix:raw=raw[:limit]
         # Auth tokens must not be persisted in public provenance.
-        self.trace.append({'url':url.split('?')[0],'sha256':hashlib.sha256(raw).hexdigest()})
+        self.trace.append({'url':url.split('?')[0],'sha256':hashlib.sha256(raw).hexdigest(),'prefix_only':prefix})
         if kind=='bytes':return raw
-        s=raw.decode(charset if kind=='html' else 'utf-8-sig')
-        if kind=='html':return s
+        s=raw.decode(charset if kind.startswith('html') else 'utf-8-sig',errors='replace' if prefix else 'strict')
+        if kind.startswith('html'):return s
         d=json.loads(s)
         return json.loads(d) if isinstance(d,str) else d
 
@@ -156,11 +158,18 @@ def issuer(h,code,day,next_day):
         page=Tables(h.get(base+'PCF',kind='html'))
         ids=json.loads(page.inputs['DataFundList']['data-content'])
         fid=mapped(ids,code,'sStockNo','sFundCode')
-        q=h.get(base+'GetPCF',body={'fundCode':fid,'date':f'{d.year-1911}/{d.month:02}/{d.day:02}','specificDate':True},headers={'Referer':base+'PCF'})
-        p=q['pcf'];a={r['PCFCode']:r['Amount'] for r in p}
-        if {exact_date(x['TranDate']) for x in p}!={day}:raise ValueError('PCF metadata date mismatch')
-        rows=fields(only([x['Details'] for x in q['asset'] if x['AssetCode']=='ST']),('DetailCode','DetailName','Share','NavRate'))
-        return validate(day,p[0]['TranDate'],rows,metadata(a['OUT_UNIT'],a['P_UNIT'],a['NAV']))
+        errors=[]
+        for qday,specific in ((day,True),(next_day,True),(next_day,False)):
+            try:
+                dt=date.fromisoformat(qday)
+                q=h.get(base+'GetPCF',body={'fundCode':fid,'date':f'{dt.year-1911}/{dt.month:02}/{dt.day:02}','specificDate':specific},headers={'Referer':base+'PCF'})
+                p=q['pcf'];a={r['PCFCode']:r['Amount'] for r in p}
+                if exact_date(p[0]['TranDate'])!=day:
+                    raise ValueError('PCF holding date '+str(p[0]['TranDate']))
+                rows=fields(only([x['Details'] for x in q['asset'] if x['AssetCode']=='ST']),('DetailCode','DetailName','Share','NavRate'))
+                return validate(day,p[0]['TranDate'],rows,metadata(a['OUT_UNIT'],a['P_UNIT'],a['NAV']))
+            except Exception as exc:errors.append(str(exc)[:100])
+        raise ValueError(' / '.join(errors))
     if kind=='capital':
         base='https://www.capitalfund.com.tw/CFWeb/api/etf/'
         fid=mapped(h.get(base+'items',body={})['data'],code,'stockNo','fundNo')
@@ -187,7 +196,13 @@ def issuer(h,code,day,next_day):
         b=h.get(base+'/basket')
         if exact_date(b['asOfDate'])!=day:raise ValueError('basket date '+str(b['asOfDate']))
         p=only([x for x in h.get(base+'/holdings',query={'date':b['asOfDate']})['domesticHoldings'] if x['holdingCategory']=='holdings-section-equity'])
-        return validate(day,p['asOfDate'],fields(p['holdings'],('holdingCode','holding','holdingShares','holdingPerc')),metadata(b['shares'],b['nav'],b['aum']))
+        entries=[]
+        for item in p['holdings']:
+            if not str(item.get('holdingCode') or '').strip():
+                if item.get('holdingShares') not in (None,'','-','—'):raise ValueError('uncoded equity quantity')
+                continue
+            entries.append(item)
+        return validate(day,p['asOfDate'],fields(entries,('holdingCode','holding','holdingShares','holdingPerc')),metadata(b['shares'],b['nav'],b['aum']))
     if kind=='esun':
         base='https://www.esunam.com/ETFAPI/'
         name='主動玉山關鍵科技'
@@ -202,7 +217,7 @@ def issuer(h,code,day,next_day):
     if kind=='firstsec':
         fid={'00408A':'183','00994A':'182'}[code]
         base='https://www.fsitc.com.tw/'
-        page=h.get(base+'FundDetail.aspx',query={'ID':fid},kind='html')
+        page=h.get(base+'FundDetail.aspx',query={'ID':fid},kind='html_prefix',limit=300_000)
         m=re.search(r'股票代號</td>\s*<td[^>]*>\s*([0-9A-Z]{6})',page)
         if not m or m[1]!=code:raise ValueError('fund identity mismatch')
         def call(method):
@@ -281,8 +296,11 @@ def collect(day,next_day,codes):
     from concurrent.futures import ThreadPoolExecutor
     found={};errors={}
     def one(code):
-        try:return code,fetch_one(code,day,next_day),None
-        except Exception as e:return code,None,str(e)[:250]
+        for attempt in range(2):
+            try:return code,fetch_one(code,day,next_day),None
+            except Exception as e:
+                err=str(e)[:250]
+                if attempt or not ('timed out' in err.lower() or 'HTTP Error 5' in err):return code,None,err
     with ThreadPoolExecutor(max_workers=5) as pool:
         for code,value,error in pool.map(one,[c for c in codes if c in ROUTES]):
             if error is not None:errors[code]=error

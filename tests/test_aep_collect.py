@@ -65,3 +65,43 @@ class AEPTests(unittest.TestCase):
             self.assertIn('00420A',row['added_vs_fixed'])
             self.assertTrue((root/'aep_scope_history'/(d+'.json')).exists())
             self.assertFalse((root/'aep_history').exists())
+
+class TaishinFallbackTests(unittest.TestCase):
+    def fixture(self,nav='2026/11/27 上午 12:00:00',code='00416A',total='90.0%',units='1,000,000',duplicate=False):
+        rows=''.join(f'<tr><td>{2330 if duplicate else 2330+i} TT</td><td>股票{i}</td><td>100,000</td><td>9.0%</td></tr>' for i in range(10))
+        return f'''<h4>台新臺灣中小主動式ETF基金 ({code})</h4>
+        <input id="PUB_DATE" value="2026-11-30"><input value="{nav}" id="NAV_DATE">
+        <table><tr><td>基金淨資產價值(元)</td><td>TWD 10,000,000</td></tr>
+        <tr><td>每受益權單位淨資產價值(元)</td><td>TWD 10.00</td></tr>
+        <tr><td>已發行受益權單位總數</td><td>{units}</td></tr></table>
+        <table><tr><th>期貨代號</th><th>期貨名稱</th><th>契約年月</th><th>口數</th><th>持股權重</th></tr>
+        <tr><td>TX</td><td>台指</td><td>202612</td><td>20</td><td>3%</td></tr></table>
+        <table><tr><th>代號</th><th>名稱</th><th>股數</th><th>持股權重</th></tr>
+        {rows}<tr><td colspan="3">股票合計</td><td>{total}</td></tr></table>'''
+    def test_exact_nav_date_not_publication_date(self):
+        s=a.parse_taishin_pcf(self.fixture(),'00416A','2026-11-27')
+        self.assertEqual(s['data_date'],'2026-11-27')
+        self.assertEqual(s['meta']['units'],1000000)
+        self.assertEqual(len(s['holdings']),10)
+        self.assertEqual(s['holdings'][0]['code'],'2330')
+        self.assertEqual(s['holdings'][0]['shares'],100000)
+        self.assertNotIn('TX',a.holdings(s))
+    def test_stale_wrong_fund_and_missing_nav_rejected(self):
+        for page in (self.fixture(nav='2026/11/26 上午 12:00:00'),
+                     self.fixture(nav='2026/11/30'),
+                     self.fixture(code='00987A'),
+                     self.fixture().replace('NAV_DATE','OTHER_DATE')):
+            with self.assertRaises(ValueError):
+                a.parse_taishin_pcf(page,'00416A','2026-11-27')
+    def test_bad_totals_duplicate_and_units_rejected(self):
+        for page in (self.fixture(total='99%'),self.fixture(duplicate=True),
+                     self.fixture(units='500,000'),
+                     self.fixture().replace('股票合計','其他')):
+            with self.assertRaises(ValueError):
+                a.parse_taishin_pcf(page,'00416A','2026-11-27')
+    def test_registered_without_cohort_change(self):
+        for code in ('00416A','00987A'):
+            self.assertEqual(a.ISSUER_CODES[code],'taishin')
+            self.assertIn(code,a.COHORT)
+        self.assertEqual(len(a.COHORT),25)
+

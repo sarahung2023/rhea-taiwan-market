@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/aep_collect.py'
+      - 'scripts/aep_issuer_backup.py'
       - 'aep_views.js'
       - 'index.html'
       - '.github/workflows/aep-validation.yml'
@@ -56,3 +57,30 @@ jobs:
           python scripts/publish.py
           test -s _site/data/aep.json
           grep -q aepHoldingsExtra _site/index.html
+
+      - name: Audit every new official fallback against exact-date historical snapshots
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import aep_collect as a
+          import aep_issuer_backup as b
+          import json
+          p=json.load(open('data/aep.json'))
+          day=p['market_date']
+          cal,_=a.fetch('data/trading_calendar.json')
+          next_day=a.adjacent(day,1,cal)
+          history,_=a.fetch('data/history/'+day+'.json')
+          got,errors=b.collect(day,next_day,b.ROUTES)
+          for code in sorted(b.ROUTES):
+              if code not in got:
+                  print('ISSUER_AUDIT',code,'WAIT',errors.get(code)); continue
+              x=got[code]['data']; y=history['etfs'].get(code,{})
+              try:
+                  assert y.get('status')=='ok' and y.get('data_date')==day,'reference stale'
+                  assert a.holdings(x)==a.holdings(y),'shares differ'
+                  assert x['meta']['units']==y['meta']['units'],'units differ'
+                  assert abs(x['meta']['nav_per_unit']-y['meta']['nav_per_unit'])<=0.00001,'NAV differs'
+                  assert abs(x['meta']['scale']-y['meta']['scale'])<=1,'scale differs'
+                  print('ISSUER_AUDIT',code,'MATCH',len(x['holdings']))
+              except Exception as e:
+                  print('ISSUER_AUDIT',code,'REVIEW',str(e))
+          PY

@@ -432,6 +432,8 @@ def parse_taishin_pcf(page,code,day):
 
 # Targeted issuer fallback; extend only after exact-date official-source validation.
 ISSUER_CODES={'00980A':'nomura','00985A':'nomura','00999A':'nomura','00984A':'allianz','00993A':'allianz','00416A':'taishin','00987A':'taishin'}
+import aep_issuer_backup as issuer_backup
+ISSUER_CODES.update({code:issuer_backup.ROUTES[code] for code in issuer_backup.ACTIVE_CODES})
 
 def issuer_snapshots(day,next_day,codes):
     import http.cookiejar
@@ -528,6 +530,9 @@ def issuer_snapshots(day,next_day,codes):
                     failures.append(str(exc)[:100])
             if code not in found:raise ValueError(' / '.join(failures))
         except Exception as exc:errors[code]=str(exc)[:300]
+    extra,extra_errors=issuer_backup.collect(day,next_day,[code for code in codes if code in issuer_backup.ACTIVE_CODES])
+    found.update(extra)
+    errors.update(extra_errors)
     return found,errors
 
 def descriptive_snapshot(day,prev,snaps,live,observed_at):
@@ -863,6 +868,7 @@ def run(data_dir):
         result['official_flow']=previous['official_flow']
         result['descriptive']=descriptive_snapshot(latest,prev,supplemental,live,now())
         result['descriptive']['issuer_errors']=issuer_errors
+        result['descriptive']['issuer_backup_coverage']={'enabled_codes':sorted(ISSUER_CODES),'diagnostic_only_codes':sorted(set(issuer_backup.ROUTES)-issuer_backup.ACTIVE_CODES),'fixed_expected':len(COHORT)}
         result['current_scope']=current_scope(data_dir,days,cal,supplemental,live,current_cohort,now())
         try:
             target_days=[latest]

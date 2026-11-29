@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-11-28T08:05:38+08:00",
+  "as_of_fetch": "2026-11-29T12:30:54+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -100,7 +100,7 @@
     },
     "TPEx_notice": {
       "source": "https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information",
-      "count_parsed": 19,
+      "count_parsed": 11,
       "rows": [
         {
           "code": "2221",
@@ -178,206 +178,12 @@
           "raw_date": "1151127",
           "market": "TPEx",
           "type": "notice"
-        },
-        {
-          "code": "3163",
-          "name": "波若威",
-          "raw_date": "1151126",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3259",
-          "name": "鑫創",
-          "raw_date": "1151126",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "4198",
-          "name": "欣大健康",
-          "raw_date": "1151126",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "4577",
-          "name": "達航科技",
-          "raw_date": "1151126",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "5013",
-          "name": "強新",
-          "raw_date": "1151126",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6690",
-          "name": "安碁資訊",
-          "raw_date": "1151126",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6697",
-          "name": "東捷資訊",
-          "raw_date": "1151126",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "7856",
-          "name": "漢測",
-          "raw_date": "1151126",
-          "market": "TPEx",
-          "type": "notice"
-        }
-      ],
-      "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
-    },
-    "TPEx_disposal": {
-      "source": "https://www.tpex.org.tw/openapi/v1/tpex_disposal_information",
-      "count_parsed": 19,
-      "rows": [
-        {
-          "code": "5013",
-          "name": "強新",
-          "raw_date": "1151127",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "3259",
-          "name": "鑫創",
-          "raw_date": "1151126",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "7856",
-          "name": "漢測",
-          "raw_date": "1151126",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "4577",
-          "name": "達航科技",
-          "raw_date": "1151125",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "6697",
-          "name": "東捷資訊",
-          "raw_date": "1151125",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "3287",
-          "name": "廣寰科",
-          "raw_date": "1151124",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "3693",
-          "name": "營邦",
-          "raw_date": "1151124",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "4716",
-          "name": "大立",
-          "raw_date": "1151124",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "1569",
-          "name": "濱川",
-          "raw_date": "1151123",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "3081",
-          "name": "聯亞",
-          "raw_date": "1151123",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "3162",
-          "name": "精確",
-          "raw_date": "1151123",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "3354",
-          "name": "律勝",
-          "raw_date": "1151123",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "3363",
-          "name": "上詮",
-          "raw_date": "1151123",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "7856",
-          "name": "漢測",
-          "raw_date": "1151123",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "8042",
-          "name": "金山電",
-          "raw_date": "1151123",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "4577",
-          "name": "達航科技",
-          "raw_date": "1151120",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "6538",
-          "name": "倉和",
-          "raw_date": "1151120",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "7584",
-          "name": "樂意",
-          "raw_date": "1151120",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "3491",
-          "name": "昇達科",
-          "raw_date": "1151118",
-          "market": "TPEx",
-          "type": "disposal"
         }
       ],
       "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
     }
   },
-  "errors": {}
+  "errors": {
+    "TPEx_disposal": "official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_disposal_information: HTTP Error 520: <none>"
+  }
 }

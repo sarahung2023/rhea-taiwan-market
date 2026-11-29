@@ -1,7 +1,7 @@
 {
   "version": "AEP-B25-v0.1-20261125",
   "state": "ok",
-  "checked_at": "2026-11-29T12:31:16+08:00",
+  "checked_at": "2026-11-29T12:52:01+08:00",
   "source": "https://github.com/nctuwanglin/active-etf",
   "cohort": [
     "00400A",
@@ -343,11 +343,11 @@
     "aep1": null,
     "research_only": true,
     "source_hash": "c65c3032c4a1f3a451a425e64bbe94a1af954d102089f1904051744a5ab5e8e7",
-    "checked_at": "2026-11-29T12:31:02+08:00"
+    "checked_at": "2026-11-29T12:51:52+08:00"
   },
   "descriptive": {
     "date": "2026-11-27",
-    "observed_at": "2026-11-29T12:31:16+08:00",
+    "observed_at": "2026-11-29T12:52:01+08:00",
     "n": 23,
     "expected": 25,
     "state": "partial",
@@ -731,6 +731,38 @@
     "issuer_errors": {
       "2026-11-27 00416A": "Taishin holding date [] / Taishin holding date [] / Taishin holding date ['2026-11-26']",
       "2026-11-27 00987A": "Taishin holding date [] / Taishin holding date [] / Taishin holding date ['2026-11-26']"
+    },
+    "issuer_backup_coverage": {
+      "enabled_codes": [
+        "00403A",
+        "00406A",
+        "00407A",
+        "00410A",
+        "00413A",
+        "00415A",
+        "00416A",
+        "00418A",
+        "00980A",
+        "00981A",
+        "00982A",
+        "00984A",
+        "00985A",
+        "00987A",
+        "00991A",
+        "00992A",
+        "00993A",
+        "00995A",
+        "00999A"
+      ],
+      "diagnostic_only_codes": [
+        "00400A",
+        "00401A",
+        "00404A",
+        "00405A",
+        "00408A",
+        "00994A"
+      ],
+      "fixed_expected": 25
     }
   },
   "current_scope": {
@@ -802,7 +834,7 @@
     "version": "AEP-STOCK-v2",
     "date": "2026-11-27",
     "previous_date": "2026-11-26",
-    "observed_at": "2026-11-29T12:31:16+08:00",
+    "observed_at": "2026-11-29T12:52:01+08:00",
     "n": 23,
     "expected": 25,
     "state": "partial",

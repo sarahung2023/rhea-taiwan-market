@@ -3,50 +3,25 @@
   "status": "ok",
   "days_observed": 5,
   "days_required": 5,
-  "latest_date": "2026-11-27",
+  "latest_date": "2026-11-30",
   "universe": "All TWSE and TPEx ordinary stocks with verified daily turnover >=5%, not top 150 by value",
   "turnover_definition": "Official traded shares divided by issued common shares",
-  "universe_count": 9843,
-  "cohort_count": 162,
-  "very_high_count": 60,
-  "high_density_pct": 1.65,
-  "matched": 161,
+  "universe_count": 9823,
+  "cohort_count": 176,
+  "very_high_count": 64,
+  "high_density_pct": 1.79,
+  "matched": 175,
   "eligible": 36,
-  "events": 11,
-  "fades": 29,
-  "continuations": 27,
-  "event_days": 4,
-  "event_pct": 6.83,
-  "fade_pct": 18.01,
-  "continuation_pct": 16.77,
+  "events": 10,
+  "fades": 28,
+  "continuations": 42,
+  "event_days": 3,
+  "event_pct": 5.71,
+  "fade_pct": 16.0,
+  "continuation_pct": 24.0,
   "previous_20day_event_pct": null,
   "baseline_ready": false,
   "days": [
-    {
-      "model_version": "high-turnover-v1-20261102",
-      "status": "ok",
-      "date": "2026-11-23",
-      "previous_date": "2026-11-20",
-      "universe_count": 1973,
-      "cohort_count": 17,
-      "very_high_count": 7,
-      "matched": 17,
-      "eligible": 3,
-      "events": 1,
-      "fades": 1,
-      "continuations": 3,
-      "event_pct": 5.88,
-      "fade_pct": 5.88,
-      "continuation_pct": 17.65,
-      "examples": [
-        {
-          "code": "7767",
-          "market": "TPEx",
-          "gap_pct": 1.27,
-          "intraday_pct": -9.46
-        }
-      ]
-    },
     {
       "model_version": "high-turnover-v1-20261102",
       "status": "ok",
@@ -181,6 +156,24 @@
           "intraday_pct": -2.31
         }
       ]
+    },
+    {
+      "model_version": "high-turnover-v1-20261102",
+      "status": "ok",
+      "date": "2026-11-30",
+      "previous_date": "2026-11-27",
+      "universe_count": 1953,
+      "cohort_count": 31,
+      "very_high_count": 11,
+      "matched": 31,
+      "eligible": 3,
+      "events": 0,
+      "fades": 0,
+      "continuations": 18,
+      "event_pct": 0.0,
+      "fade_pct": 0.0,
+      "continuation_pct": 58.06,
+      "examples": []
     }
   ],
   "note": "Five latest recorded sessions; missing or legacy selection days never backfilled. Price patterns cannot identify overnight traders or their volume."

@@ -1,16 +1,18 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-11-30T07:54:29+08:00",
-  "market_date": "2026-11-27",
+  "checked_at": "2026-11-30T17:52:29+08:00",
+  "market_date": "2026-11-30",
   "latest_date": "2026-11-27",
-  "state": "ok",
+  "state": "partial",
   "errors": [
-    "2026-11-23 OTC: OTC margin lots not available for date",
     "2026-11-24 TSE: unpriced lots",
     "2026-11-24 OTC: OTC margin lots not available for date",
     "2026-11-25 OTC: OTC margin lots not available for date",
     "2026-11-26 TSE: unpriced lots",
-    "2026-11-26 OTC: OTC margin lots not available for date"
+    "2026-11-26 OTC: OTC margin lots not available for date",
+    "2026-11-27 OTC: OTC quotes not available for date",
+    "2026-11-30 TSE: source date/status mismatch",
+    "2026-11-30 OTC: '2026-11-30'"
   ],
   "history_count": 7,
   "rows": [

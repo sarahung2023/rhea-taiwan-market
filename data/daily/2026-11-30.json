@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "coverage": {
-    "TWSE": 1086,
+    "TWSE": 1087,
     "TPEx": 876
   },
   "sectors": {
@@ -518,12 +518,12 @@
     "official-14": {
       "name": "建材營造",
       "type": "official",
-      "n": 86,
-      "basket_n": 86,
-      "avg": 0.404,
+      "n": 87,
+      "basket_n": 87,
+      "avg": 0.399,
       "up": 45,
-      "breadth": 52.3,
-      "amount_100m": 11.17,
+      "breadth": 51.7,
+      "amount_100m": 12.18,
       "leaders": [
         {
           "code": "2923",
@@ -837,6 +837,12 @@
         {
           "code": "2530",
           "name": "華建",
+          "pct": 0.0,
+          "market": "TWSE"
+        },
+        {
+          "code": "2543",
+          "name": "皇昌",
           "pct": 0.0,
           "market": "TWSE"
         },
@@ -2499,7 +2505,7 @@
       "avg": 4.83,
       "up": 189,
       "breadth": 90.0,
-      "amount_100m": 2717.48,
+      "amount_100m": 2731.78,
       "leaders": [
         {
           "code": "2413",
@@ -7963,7 +7969,7 @@
       "avg": 5.08,
       "up": 198,
       "breadth": 95.7,
-      "amount_100m": 4189.36,
+      "amount_100m": 4189.76,
       "leaders": [
         {
           "code": "3259",
@@ -10435,7 +10441,7 @@
       "avg": 4.899,
       "up": 102,
       "breadth": 87.9,
-      "amount_100m": 432.77,
+      "amount_100m": 438.34,
       "leaders": [
         {
           "code": "3149",
@@ -13455,7 +13461,7 @@
       "avg": 8.493,
       "up": 5,
       "breadth": 100.0,
-      "amount_100m": 748.12,
+      "amount_100m": 762.41,
       "leaders": [
         {
           "code": "2383",
@@ -13595,7 +13601,7 @@
       "avg": 7.775,
       "up": 5,
       "breadth": 100.0,
-      "amount_100m": 430.0,
+      "amount_100m": 430.09,
       "leaders": [
         {
           "code": "2408",
@@ -13665,7 +13671,7 @@
       "avg": 9.575,
       "up": 5,
       "breadth": 100.0,
-      "amount_100m": 55.71,
+      "amount_100m": 55.72,
       "leaders": [
         {
           "code": "3163",
@@ -14015,7 +14021,7 @@
       "avg": 8.389,
       "up": 5,
       "breadth": 100.0,
-      "amount_100m": 81.02,
+      "amount_100m": 81.08,
       "leaders": [
         {
           "code": "6488",
@@ -16227,6 +16233,9 @@
       },
       "2542": {
         "close": 37.75
+      },
+      "2543": {
+        "close": 25.7
       },
       "2545": {
         "close": 31.35
@@ -20871,20 +20880,364 @@
     }
   },
   "quote_sources": {
-    "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+    "TWSE": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
     "TPEx": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes"
   },
   "turnover_study": {
     "version": "high-turnover-v1-20261102",
-    "status": "insufficient",
+    "status": "ok",
     "coverage": {
-      "TWSE": 0.0,
+      "TWSE": 1.0,
       "TPEx": 1.0
     },
-    "universe_count": 1962,
-    "high_turnover_count": 22,
-    "very_high_count": 9,
-    "candidates": []
+    "universe_count": 1963,
+    "high_turnover_count": 49,
+    "very_high_count": 16,
+    "candidates": [
+      {
+        "market": "TWSE",
+        "code": "2468",
+        "close": 66.8,
+        "pct": 7.916,
+        "turnover_pct": 53.1894
+      },
+      {
+        "market": "TWSE",
+        "code": "2413",
+        "close": 59.4,
+        "pct": 10.0,
+        "turnover_pct": 38.8049
+      },
+      {
+        "market": "TPEx",
+        "code": "6925",
+        "close": 117.5,
+        "pct": 6.3348,
+        "turnover_pct": 37.8932
+      },
+      {
+        "market": "TWSE",
+        "code": "4916",
+        "close": 109.5,
+        "pct": 9.6096,
+        "turnover_pct": 31.1724
+      },
+      {
+        "market": "TWSE",
+        "code": "2471",
+        "close": 65.9,
+        "pct": 2.9688,
+        "turnover_pct": 30.6147
+      },
+      {
+        "market": "TPEx",
+        "code": "6148",
+        "close": 47.65,
+        "pct": 6.243,
+        "turnover_pct": 26.4404
+      },
+      {
+        "market": "TPEx",
+        "code": "6140",
+        "close": 31.65,
+        "pct": 4.9751,
+        "turnover_pct": 18.386
+      },
+      {
+        "market": "TPEx",
+        "code": "6199",
+        "close": 174.0,
+        "pct": 0.578,
+        "turnover_pct": 16.6744
+      },
+      {
+        "market": "TPEx",
+        "code": "6274",
+        "close": 800.0,
+        "pct": 5.4018,
+        "turnover_pct": 15.9522
+      },
+      {
+        "market": "TWSE",
+        "code": "3701",
+        "close": 63.9,
+        "pct": 9.9828,
+        "turnover_pct": 13.5191
+      },
+      {
+        "market": "TWSE",
+        "code": "2355",
+        "close": 65.1,
+        "pct": 9.9662,
+        "turnover_pct": 12.6245
+      },
+      {
+        "market": "TPEx",
+        "code": "7767",
+        "close": 59.0,
+        "pct": 1.7241,
+        "turnover_pct": 12.0097
+      },
+      {
+        "market": "TWSE",
+        "code": "5871",
+        "close": 98.5,
+        "pct": -1.2036,
+        "turnover_pct": 11.704
+      },
+      {
+        "market": "TPEx",
+        "code": "6190",
+        "close": 73.6,
+        "pct": 8.2353,
+        "turnover_pct": 11.6707
+      },
+      {
+        "market": "TPEx",
+        "code": "6538",
+        "close": 207.5,
+        "pct": 4.798,
+        "turnover_pct": 11.6024
+      },
+      {
+        "market": "TPEx",
+        "code": "3221",
+        "close": 39.6,
+        "pct": 10.0,
+        "turnover_pct": 10.5052
+      },
+      {
+        "market": "TPEx",
+        "code": "3441",
+        "close": 166.0,
+        "pct": 9.9338,
+        "turnover_pct": 9.9748
+      },
+      {
+        "market": "TWSE",
+        "code": "6672",
+        "close": 424.0,
+        "pct": 8.9974,
+        "turnover_pct": 9.437
+      },
+      {
+        "market": "TWSE",
+        "code": "6152",
+        "close": 17.4,
+        "pct": 4.5045,
+        "turnover_pct": 9.2113
+      },
+      {
+        "market": "TWSE",
+        "code": "6285",
+        "close": 216.0,
+        "pct": 7.4627,
+        "turnover_pct": 8.8846
+      },
+      {
+        "market": "TPEx",
+        "code": "8069",
+        "close": 128.5,
+        "pct": 3.2129,
+        "turnover_pct": 8.7297
+      },
+      {
+        "market": "TWSE",
+        "code": "7765",
+        "close": 308.0,
+        "pct": 5.6604,
+        "turnover_pct": 8.0032
+      },
+      {
+        "market": "TWSE",
+        "code": "3533",
+        "close": 1575.0,
+        "pct": 0.9615,
+        "turnover_pct": 7.9804
+      },
+      {
+        "market": "TWSE",
+        "code": "3715",
+        "close": 153.0,
+        "pct": 9.6774,
+        "turnover_pct": 7.9366
+      },
+      {
+        "market": "TPEx",
+        "code": "1815",
+        "close": 113.5,
+        "pct": 9.6618,
+        "turnover_pct": 7.8857
+      },
+      {
+        "market": "TWSE",
+        "code": "2465",
+        "close": 121.0,
+        "pct": 10.0,
+        "turnover_pct": 7.631
+      },
+      {
+        "market": "TPEx",
+        "code": "5457",
+        "close": 31.65,
+        "pct": 5.1495,
+        "turnover_pct": 7.4962
+      },
+      {
+        "market": "TWSE",
+        "code": "2316",
+        "close": 128.5,
+        "pct": 4.898,
+        "turnover_pct": 7.4167
+      },
+      {
+        "market": "TWSE",
+        "code": "3026",
+        "close": 388.0,
+        "pct": 9.915,
+        "turnover_pct": 7.4104
+      },
+      {
+        "market": "TWSE",
+        "code": "1802",
+        "close": 62.0,
+        "pct": 9.9291,
+        "turnover_pct": 7.3968
+      },
+      {
+        "market": "TWSE",
+        "code": "8046",
+        "close": 747.0,
+        "pct": 4.7686,
+        "turnover_pct": 6.8676
+      },
+      {
+        "market": "TWSE",
+        "code": "3167",
+        "close": 644.0,
+        "pct": 9.1525,
+        "turnover_pct": 6.7983
+      },
+      {
+        "market": "TWSE",
+        "code": "6213",
+        "close": 447.0,
+        "pct": 7.4519,
+        "turnover_pct": 6.5728
+      },
+      {
+        "market": "TPEx",
+        "code": "3691",
+        "close": 125.0,
+        "pct": 9.6491,
+        "turnover_pct": 6.3917
+      },
+      {
+        "market": "TPEx",
+        "code": "3491",
+        "close": 1625.0,
+        "pct": 9.7973,
+        "turnover_pct": 6.3489
+      },
+      {
+        "market": "TWSE",
+        "code": "4977",
+        "close": 142.0,
+        "pct": 8.3969,
+        "turnover_pct": 6.2934
+      },
+      {
+        "market": "TPEx",
+        "code": "3105",
+        "close": 488.5,
+        "pct": 9.8988,
+        "turnover_pct": 6.27
+      },
+      {
+        "market": "TWSE",
+        "code": "6443",
+        "close": 27.45,
+        "pct": 6.8093,
+        "turnover_pct": 5.9897
+      },
+      {
+        "market": "TPEx",
+        "code": "6588",
+        "close": 74.0,
+        "pct": 9.9554,
+        "turnover_pct": 5.9608
+      },
+      {
+        "market": "TWSE",
+        "code": "3006",
+        "close": 202.5,
+        "pct": 9.7561,
+        "turnover_pct": 5.8961
+      },
+      {
+        "market": "TPEx",
+        "code": "3324",
+        "close": 872.0,
+        "pct": 8.8639,
+        "turnover_pct": 5.6555
+      },
+      {
+        "market": "TPEx",
+        "code": "3374",
+        "close": 362.5,
+        "pct": 9.6823,
+        "turnover_pct": 5.4939
+      },
+      {
+        "market": "TWSE",
+        "code": "7788",
+        "close": 233.5,
+        "pct": 5.8957,
+        "turnover_pct": 5.4275
+      },
+      {
+        "market": "TWSE",
+        "code": "6426",
+        "close": 262.0,
+        "pct": 9.8532,
+        "turnover_pct": 5.3938
+      },
+      {
+        "market": "TPEx",
+        "code": "5230",
+        "close": 32.2,
+        "pct": 9.8976,
+        "turnover_pct": 5.3632
+      },
+      {
+        "market": "TWSE",
+        "code": "3189",
+        "close": 579.0,
+        "pct": 9.6591,
+        "turnover_pct": 5.271
+      },
+      {
+        "market": "TPEx",
+        "code": "6517",
+        "close": 50.8,
+        "pct": -1.9305,
+        "turnover_pct": 5.2155
+      },
+      {
+        "market": "TWSE",
+        "code": "2484",
+        "close": 55.6,
+        "pct": 9.8814,
+        "turnover_pct": 5.2075
+      },
+      {
+        "market": "TPEx",
+        "code": "2221",
+        "close": 121.0,
+        "pct": 7.0796,
+        "turnover_pct": 5.1748
+      }
+    ]
   },
   "overnight_pair": {
     "model_version": "high-turnover-v1-20261102",

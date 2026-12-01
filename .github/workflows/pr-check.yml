@@ -16,3 +16,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Python syntax
         run: python -m compileall -q scripts
+      - name: Read-only official ETF source audit
+        if: github.head_ref == 'audit/aep-three-layer-261201'
+        run: python scripts/aep_foreign_audit.py

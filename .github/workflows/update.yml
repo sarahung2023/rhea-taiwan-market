@@ -21,6 +21,7 @@ on:
       - 'scripts/update.py'
       - 'scripts/publish.py'
       - 'scripts/check_freshness.py'
+      - 'scripts/official_fallback.py'
       - 'config/themes.json'
       - 'tests/**'
       - '.github/workflows/update.yml'

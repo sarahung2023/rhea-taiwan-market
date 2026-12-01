@@ -4,6 +4,7 @@ from datetime import datetime,date
 from decimal import Decimal, InvalidOperation
 import json, urllib.request, re, hashlib
 from credit_collect import save,read,stamp
+from official_fallback import verified
 VERSION='margin-split-v1'
 START='2026-11-19'
 TW='https://www.twse.com.tw/rwd/zh/'
@@ -75,18 +76,27 @@ def tse(day):
     y=day.replace('-','')
     mu=TW+'marginTrading/MI_MARGN?response=json&date='+y+'&selectType=ALL'
     qu=TW+'afterTrading/MI_INDEX?response=json&date='+y+'&type=ALLBUT0999'
-    m,mh=get(mu);validate(m,day)
-    den=next(r for r in table(m,['項目','買進']) if r[0]=='融資金額(仟元)')
-    amount=number(den[-1])*1000;prev=number(den[-2])*1000
-    if min(amount,prev)<=0:raise ValueError('invalid amount')
-    bal=unique((r[0],r[6]) for r in table(m,['代號','名稱']))
+    def balances(x):
+        validate(x,day)
+        den=next(r for r in table(x,['項目','買進']) if r[0]=='融資金額(仟元)')
+        amount=number(den[-1])*1000;prev=number(den[-2])*1000
+        if min(amount,prev)<=0:raise ValueError('invalid amount')
+        bal=unique((r[0],r[6]) for r in table(x,['代號','名稱']))
+        lots=int(number(next(r for r in table(x,['項目','買進']) if r[0]=='融資(交易單位)')[-1]))
+        if len(bal)<600 or sum(number(z) for z in bal.values())!=lots:raise ValueError('listed lot total mismatch')
+        return amount,prev,bal,lots
+    (amount,prev,bal,lots),mh,mu=verified(mu,get,balances)
     result={'balance_yuan':float(amount),'previous_balance_yuan':float(prev),'change_yuan':float(amount-prev),
             'sources':{mu:mh},'official_precision_yuan':1000}
     try:
-        q,qh=get(qu);validate(q,day)
-        prices=unique((r[0],(r[8],None)) for r in table(q,['證券代號','證券名稱','成交股數']))
+        def quotes(x):
+            validate(x,day)
+            prices=unique((r[0],(r[8],None)) for r in table(x,['證券代號','證券名稱','成交股數']))
+            if len(prices)<800:raise ValueError('listed quotes coverage insufficient')
+            return prices
+        prices,qh,qu=verified(qu,get,quotes)
         v=valuation(bal,prices,amount)
-        if v['financing_lots']!=int(number(next(r for r in table(m,['項目','買進']) if r[0]=='融資(交易單位)')[-1])):raise ValueError('listed lot total mismatch')
+        if v['financing_lots']!=lots:raise ValueError('listed lot total mismatch')
         result.update(v);result['sources'][qu]=qh
     except Exception as e:result.update(maintenance_pct=None,valuation_status='partial',valuation_error=str(e)[:180])
     return result

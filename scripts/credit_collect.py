@@ -1,7 +1,8 @@
 """TWSE dashboard all-market credit statistics; no private data, no trade signal."""
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-import json, math, re, urllib.request, urllib.parse
+import json, math, re, urllib.request, urllib.parse, hashlib
+from official_fallback import verified
 TWN=timezone(timedelta(hours=8))
 BASE='https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND'
 VERSION='TWSE-credit-all-v1'
@@ -34,14 +35,25 @@ def parse(payload, requested):
             vals[k]=v
         out[d]=vals
     return out
-def fetch(day):
-    url=url_for(day)
+def read_credit(url):
     req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json','Referer':'https://www.twse.com.tw/dashboard/zh/credit/margin.html','Cache-Control':'no-cache'})
     with urllib.request.urlopen(req,timeout=20) as r:
         if r.status!=200: raise ValueError('HTTP '+str(r.status))
         raw=r.read(1_000_001)
     if len(raw)>1_000_000: raise ValueError('oversize')
-    return parse(json.loads(raw.decode('utf-8-sig')),day)
+    return json.loads(raw.decode('utf-8-sig')),hashlib.sha256(raw).hexdigest()
+
+class CreditRows(dict):
+    pass
+
+def fetch(day):
+    def check(x):
+        rows=parse(x,day)
+        if day not in rows:raise ValueError('requested date not published')
+        return rows
+    rows,h,source=verified(url_for(day),read_credit,check)
+    out=CreditRows(rows);out.source=source;out.source_hash=h
+    return out
 def read(p):
     return json.loads(p.read_text(encoding='utf-8')) if p.exists() else []
 def save(p,obj):
@@ -105,7 +117,7 @@ def run(data):
             try:
                 records=fetch(target); observed=stamp()
                 for d,raw in sorted(records.items()):
-                    if d>=START: append(folder,d,raw,observed,url_for(target))
+                    if d>=START: append(folder,d,raw,observed,getattr(records,'source',url_for(target)))
                 ordered=sorted(records)
                 for prev,d in zip(ordered,ordered[1:]):
                     if d>=START: adj[d]=prev

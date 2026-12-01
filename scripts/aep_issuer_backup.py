@@ -152,6 +152,74 @@ def html_stocks(t,header,idx):
         result.append(row(*(r[i] for i in idx)))
     return result
 
+def workbook_rows(blob):
+    """Read issuer XLSX as data only; preserve actual column positions, never execute macros."""
+    import io,zipfile,xml.etree.ElementTree as E
+    ns='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        names=z.namelist()
+        if sum(i.file_size for i in z.infolist())>20_000_000:raise ValueError('xlsx inflated size')
+        shared=[]
+        if 'xl/sharedStrings.xml' in names:
+            shared=[''.join(t.text or '' for t in si.iter(ns+'t')) for si in E.fromstring(z.read('xl/sharedStrings.xml')).findall(ns+'si')]
+        sheets=[]
+        for name in sorted(n for n in names if re.fullmatch(r'xl/worksheets/sheet\d+\.xml',n)):
+            rows=[]
+            for r in E.fromstring(z.read(name)).iter(ns+'row'):
+                cells=[]
+                for c in r.findall(ns+'c'):
+                    m=re.fullmatch(r'([A-Z]+)\d+',c.get('r',''))
+                    if not m:raise ValueError('cell coordinate')
+                    pos=0
+                    for x in m[1]:pos=pos*26+ord(x)-64
+                    if pos>100:raise ValueError('unexpected xlsx column')
+                    while len(cells)<pos:cells.append('')
+                    v=c.findtext(ns+'v',default='')
+                    if c.get('t')=='s':v=shared[int(v)]
+                    elif c.get('t')=='inlineStr':v=''.join(t.text or '' for t in c.iter(ns+'t'))
+                    cells[pos-1]=v
+                rows.append(cells)
+            sheets.append(rows)
+    return sheets
+
+def jpm_pcf(sheets,day,next_day):
+    stock_title='基金資產 - 股票 ('+day+')'
+    ann_title='現金申購買回清單公告 ('+next_day+')'
+    def has(rows,title):
+        return any(str(v).strip()==title for r in rows[:8] for v in r)
+    s=only([r for r in sheets if has(r,stock_title)])
+    p=only([r for r in sheets if has(r,ann_title)])
+    hdr=only([i for i,r in enumerate(s) if all(k in [str(v).strip() for v in r] for k in ('股票代碼','股票名稱','股數','權重(%)'))])
+    cols=[str(v).strip() for v in s[hdr]]
+    ids=[cols.index(k) for k in ('股票代碼','股票名稱','股數','權重(%)')]
+    rows=[]
+    for r in s[hdr+1:]:
+        if len(r)<=max(ids) or not re.fullmatch(r'[0-9A-Z]{4,6}',str(r[ids[0]]).strip()):continue
+        rows.append(row(*(r[i] for i in ids)))
+    def pick(label):
+        prefix=day.replace('-','/')+' '+label
+        return only([r[i+1] for r in p for i,x in enumerate(r[:-1]) if str(x).strip()==prefix])
+    return validate(day,day,rows,metadata(pick('已發行受益權單位總數'),pick('每受益權單位淨資產價值(元)'),pick('基金淨資產價值(元)')))
+
+def firstsec_pcf(stocks,pcf,fid,day,next_day):
+    s=[x for x in stocks if str(x.get('group'))=='1']
+    if not s or {exact_date(x['sdate']) for x in s}!={day} or any(str(x.get('fundid'))!=fid for x in s):
+        raise ValueError('holdings identity/date mismatch')
+    if not pcf or {exact_date(x['sdate']) for x in pcf}!={next_day} or any(str(x.get('fundid'))!=fid for x in pcf):
+        raise ValueError('PCF announcement identity/date mismatch')
+    # Two explicit dated settlement labels tie this next-day PCF to the holding day.
+    for suffix in ('每基數申購總價金差額(元)','每基數實際申購總價金(元)'):
+        only([x for x in pcf if str(x.get('A','')).strip()==day+' '+suffix])
+    def pick(k):return only([x['B'] for x in pcf if str(x['A']).strip().startswith(k)])
+    return validate(day,day,fields(s,('A','B','D','C')),metadata(pick('已發行受益權單位總數'),pick('每受益權單位淨資產價值'),pick('基金淨資產價值')))
+
+def ab_row(code,name,qty,weight):
+    q=number(qty)
+    # The API emits JSON floats e.g. 977305.9999999999 for an integer share.
+    # Repair only sub-microshare serialization noise, never actual fractional holdings.
+    if abs(q-round(q))>1e-6:raise ValueError('fractional AB shares')
+    return row(code,name,round(q),weight)
+
 def issuer(h,code,day,next_day):
     kind=ROUTES[code]
     d=date.fromisoformat(day)
@@ -205,7 +273,7 @@ def issuer(h,code,day,next_day):
                 if item.get('holdingShares') not in (None,'','-','—'):raise ValueError('uncoded equity quantity')
                 continue
             entries.append(item)
-        return validate(day,p['asOfDate'],fields(entries,('holdingCode','holding','holdingShares','holdingPerc')),metadata(b['shares'],b['nav'],b['aum']))
+        return validate(day,p['asOfDate'],[ab_row(x['holdingCode'],x['holding'],x['holdingShares'],x['holdingPerc']) for x in entries],metadata(b['shares'],b['nav'],b['aum']))
     if kind=='esun':
         base='https://www.esunam.com/ETFAPI/'
         name='主動玉山關鍵科技'
@@ -224,16 +292,9 @@ def issuer(h,code,day,next_day):
         m=re.search(r'股票代號</td>\s*<td[^>]*>\s*([0-9A-Z]{6})',page)
         if not m or m[1]!=code:raise ValueError('fund identity mismatch')
         def call(method):
-            q=h.get(base+'WebAPI.aspx/'+method,body={'pStrFundID':fid,'pStrDate':day},headers={'Referer':base+'FundDetail.aspx?ID='+fid})
+            q=h.get(base+'WebAPI.aspx/'+method,body={'pStrFundID':fid,'pStrDate':next_day},headers={'Referer':base+'FundDetail.aspx?ID='+fid,'Content-Type':'application/json; charset=utf-8'})
             return json.loads(q['d'])
-        s=[x for x in call('Get_hd') if str(x['group'])=='1']
-        if {exact_date(x['sdate']) for x in s}!={day} or any(str(x['fundid'])!=fid for x in s):
-            raise ValueError('holdings identity/date mismatch')
-        p=call('Get_BuySellA')
-        if not p or {exact_date(x.get('sdate')) for x in p}!={day} or any(str(x.get('fundid'))!=fid for x in p):
-            raise ValueError('metadata identity/date unavailable')
-        def pick(k):return only([x['B'] for x in p if str(x['A']).strip().startswith(k)])
-        return validate(day,day,fields(s,('A','B','D','C')),metadata(pick('已發行受益權單位總數'),pick('每受益權單位淨資產價值'),pick('基金淨資產價值')))
+        return firstsec_pcf(call('Get_hd'),call('Get_BuySellA'),fid,day,next_day)
     if kind=='sinopac':
         u='https://sitc.sinopac.com/SinopacEtfs/Etfs/SinglePcf/'+code
         t=Tables(h.get(u,kind='html'))
@@ -282,11 +343,9 @@ def issuer(h,code,day,next_day):
         # Do not introduce them into the exact raw-share research series.
         raise ValueError('only per-basket shares available; exact fund holdings not verified')
     if kind=='jpmorgan':
-        # Its Excel stock sheet is labelled by publication date, not independently
-        # established holding date. Do not infer NAV date from the requested URL.
         url='https://am.jpmorgan.com/FundsMarketingHandler/excel'
-        h.get(url,query={'type':'holding_pcf','cusip':isin(code),'country':'tw','role':'twetf','locale':'zh-TW','date':next_day},kind='bytes')
-        raise ValueError('Excel publication date is not an independently verified holding date')
+        raw=h.get(url,query={'type':'m12_pcf','cusip':isin(code),'country':'tw','role':'twetf','locale':'zh-TW','date':next_day},headers={'Referer':'https://am.jpmorgan.com/tw/zh/asset-management/twetf/'},kind='bytes')
+        return jpm_pcf(workbook_rows(raw),day,next_day)
     raise ValueError('unknown issuer')
 
 def fetch_one(code,day,next_day):

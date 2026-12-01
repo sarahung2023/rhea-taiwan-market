@@ -37,3 +37,20 @@ class BackupTests(unittest.TestCase):
             self.assertEqual(set(got),{'00403A'})
             self.assertEqual(errors,{'00995A':'timeout'})
 
+    def test_ab_float_noise_only(self):
+        self.assertEqual(b.ab_row('2890','stock',977305.9999999999,1)['shares'],977306)
+        with self.assertRaises(ValueError):b.ab_row('2890','stock',1.01,1)
+    def test_jpm_explicit_dates(self):
+        s=[['基金資產 - 股票 (2026-12-01)'],['股票代碼','股票名稱','股數','金額','權重(%)']]
+        s += [[str(2300+i),'stock','1000','10000','9'] for i in range(10)]
+        p=[['現金申購買回清單公告 (2026-12-02)'],['2026/12/01 已發行受益權單位總數','1000'],['2026/12/01 每受益權單位淨資產價值(元)','10'],['2026/12/01 基金淨資產價值(元)','10000']]
+        self.assertEqual(b.jpm_pcf([s,p],'2026-12-01','2026-12-02')['data_date'],'2026-12-01')
+        p[1][0]='2026/11/30 已發行受益權單位總數'
+        with self.assertRaises(ValueError):b.jpm_pcf([s,p],'2026-12-01','2026-12-02')
+    def test_firstsec_exact_previous_date(self):
+        s=[{'group':'1','fundid':'183','sdate':'2026-12-01','A':str(2300+i),'B':'stock','D':'1000','C':'9'} for i in range(10)]
+        labels=[('已發行受益權單位總數-台幣交易','1000'),('每受益權單位淨資產價值(元)-台幣交易','10'),('基金淨資產價值(元)','10000'),('2026-12-01 每基數申購總價金差額(元)','1'),('2026-12-01 每基數實際申購總價金(元)','1')]
+        p=[{'fundid':'183','sdate':'2026-12-02','A':a,'B':v} for a,v in labels]
+        self.assertEqual(b.firstsec_pcf(s,p,'183','2026-12-01','2026-12-02')['data_date'],'2026-12-01')
+        p[0]['sdate']='2026-12-01'
+        with self.assertRaises(ValueError):b.firstsec_pcf(s,p,'183','2026-12-01','2026-12-02')

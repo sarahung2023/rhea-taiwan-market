@@ -1,32 +1,12 @@
 {
   "version": "TWSE-credit-all-v1",
-  "checked_at": "2026-12-01T07:28:25+08:00",
-  "market_date": "2026-11-30",
-  "latest_date": "2026-11-30",
+  "checked_at": "2026-12-02T07:32:19+08:00",
+  "market_date": "2026-12-01",
+  "latest_date": "2026-12-01",
   "state": "ok",
   "errors": [],
-  "history_count": 8,
+  "history_count": 9,
   "rows": [
-    {
-      "date": "2026-11-24",
-      "observed_at": "2026-11-26T10:21:08+08:00",
-      "source": "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261125",
-      "revision_count": 1,
-      "crdAmt": 60706772260,
-      "keepRate": 172.39,
-      "belowAccNum": 192,
-      "callAccNum": 32,
-      "callAmt": 11929000,
-      "exeAccNum": 2,
-      "exeAmt": 10390550,
-      "marginAccNum": 41526,
-      "marginAccRate": 0.15,
-      "previous_date": "2026-11-23",
-      "marginAccChangePct": -32.51864731787379,
-      "belowAccChangePct": -92.82779230481883,
-      "callAccChangePct": -88.10408921933086,
-      "threshold_pct": 120
-    },
     {
       "date": "2026-11-25",
       "observed_at": "2026-11-26T10:21:08+08:00",
@@ -105,6 +85,26 @@
       "marginAccChangePct": 24.694376528117367,
       "belowAccChangePct": -21.487603305785118,
       "callAccChangePct": -57.14285714285714,
+      "threshold_pct": 120
+    },
+    {
+      "date": "2026-12-01",
+      "observed_at": "2026-12-02T07:32:20+08:00",
+      "source": "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261201",
+      "revision_count": 1,
+      "crdAmt": 108577292270,
+      "keepRate": 184.81,
+      "belowAccNum": 85,
+      "callAccNum": 10,
+      "callAmt": 2728700,
+      "exeAccNum": 10,
+      "exeAmt": 7190650,
+      "marginAccNum": 62910,
+      "marginAccRate": 0.23,
+      "previous_date": "2026-11-30",
+      "marginAccChangePct": 14.215686274509798,
+      "belowAccChangePct": -10.526315789473683,
+      "callAccChangePct": 66.66666666666667,
       "threshold_pct": 120
     }
   ]

@@ -9,7 +9,7 @@ for name in ('index.html','style.css','app.js','market_views.js','overnight_view
     shutil.copy2(ROOT/name,DEST/name)
 (DEST/'.nojekyll').write_text('',encoding='utf-8')
 d=(DEST/'data');d.mkdir()
-for name in ('dashboard.json','status.json','alerts.json','intraday.json','overnight_proxy.json','aep.json','credit.json','margin_split.json','foreign.json'):
+for name in ('dashboard.json','status.json','alerts.json','intraday.json','overnight_proxy.json','aep.json','credit.json','margin_split.json','foreign.json','freshness.json'):
     f=ROOT/'data'/name
     if f.exists():shutil.copy2(f,d/name)
 print('Static Pages export:', DEST)

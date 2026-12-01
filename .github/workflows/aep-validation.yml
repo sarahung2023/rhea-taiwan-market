@@ -68,7 +68,14 @@ jobs:
           day=p['market_date']
           cal,_=a.fetch('data/trading_calendar.json')
           next_day=a.adjacent(day,1,cal)
-          history,_=a.fetch('data/history/'+day+'.json')
+          try:
+              history,_=a.fetch('data/history/'+day+'.json')
+          except Exception as exc:
+              print('CURRENT_REFERENCE_UNAVAILABLE',day,str(exc),flush=True)
+              next_day=day
+              day=a.adjacent(day,-1,cal)
+              history,_=a.fetch('data/history/'+day+'.json')
+              print('HISTORICAL_REFERENCE_ONLY',day,flush=True)
           got,errors=b.collect(day,next_day,b.ROUTES)
           for code in sorted(b.ROUTES):
               if code not in got:

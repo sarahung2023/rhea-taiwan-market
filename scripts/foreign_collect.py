@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import date
 from credit_collect import read,save,stamp
 from margin_split_collect import get,number,iso_roc
+from official_fallback import verified
 from concurrent.futures import ThreadPoolExecutor
 TW='https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&type=day&dayDate='
 OT='https://www.tpex.org.tw/data/home/dayChart.json'
@@ -68,7 +69,7 @@ def run(data):
         out=[]
         for k,u,parser in [('TSE',TW+d.replace('-',''),parse_tw),('OTC_detail',DETAIL+d.replace('-','/')+'&response=json',parse_detail)]:
             try:
-                x,h=get(u);out.append((k,{**parser(x,d),'source':u,'source_hash':h},None))
+                v,h,source=verified(u,get,lambda x:parser(x,d));out.append((k,{**v,'source':source,'source_hash':h},None))
             except Exception as e:out.append((k,None,str(e)[:150]))
         return d,out
     todo=[d for d in targets if d==latest or not {'TSE','OTC_detail'}.issubset((read(folder/(d+'.json')) or [{'markets':{}}])[-1]['markets'])]

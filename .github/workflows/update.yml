@@ -20,15 +20,18 @@ on:
       - 'scripts/overnight_proxy.py'
       - 'scripts/update.py'
       - 'scripts/publish.py'
+      - 'scripts/check_freshness.py'
       - 'config/themes.json'
       - 'tests/**'
       - '.github/workflows/update.yml'
   schedule:
-    # UTC 08:17 / 11:17 / 23:17；台北時間工作日16:17、18:17、20:17、22:17及次日07:17。
+    # 台北時間工作日16:17、18:17、20:17、22:17及次日07:17。
     # GitHub排程可能延遲、遺漏；不是盤中即時報價。
     - cron: '17 8,10,12,14,23 * * 1-5'
     # Sunday UTC night is Monday Taipei morning; capture delayed Friday ETF disclosures.
     - cron: '17 23 * * 0'
+    # Independent earlier opportunity (Taipei Mon–Fri 06:07), stagger minute to reduce contention.
+    - cron: '7 22 * * 0-4'
   workflow_dispatch:
 permissions:
   contents: write
@@ -55,6 +58,9 @@ jobs:
         id: collect
         continue-on-error: true
         run: python scripts/update.py
+      - name: Check four-feed freshness and retry incomplete collectors once
+        continue-on-error: true
+        run: python scripts/check_freshness.py
       - name: Save verified history and audit status
         run: |
           git config user.name "github-actions[bot]"

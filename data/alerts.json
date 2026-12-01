@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-12-02T07:31:42+08:00",
+  "as_of_fetch": "2026-12-02T07:40:37+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -38,160 +38,6 @@
           "raw_date": "1151126",
           "market": "TWSE",
           "type": "disposal"
-        }
-      ],
-      "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
-    },
-    "TPEx_notice": {
-      "source": "https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information",
-      "count_parsed": 21,
-      "rows": [
-        {
-          "code": "3221",
-          "name": "台嘉碩",
-          "raw_date": "1151201",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3441",
-          "name": "聯一光",
-          "raw_date": "1151201",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3491",
-          "name": "昇達科",
-          "raw_date": "1151201",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3691",
-          "name": "碩禾",
-          "raw_date": "1151201",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "4198",
-          "name": "欣大健康",
-          "raw_date": "1151201",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6148",
-          "name": "驊宏資",
-          "raw_date": "1151201",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6199",
-          "name": "天品",
-          "raw_date": "1151201",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6925",
-          "name": "意藍",
-          "raw_date": "1151201",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "7717",
-          "name": "萊德光電-KY",
-          "raw_date": "1151201",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3105",
-          "name": "穩懋",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3221",
-          "name": "台嘉碩",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3259",
-          "name": "鑫創",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3441",
-          "name": "聯一光",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3491",
-          "name": "昇達科",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3624",
-          "name": "光頡",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3691",
-          "name": "碩禾",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "4198",
-          "name": "欣大健康",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "5351",
-          "name": "鈺創",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6190",
-          "name": "萬泰科",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "7734",
-          "name": "印能科技",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "7767",
-          "name": "仁大資訊",
-          "raw_date": "1151130",
-          "market": "TPEx",
-          "type": "notice"
         }
       ],
       "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
@@ -260,5 +106,7 @@
       "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
     }
   },
-  "errors": {}
+  "errors": {
+    "TPEx_notice": "official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information: HTTP Error 522: <none>"
+  }
 }

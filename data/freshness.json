@@ -1,0 +1,88 @@
+{
+  "version": "freshness-v1",
+  "checked_at": "2026-12-02T07:42:00+08:00",
+  "market_date": "2026-12-01",
+  "calendar_target": "2026-12-01",
+  "calendar_verified": true,
+  "date_match": true,
+  "retried": [
+    "aep",
+    "margin_split"
+  ],
+  "before": {
+    "aep": {
+      "date": "2026-12-01",
+      "source_market_date": "2026-12-01",
+      "complete": false,
+      "missing": [
+        "B25 PCF incomplete",
+        "stock coverage",
+        "3d stock window",
+        "5d stock window"
+      ],
+      "state": "ok"
+    },
+    "credit": {
+      "date": "2026-12-01",
+      "source_market_date": "2026-12-01",
+      "complete": true,
+      "missing": [],
+      "state": "ok"
+    },
+    "margin_split": {
+      "date": "2026-12-01",
+      "source_market_date": "2026-12-01",
+      "complete": false,
+      "missing": [
+        "TSE maintenance"
+      ],
+      "state": "partial"
+    },
+    "foreign": {
+      "date": "2026-12-01",
+      "source_market_date": "2026-12-01",
+      "complete": true,
+      "missing": [],
+      "state": "ok"
+    }
+  },
+  "feeds": {
+    "aep": {
+      "date": "2026-12-01",
+      "source_market_date": "2026-12-01",
+      "complete": false,
+      "missing": [
+        "B25 PCF incomplete",
+        "stock coverage",
+        "3d stock window",
+        "5d stock window"
+      ],
+      "state": "ok"
+    },
+    "credit": {
+      "date": "2026-12-01",
+      "source_market_date": "2026-12-01",
+      "complete": true,
+      "missing": [],
+      "state": "ok"
+    },
+    "margin_split": {
+      "date": "2026-12-01",
+      "source_market_date": "2026-12-01",
+      "complete": false,
+      "missing": [
+        "TSE maintenance"
+      ],
+      "state": "partial"
+    },
+    "foreign": {
+      "date": "2026-12-01",
+      "source_market_date": "2026-12-01",
+      "complete": true,
+      "missing": [],
+      "state": "ok"
+    }
+  },
+  "notes": [],
+  "complete": false
+}

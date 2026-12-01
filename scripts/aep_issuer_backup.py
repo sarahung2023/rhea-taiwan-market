@@ -24,7 +24,7 @@ ROUTES={
 }
 # 2026-11-29 live audit: exact 2026-11-27 raw shares, units, NAV and assets match.
 # Failed or ambiguous sources stay diagnostic-only until separately verified.
-ACTIVE_CODES=frozenset(["00403A","00406A","00407A","00410A","00413A","00415A","00418A","00981A","00982A","00991A","00992A","00995A"])
+ACTIVE_CODES=frozenset(["00403A","00406A","00407A","00410A","00413A","00415A","00418A","00981A","00982A","00991A","00992A","00995A","00408A","00994A"])
 TWN=timezone(timedelta(hours=8))
 
 def exact_date(value):

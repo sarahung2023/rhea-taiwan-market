@@ -16,3 +16,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Python syntax
         run: python -m compileall -q scripts
+      - name: Candidate issuer live audit
+        if: github.head_ref == 'fix/aep-issuer-date-261202'
+        run: python scripts/aep_candidate_audit.py

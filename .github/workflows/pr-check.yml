@@ -16,3 +16,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Python syntax
         run: python -m compileall -q scripts
+      - name: Isolated official source diagnostics
+        if: github.head_ref == 'audit/source-resilience-261202'
+        run: python scripts/source_resilience_audit.py

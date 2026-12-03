@@ -1,6 +1,6 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-12-03T20:56:09+08:00",
+  "checked_at": "2026-12-04T05:31:35+08:00",
   "market_date": "2026-12-03",
   "latest_date": "2026-12-03",
   "state": "partial",
@@ -11,9 +11,8 @@
     "2026-12-01 TSE: unpriced lots",
     "2026-12-01 OTC: OTC margin lots not available for date",
     "2026-12-02 TSE: unpriced lots",
-    "2026-12-02 OTC: OTC quotes not available for date",
-    "2026-12-03 TSE: unpriced lots",
-    "2026-12-03 OTC: '2026-12-03'"
+    "2026-12-02 OTC: OTC margin lots not available for date",
+    "2026-12-03 TSE: unpriced lots"
   ],
   "history_count": 11,
   "rows": [
@@ -507,8 +506,8 @@
     },
     {
       "date": "2026-12-03",
-      "observed_at": "2026-12-03T20:55:30+08:00",
-      "revision_count": 2,
+      "observed_at": "2026-12-04T05:30:41+08:00",
+      "revision_count": 3,
       "markets": {
         "TSE": {
           "balance_yuan": 437891916000.0,
@@ -549,6 +548,75 @@
           },
           "maintenance_change_pp": null,
           "balance_change_pct": 0.855023632640778
+        },
+        "OTC": {
+          "balance_yuan": 133854000000.0,
+          "change_yuan": 2608000000.0,
+          "previous_balance_yuan": 131246000000.0,
+          "official_precision_yuan": 1000000,
+          "official_lots_rounded": 1894030,
+          "sources": {
+            "https://www.tpex.org.tw/data/home/dayChart.json": "b0badcc4892857e0e7e3b83a1b59d4bf8083268a8a790e03979aa158af62d1d3",
+            "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance": "c542ab5937120c93d37a45916d6397157c721dea054c08bbbf9455309c3a2c4d",
+            "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes": "b54cdc434e452f216aa139e2c42e5ac91951e6e01765f51e8f4fe578a5711224"
+          },
+          "financing_lots": 1894033,
+          "valued_market_yuan": 231279377890.0,
+          "missing_lots": 0,
+          "priced_lot_coverage_pct": 100.0,
+          "priced_value_ratio_lower_bound_pct": null,
+          "maintenance_pct": 172.78480873937275,
+          "reference_prices": [
+            {
+              "code": "1259",
+              "lots": 20,
+              "next_reference_price": 67.9
+            },
+            {
+              "code": "4406",
+              "lots": 326,
+              "next_reference_price": 9.42
+            },
+            {
+              "code": "4767",
+              "lots": 56,
+              "next_reference_price": 27.65
+            },
+            {
+              "code": "5310",
+              "lots": 257,
+              "next_reference_price": 24.55
+            },
+            {
+              "code": "5902",
+              "lots": 6456,
+              "next_reference_price": 32.4
+            },
+            {
+              "code": "6212",
+              "lots": 10,
+              "next_reference_price": 37.05
+            },
+            {
+              "code": "6649",
+              "lots": 852,
+              "next_reference_price": 29.95
+            },
+            {
+              "code": "8424",
+              "lots": 5,
+              "next_reference_price": 66.1
+            },
+            {
+              "code": "9960",
+              "lots": 1600,
+              "next_reference_price": 37.5
+            }
+          ],
+          "missing_prices": [],
+          "valuation_status": "reference_estimate",
+          "maintenance_change_pp": 9.292600230161042,
+          "balance_change_pct": 1.987108178534965
         }
       }
     }

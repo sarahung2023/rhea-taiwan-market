@@ -1,13 +1,12 @@
 {
   "version": "freshness-v1",
-  "checked_at": "2026-12-03T20:56:21+08:00",
+  "checked_at": "2026-12-04T05:31:36+08:00",
   "market_date": "2026-12-03",
   "calendar_target": "2026-12-03",
   "calendar_verified": true,
   "date_match": true,
   "retried": [
     "margin_split",
-    "foreign",
     "aep"
   ],
   "before": {
@@ -35,20 +34,16 @@
       "source_market_date": "2026-12-03",
       "complete": false,
       "missing": [
-        "TSE maintenance",
-        "OTC balance",
-        "OTC maintenance"
+        "TSE maintenance"
       ],
       "state": "partial"
     },
     "foreign": {
       "date": "2026-12-03",
       "source_market_date": "2026-12-03",
-      "complete": false,
-      "missing": [
-        "OTC overview"
-      ],
-      "state": "partial"
+      "complete": true,
+      "missing": [],
+      "state": "ok"
     }
   },
   "feeds": {
@@ -76,20 +71,16 @@
       "source_market_date": "2026-12-03",
       "complete": false,
       "missing": [
-        "TSE maintenance",
-        "OTC balance",
-        "OTC maintenance"
+        "TSE maintenance"
       ],
       "state": "partial"
     },
     "foreign": {
       "date": "2026-12-03",
       "source_market_date": "2026-12-03",
-      "complete": false,
-      "missing": [
-        "OTC overview"
-      ],
-      "state": "partial"
+      "complete": true,
+      "missing": [],
+      "state": "ok"
     }
   },
   "notes": [],

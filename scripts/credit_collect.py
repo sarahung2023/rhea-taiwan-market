@@ -100,9 +100,11 @@ def overview(data,market_day,errors,checked,success):
     latest=rows[-1]['date'] if rows else None
     state='ok' if success and latest==market_day else ('stale' if success and latest else 'error')
     return {'version':VERSION,'checked_at':checked,'market_date':market_day,'latest_date':latest,'state':state,'errors':errors,'history_count':len(rows),'rows':rows[-5:]}
-def run(data):
+def run(data, target=None):
     data=Path(data); folder=data/'credit_history'
     days=sorted(p.stem for p in (data/'daily').glob('????-??-??.json'))
+    if target is not None:
+        days=sorted(set(d for d in days if d<=target)|{target})
     market_day=days[-1] if days else None
     checked=stamp(); errors=[]; success=False
     if not market_day:

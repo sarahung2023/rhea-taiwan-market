@@ -48,13 +48,15 @@ def append(folder,d,k,r):
     p=folder/(d+'.json');v=read(p);old=v[-1]['markets'] if v else {};prior=old.get(k,{})
     if all(prior.get(z)==r.get(z) for z in ('buy_yuan','sell_yuan','net_yuan','source','precision_yuan')):return
     v.append(dict(date=d,observed_at=stamp(),markets={**old,k:{**r,'observed_at':stamp()}}));save(p,v)
-def run(data):
+def run(data, target=None):
     data=Path(data);folder=data/'foreign_history';errors=[];days=[]
     for p in sorted((data/'daily').glob('????-??-??.json')):
         try:
             x=read(p);c=x.get('coverage',{})
             if x.get('date')==p.stem and c.get('TWSE',0)>=800 and c.get('TPEx',0)>=600:days.append(p.stem)
         except Exception:continue
+    if target is not None:
+        days=sorted(set(d for d in days if d<=target)|{target})
     latest=days[-1] if days else None
     targets=[d for d in days[-10:] if d>='2026-11-19']
     if not targets:errors.append('no verified trading dates')

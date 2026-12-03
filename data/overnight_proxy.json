@@ -3,74 +3,25 @@
   "status": "ok",
   "days_observed": 5,
   "days_required": 5,
-  "latest_date": "2026-12-02",
+  "latest_date": "2026-12-03",
   "universe": "All TWSE and TPEx ordinary stocks with verified daily turnover >=5%, not top 150 by value",
   "turnover_definition": "Official traded shares divided by issued common shares",
-  "universe_count": 9808,
-  "cohort_count": 225,
-  "very_high_count": 81,
-  "high_density_pct": 2.29,
-  "matched": 225,
-  "eligible": 90,
-  "events": 53,
-  "fades": 71,
-  "continuations": 70,
+  "universe_count": 9813,
+  "cohort_count": 256,
+  "very_high_count": 91,
+  "high_density_pct": 2.61,
+  "matched": 255,
+  "eligible": 91,
+  "events": 49,
+  "fades": 59,
+  "continuations": 75,
   "event_days": 4,
-  "event_pct": 23.56,
-  "fade_pct": 31.56,
-  "continuation_pct": 31.11,
+  "event_pct": 19.22,
+  "fade_pct": 23.14,
+  "continuation_pct": 29.41,
   "previous_20day_event_pct": null,
   "baseline_ready": false,
   "days": [
-    {
-      "model_version": "high-turnover-v1-20261102",
-      "status": "ok",
-      "date": "2026-11-26",
-      "previous_date": "2026-11-25",
-      "universe_count": 1956,
-      "cohort_count": 51,
-      "very_high_count": 18,
-      "matched": 51,
-      "eligible": 8,
-      "events": 5,
-      "fades": 13,
-      "continuations": 22,
-      "event_pct": 9.8,
-      "fade_pct": 25.49,
-      "continuation_pct": 43.14,
-      "examples": [
-        {
-          "code": "6140",
-          "market": "TPEx",
-          "gap_pct": 9.33,
-          "intraday_pct": -6.29
-        },
-        {
-          "code": "5202",
-          "market": "TPEx",
-          "gap_pct": 1.7,
-          "intraday_pct": -6.15
-        },
-        {
-          "code": "7788",
-          "market": "TWSE",
-          "gap_pct": 1.95,
-          "intraday_pct": -5.11
-        },
-        {
-          "code": "6708",
-          "market": "TPEx",
-          "gap_pct": 2.09,
-          "intraday_pct": -8.07
-        },
-        {
-          "code": "7767",
-          "market": "TPEx",
-          "gap_pct": 5.54,
-          "intraday_pct": -7.05
-        }
-      ]
-    },
     {
       "model_version": "high-turnover-v1-20261102",
       "status": "ok",
@@ -209,6 +160,31 @@
           "market": "TWSE",
           "gap_pct": 3.63,
           "intraday_pct": -5.93
+        }
+      ]
+    },
+    {
+      "model_version": "high-turnover-v1-20261102",
+      "status": "ok",
+      "date": "2026-12-03",
+      "previous_date": "2026-12-02",
+      "universe_count": 1961,
+      "cohort_count": 82,
+      "very_high_count": 28,
+      "matched": 81,
+      "eligible": 9,
+      "events": 1,
+      "fades": 1,
+      "continuations": 27,
+      "event_pct": 1.23,
+      "fade_pct": 1.23,
+      "continuation_pct": 33.33,
+      "examples": [
+        {
+          "code": "5457",
+          "market": "TPEx",
+          "gap_pct": 1.53,
+          "intraday_pct": -2.71
         }
       ]
     }

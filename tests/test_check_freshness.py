@@ -34,7 +34,7 @@ class FreshnessTests(unittest.TestCase):
             p=Path(t);(p/'daily').mkdir()
             (p/'daily'/'2026-12-01.json').write_text(json.dumps({'date':'2026-12-01','coverage':{'TWSE':900,'TPEx':800}}))
             calls=[]
-            def run(data, target=None):
+            def run(data, target=None, previous=None):
                 calls.append(target)
             cal={'schema_version':1,'coverage_start':'2026-11-01','coverage_end':'2026-12-31','closed_dates':[]}
             with patch.object(f,'fetch',return_value=(cal,'hash')), patch.object(f,'target_day',return_value='2026-12-02'), patch.object(f,'__import__',return_value=SimpleNamespace(run=run),create=True):

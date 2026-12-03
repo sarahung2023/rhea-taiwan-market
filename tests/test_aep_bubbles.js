@@ -1,0 +1,33 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const code=fs.readFileSync('aep_views.js','utf8');
+const row=(code,net,extra={})=>({code,name:'測試'+code,net_100m:net,up_etfs:['00981A'],down_etfs:[],...extra});
+function render(s,stocks,ready=true,period=1,market='2026-12-02'){
+ const elements={aepBubbles:{innerHTML:'old'},aepBubbleNote:{}};
+ const context={document:{getElementById:id=>elements[id]},s,stocks,ready,period,market};
+ const start=code.indexOf(' function paintBubbles('),end=code.indexOf(' function paintStockMonitor(');
+ assert.ok(start>=0&&end>start);
+ vm.runInNewContext("const $=id=>document.getElementById(id);const dataset={market_date:market};const fmt=(n,s='')=>Number.isFinite(n)?(n>0?'+':'')+n.toFixed(2)+s:'—';const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');"+code.slice(start,end)+';paintBubbles(s,stocks,ready,period);',context);
+ return {html:elements.aepBubbles.innerHTML,note:elements.aepBubbleNote.textContent};
+}
+const snap={date:'2026-12-02',n:21,expected:25,state:'partial'};
+test('partial is explicit; signs, codes and missing prices correct',()=>{
+ const r=render(snap,[row('2330',5),row('2303',-8),row('9999',null),row('8888',0),row('7777',100,{missing_price_days:1})]);
+ assert.match(r.note,/21\/25.*部分配對/);assert.match(r.note,/無有效估值 2/);
+ assert.match(r.html,/2303/);assert.match(r.html,/2330/);assert.match(r.html,/-8.00億/);assert.match(r.html,/\+5.00億/);
+ assert.match(r.html,/非全母體淨額/);assert.doesNotMatch(r.html,/9999|8888|7777/);
+});
+test('unready windows clear prior chart; stale date marked',()=>{
+ const r=render(snap,[row('2330',3)],false,3);
+ assert.equal(r.html,'');assert.match(r.note,/WAIT DATA/);
+ assert.match(render(snap,[row('2330',3)],true,1,'2026-12-03').note,/保留舊日/);
+});
+test('top 30 by absolute amount, visible code, non-overlap including equal large bubbles',()=>{
+ const rows=Array.from({length:40},(_,i)=>row(String(1000+i),i<35?(i%2?-1:1)*9:1));
+ const r=render({...snap,n:25,state:'complete'},rows);
+ const circles=[...r.html.matchAll(/<circle cx="([^"]+)" cy="([^"]+)" r="([^"]+)"/g)].map(m=>m.slice(1).map(Number));
+ assert.equal(circles.length,30);assert.doesNotMatch(r.html,/測試1035/);
+ for(let i=0;i<circles.length;i++)for(let j=0;j<i;j++){const [x,y,a]=circles[i],[u,v,b]=circles[j];assert.ok(Math.hypot(x-u,y-v)>=a+b-1e-8);}
+});
+test('empty valid rows do not show fake zero bubble',()=>{const r=render(snap,[row('2330',0)]);assert.doesNotMatch(r.html,/<circle/);});

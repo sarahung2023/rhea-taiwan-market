@@ -15,12 +15,14 @@ jobs:
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: AEP bubble UI checks
-        run: node --check aep_views.js && node --test tests/test_aep_bubbles.js
+        run: node --check aep_views.js && node --check etf_secondary_views.js && node --test tests/test_aep_bubbles.js
       - name: Verify static historical publication
         run: |
           python scripts/publish.py
           test -s _site/data/aep_stock_history/index.json
           grep -q aepTodayBubbles _site/index.html
+          grep -q etfOpenPanel _site/index.html
+          test -s _site/etf_secondary_views.js
       - name: Python syntax
         run: python -m compileall -q scripts
       - name: Candidate issuer live audit

@@ -75,6 +75,7 @@ def recover(data=ROOT):
             attempted.append(k)
             try:
                 if k=='aep':__import__(mod).run(data)
+                elif k=='margin_split':__import__(mod).run(data,target=target,previous=adjacent(target,-1,cal))
                 else:__import__(mod).run(data,target=target)
             except Exception as e:notes.append(k+': '+str(e)[:150])
     else:notes.append('no verified same-day retry target')

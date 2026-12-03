@@ -305,6 +305,33 @@ def official_flow(payload, day, observed_at, cohort=COHORT):
             'partial_flow_100m':round(amount/1e8,6) if n else None,'missing':missing,
             'details':details,'redeem_100m':round(sum(-x['estimate'] for x in details.values() if x['estimate']<0)/1e8,6),'subscribe_100m':round(sum(x['estimate'] for x in details.values() if x['estimate']>0)/1e8,6),'aep1':round(100*(plus-minus)/n,6) if n==len(cohort) else None,'research_only':True}
 
+def mis_date_audit(data_dir, official):
+    """Diagnostic only. Even a same-date match cannot authorize MIS as a flow series."""
+    day=official.get('date')
+    counts=dict(same_only=0,previous_only=0,both=0,neither=0,not_comparable=0)
+    previous_only=[]
+    if isinstance(day,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',day):
+        versions=read(data_dir/'aep_history'/(day+'.json'),[]) or []
+        current=next((v for v in reversed(versions) if v.get('date')==day),{})
+        prior_day=current.get('previous_date')
+        prior={}
+        if isinstance(prior_day,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',prior_day) and prior_day<day:
+            prior=next((v for v in reversed(read(data_dir/'aep_history'/(prior_day+'.json'),[]) or []) if v.get('date')==prior_day),{})
+        for code,r in official.get('details',{}).items():
+            a=current.get('details',{}).get(code)
+            b=prior.get('details',{}).get(code)
+            if not a or not b:
+                counts['not_comparable']+=1
+                continue
+            def matches(x):
+                return r.get('units')==x.get('units_after') and r.get('unit_delta')==x.get('unit_delta')
+            s,t=matches(a),matches(b)
+            counts['both' if s and t else 'same_only' if s else 'previous_only' if t else 'neither']+=1
+            if t and not s:previous_only.append(code)
+    return {'status':'DATE_BASIS_HOLD','eligible_for_weather':False,'eligible_for_aep':False,
+            'report_date':day,'counts':counts,'previous_only_codes':sorted(previous_only),
+            'reason':'MIS報送日非已確認的單位變動基準日；不可作當日申贖、不可統一移日。'}
+
 def collect_official_flow(data_dir,day):
     try:
         req=urllib.request.Request(MIS_URL,headers={'User-Agent':'RHEA-public-observation/1.0','Accept':'application/json','Cache-Control':'no-cache'})
@@ -901,10 +928,13 @@ def run(data_dir):
         except Exception as exc:
             result['stock_monitor']={**previous.get('stock_monitor',{}),'error':str(exc)[:150]}
             result['stock_windows']=previous.get('stock_windows',{})
+        result['official_flow']['date_audit']=mis_date_audit(data_dir,result['official_flow'])
         save(outfile,result)
         print('AEP observation:',result['market_date'],[(r['date'],r['n'],r['state']) for r in result['rows']])
     except Exception as exc:
         # Preserve verified earlier history and show failure; never relabel old data as today's.
         previous.update({'version':VERSION,'state':'error','checked_at':now(),'last_error':str(exc)[:200]})
+        if isinstance(previous.get('official_flow'),dict):
+            previous['official_flow']['date_audit']=mis_date_audit(data_dir,previous['official_flow'])
         save(outfile,previous)
         print('AEP WAIT DATA: '+str(exc)[:200])

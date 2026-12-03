@@ -24,7 +24,7 @@
   const row=rows.find(x=>x.date===selected)||rows.at(-1);
   $('aepStatus').className='pill muted';
   $('aepStatus').textContent=dataset?.state==='error'?'來源更新失敗 · 保留歷史':!row?'WAIT DATA':row.state==='complete'?'完整 · 研究觀察':'WAIT DATA · 未齊';
-  $('aepClock').textContent='本站市場日期：'+(dataset?.market_date||'—')+'｜最近檢查：'+(dataset?.checked_at||'—')+'｜證交所快報與同日PCF（含投信補抓）分列，不混用。'+(dataset?.last_error?'｜'+dataset.last_error:'');
+  $('aepClock').textContent='本站市場日期：'+(dataset?.market_date||'—')+'｜最近檢查：'+(dataset?.checked_at||'—')+'｜MIS日期口徑HOLD；正式AEP只用同日PCF（含投信補抓）。'+(dataset?.last_error?'｜'+dataset.last_error:'');
   $('aepRows').innerHTML=rows.length?rows.slice().reverse().map(r=>'<tr><td>'+esc(r.date)+'</td><td>'+esc(r.n)+'/'+esc(r.expected)+'</td><td>'+[r.plus,r.minus,r.flat].map(val).join(' / ')+'</td><td>'+fmt(r.aep1,'pp')+'</td><td>'+fmt(r.flow_100m)+'</td><td>'+fmt(r.hold_breadth,'pp')+'</td><td>'+ (r.locked?'已鎖定':r.state==='complete'?'無盤前快照':'WAIT')+'</td></tr>').join(''):'<tr><td colspan="7" class="blank">等待資料</td></tr>';
   if(!row){$('aepCoverage').textContent='—';$('aepDetail').textContent='尚無可驗證資料。';return;}
   $('aepCoverage').textContent='同日有效 '+row.n+'/'+row.expected+' 檔｜非全市場';
@@ -50,15 +50,12 @@
   const el=$('aepOfficial');
   if(!el)return;
   const r=dataset?.official_flow;
-  if(!r){el.textContent='證交所申贖快報：等待首次採集。';return;}
-  const n=r.n||0;
-  const funds=Object.entries(r.details||{}).sort((a,b)=>a[1].estimate-b[1].estimate);
-  el.innerHTML='<strong>證交所官方申贖快報｜'+esc(r.date)+'｜'+esc(n)+'/'+esc(r.expected)+'檔</strong><br>'+
-   (n?'估算淨申贖 '+fmt(r.state==='complete'?r.flow_100m:r.partial_flow_100m,'億')+'｜贖回 '+fmt(r.redeem_100m,'億')+'｜申購 '+fmt(r.subscribe_100m,'億')+'｜增／減／平 '+[r.plus,r.minus,r.flat].map(val).join('/'):'當日資料未取得')+
-   (r.state==='complete'?'｜完整固定母體':'｜部分樣本，非全母體')+
-   '<br>前五大贖回：'+(funds.filter(x=>x[1].estimate<0).slice(0,5).map(([k,v])=>esc(k)+' '+fmt(v.estimate/1e8,'億')).join('；')||'—')+
-   '<br>來源：<a href="https://mis.twse.com.tw/stock/data/all_etf.txt" target="_blank" rel="noopener">證交所MIS</a>｜取得 '+esc(r.observed_at)+'｜缺漏 '+esc(Object.keys(r.missing||{}).join('、')||'無／未取得')+
-   '<br>單位差×前日NAV，非現金實收付；持股與現金水位不由此接口推算。';
+  if(!r){el.textContent='MIS快報｜日期口徑待核，暫停用於當日申贖判讀。';return;}
+  const audit=r.date_audit,counts=audit?.counts;
+  el.innerHTML='<strong>證交所MIS｜報送日期 '+esc(r.date)+'｜'+esc(r.n||0)+'/'+esc(r.expected)+'檔｜日期口徑待核（HOLD）</strong><br>'+
+   '已發現部分ETF單位數及增減量符合前一交易日PCF，不能把報送日當成申贖發生日，也不能全部移前一日。<strong>暫停顯示申贖估值、排行及方向；不列入盤前氣象、AEP或歷史同日比較。</strong>'+
+   (counts?'<br>同日獨有吻合 '+val(counts.same_only)+'｜前日獨有吻合 '+val(counts.previous_only)+'｜兩日皆吻合 '+val(counts.both)+'｜皆不吻合 '+val(counts.neither)+'｜缺比較資料 '+val(counts.not_comparable):'')+
+   '<br>來源：<a href="https://mis.twse.com.tw/stock/data/all_etf.txt" target="_blank" rel="noopener">證交所MIS</a>｜取得 '+esc(r.observed_at)+'｜原始觀察留存供稽核；正式單位淨變動以同日PCF配對為準。';
  }
  function paintHoldings(){
   const el=$('aepHoldingsExtra');
@@ -69,8 +66,8 @@
   const unknown=(s.funds||[]).reduce((n,x)=>n+(x.unpriced_changes||0),0);
   el.innerHTML='<strong>持股異動觀察｜'+esc(s.date)+'｜'+esc(s.n)+'/'+esc(s.expected)+'檔</strong><br>'+
    'PCF持股與單位變化（非證交所快報、非實際成交）｜'+(s.state==='complete'?'完整配對':'部分配對')+
-   '<br>PCF估算贖回前五：'+(funds.map(x=>esc(x.code)+' '+fmt(x.flow_100m,'億')+'（增股估值 '+fmt(x.hold_increase_100m,'億')+'／減股估值 '+fmt(x.hold_decrease_100m,'億')+'）').join('；')||'—')+
-   '<br>贖回ETF減股估值前五：'+((s.top_reduced||[]).map(x=>esc(x.code)+' '+esc(x.name)+' '+fmt(x.value_100m,'億')+'（'+x.etfs.length+'檔）').join('；')||'—')+
+   '<br>PCF單位淨減少估值前五：'+(funds.map(x=>esc(x.code)+' '+fmt(x.flow_100m,'億')+'（增股估值 '+fmt(x.hold_increase_100m,'億')+'／減股估值 '+fmt(x.hold_decrease_100m,'億')+'）').join('；')||'—')+
+   '<br>單位淨減少ETF之減股估值前五：'+((s.top_reduced||[]).map(x=>esc(x.code)+' '+esc(x.name)+' '+fmt(x.value_100m,'億')+'（'+x.etfs.length+'檔）').join('；')||'—')+
    '<br>未取得同日股價的異動 '+unknown+' 筆，不納入金額；缺漏 '+esc((s.missing||[]).join('、')||'無')+
    '<br>實際現金水位及贖回支應天數：待官方現金資料；不以非股票比例替代。'+
    '<br>取得 '+esc(s.observed_at)+'｜僅描述，不改原研究序列。'+

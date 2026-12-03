@@ -1,12 +1,11 @@
 {
   "version": "freshness-v1",
-  "checked_at": "2026-12-03T18:24:08+08:00",
+  "checked_at": "2026-12-03T20:43:37+08:00",
   "market_date": "2026-12-03",
   "calendar_target": "2026-12-03",
   "calendar_verified": true,
   "date_match": true,
   "retried": [
-    "credit",
     "margin_split",
     "foreign",
     "aep"
@@ -25,20 +24,20 @@
       "state": "ok"
     },
     "credit": {
-      "date": null,
+      "date": "2026-12-03",
       "source_market_date": "2026-12-03",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
-      "state": "error"
+      "complete": true,
+      "missing": [],
+      "state": "ok"
     },
     "margin_split": {
-      "date": null,
+      "date": "2026-12-03",
       "source_market_date": "2026-12-03",
       "complete": false,
       "missing": [
-        "same-day data unavailable"
+        "TSE maintenance",
+        "OTC balance",
+        "OTC maintenance"
       ],
       "state": "partial"
     },
@@ -66,20 +65,20 @@
       "state": "ok"
     },
     "credit": {
-      "date": null,
+      "date": "2026-12-03",
       "source_market_date": "2026-12-03",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
-      "state": "error"
+      "complete": true,
+      "missing": [],
+      "state": "ok"
     },
     "margin_split": {
-      "date": null,
+      "date": "2026-12-03",
       "source_market_date": "2026-12-03",
       "complete": false,
       "missing": [
-        "same-day data unavailable"
+        "TSE maintenance",
+        "OTC balance",
+        "OTC maintenance"
       ],
       "state": "partial"
     },

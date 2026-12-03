@@ -1,7 +1,7 @@
 {
   "version": "AEP-B25-v0.1-20261125",
   "state": "ok",
-  "checked_at": "2026-12-03T18:24:08+08:00",
+  "checked_at": "2026-12-03T20:43:37+08:00",
   "source": "https://github.com/nctuwanglin/active-etf",
   "cohort": [
     "00400A",
@@ -395,11 +395,39 @@
     "aep1": null,
     "research_only": true,
     "source_hash": "f894d6d08089067d774955c195ee16b91277bff9e32c84127dbed31c8bc86fe0",
-    "checked_at": "2026-12-03T18:24:07+08:00"
+    "checked_at": "2026-12-03T20:43:37+08:00",
+    "date_audit": {
+      "status": "DATE_BASIS_HOLD",
+      "eligible_for_weather": false,
+      "eligible_for_aep": false,
+      "report_date": "2026-12-03",
+      "counts": {
+        "same_only": 2,
+        "previous_only": 12,
+        "both": 2,
+        "neither": 0,
+        "not_comparable": 3
+      },
+      "previous_only_codes": [
+        "00403A",
+        "00406A",
+        "00408A",
+        "00413A",
+        "00416A",
+        "00980A",
+        "00981A",
+        "00984A",
+        "00985A",
+        "00987A",
+        "00993A",
+        "00994A"
+      ],
+      "reason": "MIS報送日非已確認的單位變動基準日；不可作當日申贖、不可統一移日。"
+    }
   },
   "descriptive": {
     "date": "2026-12-03",
-    "observed_at": "2026-12-03T18:24:08+08:00",
+    "observed_at": "2026-12-03T20:43:37+08:00",
     "n": 21,
     "expected": 25,
     "state": "partial",
@@ -418,8 +446,8 @@
         "nonstock_residual_pct": 6.95,
         "source": "https://www.ezmoney.com.tw/ETF/Transaction/GetPCF",
         "hold_increase_100m": 26.14274,
-        "hold_decrease_100m": 5.4303,
-        "unpriced_changes": 1
+        "hold_decrease_100m": 10.65066,
+        "unpriced_changes": 0
       },
       {
         "code": "00418A",
@@ -474,8 +502,8 @@
         "nonstock_residual_pct": 5.29,
         "source": "https://etf.allianzgi.com.tw/webapi/api/Fund/GetFundTradeInfo",
         "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.503053,
-        "unpriced_changes": 3
+        "hold_decrease_100m": 0.672553,
+        "unpriced_changes": 0
       },
       {
         "code": "00991A",
@@ -487,9 +515,9 @@
         "down": 4,
         "nonstock_residual_pct": 2.931,
         "source": "https://www.fhtrust.com.tw/api/assets",
-        "hold_increase_100m": 4.8845,
+        "hold_increase_100m": 6.5365,
         "hold_decrease_100m": 8.904843,
-        "unpriced_changes": 1
+        "unpriced_changes": 0
       },
       {
         "code": "00407A",
@@ -501,9 +529,9 @@
         "down": 0,
         "nonstock_residual_pct": 2.81,
         "source": "https://www.kgifund.com.tw/Fund/Detail",
-        "hold_increase_100m": 0.688,
+        "hold_increase_100m": 1.194,
         "hold_decrease_100m": 0.0,
-        "unpriced_changes": 1
+        "unpriced_changes": 0
       },
       {
         "code": "00413A",
@@ -516,8 +544,8 @@
         "nonstock_residual_pct": 5.12,
         "source": "https://www.esunam.com/ETFAPI/GetFundTradeInfo",
         "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.198825,
-        "unpriced_changes": 1
+        "hold_decrease_100m": 0.285025,
+        "unpriced_changes": 0
       },
       {
         "code": "00416A",
@@ -530,8 +558,8 @@
         "nonstock_residual_pct": 7.57,
         "source": "https://www.tsit.com.tw/ETF/Home/ETFSeriesDetail/00416A",
         "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 1
+        "hold_decrease_100m": 0.62926,
+        "unpriced_changes": 0
       },
       {
         "code": "00415A",
@@ -557,9 +585,9 @@
         "down": 3,
         "nonstock_residual_pct": 3.14,
         "source": "https://www.fsitc.com.tw/WebAPI.aspx/Get_BuySellA",
-        "hold_increase_100m": 0.43632,
+        "hold_increase_100m": 0.82182,
         "hold_decrease_100m": 0.64752,
-        "unpriced_changes": 2
+        "unpriced_changes": 0
       },
       {
         "code": "00408A",
@@ -571,9 +599,9 @@
         "down": 5,
         "nonstock_residual_pct": 7.26,
         "source": "https://www.fsitc.com.tw/WebAPI.aspx/Get_BuySellA",
-        "hold_increase_100m": 0.18971,
+        "hold_increase_100m": 0.33861,
         "hold_decrease_100m": 0.29643,
-        "unpriced_changes": 2
+        "unpriced_changes": 0
       },
       {
         "code": "00980A",
@@ -585,9 +613,9 @@
         "down": 4,
         "nonstock_residual_pct": 6.42,
         "source": "https://www.nomurafunds.com.tw/API/ETFAPI/api/Fund/GetFundTradeInfo",
-        "hold_increase_100m": 2.447,
-        "hold_decrease_100m": 0.854695,
-        "unpriced_changes": 4
+        "hold_increase_100m": 4.34694,
+        "hold_decrease_100m": 2.101437,
+        "unpriced_changes": 0
       },
       {
         "code": "00982A",
@@ -613,9 +641,9 @@
         "down": 0,
         "nonstock_residual_pct": 2.68,
         "source": "https://etf.allianzgi.com.tw/webapi/api/Fund/GetFundTradeInfo",
-        "hold_increase_100m": 0.439719,
+        "hold_increase_100m": 1.004176,
         "hold_decrease_100m": 0.0,
-        "unpriced_changes": 4
+        "unpriced_changes": 0
       },
       {
         "code": "00985A",
@@ -669,9 +697,9 @@
         "down": 7,
         "nonstock_residual_pct": 6.75,
         "source": "https://www.nomurafunds.com.tw/API/ETFAPI/api/Fund/GetFundTradeInfo",
-        "hold_increase_100m": 2.52447,
-        "hold_decrease_100m": 2.470559,
-        "unpriced_changes": 6
+        "hold_increase_100m": 3.05417,
+        "hold_decrease_100m": 3.230279,
+        "unpriced_changes": 1
       },
       {
         "code": "00410A",
@@ -683,9 +711,9 @@
         "down": 0,
         "nonstock_residual_pct": 10.84,
         "source": "https://sitc.sinopac.com/SinopacEtfs/Etfs/SinglePcf/00410A",
-        "hold_increase_100m": 0.0,
+        "hold_increase_100m": 0.1224,
         "hold_decrease_100m": 0.0,
-        "unpriced_changes": 1
+        "unpriced_changes": 0
       },
       {
         "code": "00406A",
@@ -697,9 +725,9 @@
         "down": 4,
         "nonstock_residual_pct": 16.38,
         "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 20.73325,
-        "hold_decrease_100m": 36.06912,
-        "unpriced_changes": 7
+        "hold_increase_100m": 42.23877,
+        "hold_decrease_100m": 45.55112,
+        "unpriced_changes": 0
       }
     ],
     "top_reduced": [
@@ -724,6 +752,14 @@
         "value_100m": 5.44604
       },
       {
+        "code": "3105",
+        "name": "穩懋半導體",
+        "etfs": [
+          "00981A"
+        ],
+        "value_100m": 5.22036
+      },
+      {
         "code": "3026",
         "name": "禾伸堂",
         "etfs": [
@@ -738,14 +774,6 @@
           "00403A"
         ],
         "value_100m": 0.97773
-      },
-      {
-        "code": "2382",
-        "name": "廣達電腦",
-        "etfs": [
-          "00994A"
-        ],
-        "value_100m": 0.1946
       }
     ],
     "cash_available": false,
@@ -861,7 +889,7 @@
     "version": "AEP-STOCK-v2",
     "date": "2026-12-03",
     "previous_date": "2026-12-02",
-    "observed_at": "2026-12-03T18:24:08+08:00",
+    "observed_at": "2026-12-03T20:43:37+08:00",
     "n": 21,
     "expected": 25,
     "state": "partial",

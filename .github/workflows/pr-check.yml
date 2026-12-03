@@ -17,5 +17,5 @@ jobs:
       - name: Python syntax
         run: python -m compileall -q scripts
       - name: Candidate issuer live audit
-        if: github.head_ref == 'fix/aep-issuer-date-261202'
+        if: github.head_ref == 'audit/aep-four-gap-261203'
         run: python scripts/aep_candidate_audit.py

@@ -67,7 +67,11 @@ def valuation(bal,quotes,amount):
                 missing.append({'code':code,'lots':int(q)})
                 continue
         total+=q*1000*p
+    missing_lots=sum(m['lots'] for m in missing)
     return {'financing_lots':int(shares),'valued_market_yuan':float(total),
+            'missing_lots':missing_lots,
+            'priced_lot_coverage_pct':float((shares-missing_lots)/shares*100) if shares else None,
+            'priced_value_ratio_lower_bound_pct':float(total/amount*100) if missing else None,
             'maintenance_pct':None if missing else float(total/amount*100),
             'reference_prices':refs,'missing_prices':missing,
             'valuation_status':'partial' if missing else ('reference_estimate' if refs else 'close_estimate')}
@@ -178,7 +182,7 @@ def overview(data,days,errors):
     complete=latest.get('date')==(days[-1] if days else None) and all(m.get(k,{}).get('maintenance_pct') is not None for k in ('TSE','OTC'))
     return {'version':VERSION,'checked_at':stamp(),'market_date':days[-1] if days else None,'latest_date':latest.get('date'),'state':'ok' if complete and not any(e.startswith(latest.get('date','?')) for e in errors) else 'partial','errors':errors,'history_count':len(rows),'rows':rows[-5:]}
 
-def run(data):
+def run(data, target=None):
     data=Path(data);folder=data/'margin_split_history';errors=[]
     days=[]
     for p in sorted((data/'daily').glob('????-??-??.json')):
@@ -186,6 +190,8 @@ def run(data):
             d=read(p);c=d.get('coverage',{})
             if d.get('date')==p.stem and c.get('TWSE',0)>=800 and c.get('TPEx',0)>=600:days.append(p.stem)
         except Exception:continue
+    if target is not None:
+        days=sorted(set(d for d in days if d<=target)|{target})
     targets=[d for d in days[-5:] if d>=START]
     if not targets:errors.append('No verified market dates')
     try:

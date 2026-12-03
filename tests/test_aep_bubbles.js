@@ -51,3 +51,12 @@ test('historical rendering retains exact date without labelling it as stale live
  assert.match(elements.aepBubbleNote.textContent,/2026-12-02.*25\/25.*完整配對/);
  assert.doesNotMatch(elements.aepBubbleNote.textContent,/保留舊日/);
 });
+
+test('MIS never renders unqualified monetary values even for old JSON without audit metadata',()=>{
+ const start=code.indexOf(' function paintOfficial('),end=code.indexOf(' function paintHoldings(');
+ const el={innerHTML:''};
+ const ctx={el,dataset:{official_flow:{date:'2026-12-03',n:25,expected:25,state:'complete',flow_100m:-9999,partial_flow_100m:-9999,redeem_100m:9999,details:{'00981A':{estimate:-999900000000}}}}};
+ vm.runInNewContext("const $=id=>el;const esc=s=>String(s);const val=n=>String(n);"+code.slice(start,end)+";paintOfficial();",ctx);
+ assert.match(el.innerHTML,/日期口徑待核/);assert.match(el.innerHTML,/不列入盤前氣象/);
+ assert.doesNotMatch(el.innerHTML,/9999|00981A/);
+});

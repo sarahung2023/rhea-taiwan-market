@@ -19,6 +19,20 @@
   <div class="metric"><span>資料覆蓋檔數</span><strong id="coverage">—</strong><small>官方公司名冊中的有效行情</small></div>
 </section>
 <main>
+<section class="panel full aep-panel" id="etfOpenPanel">
+<div class="heading"><div><h2>主動式ETF｜第一層：次級市場交易與持有人結構</h2><p>固定25檔 · 開放資料 · 觀察行情及持有規模，不辨識實際申贖人</p></div><span class="pill muted" id="etfOpenStatus">WAIT DATA｜法人 HOLD</span></div>
+<p class="small-status" id="etfOpenClock">等待來源與資料日期驗收。</p>
+<div class="notice"><strong>逐檔法人買賣超｜授權 HOLD</strong>：上市T86自動取用及公開再發布權未取得，不在本站採集或公開數字。<a href="https://www.twse.com.tw/zh/trading/foreign/t86.html" target="_blank" rel="noopener">前往證交所官方查詢</a>。不能將次級市場買賣者當作申贖人；不以集保級距推定散戶或法人。</div>
+<div class="aep-toolbar"><label for="etfOpenDate">行情／淨值資料日</label><select id="etfOpenDate" disabled></select></div>
+<p class="small-status" id="etfOpenDailyNote">等待同日行情及淨值。</p>
+<div class="table-wrap"><table><thead><tr><th>ETF</th><th>收盤（元）</th><th>日終NAV（元）</th><th>估計折溢價</th><th>成交單位</th><th>成交額（億）</th><th>同日PCF淨額（億）</th><th>同日PCF單位差</th></tr></thead><tbody id="etfOpenDailyRows"></tbody></table></div>
+<p class="footnote">折溢價＝（收盤／同日NAV－1）×100%；以公布精度估算。負值折價、正值溢價，不能單獨判定套利。PCF淨額是單位差×前日NAV，不是實際現金流；缺漏不補零。</p>
+<h3>集保持有規模｜週截面</h3><div class="aep-toolbar"><label for="etfHolderDate">集保資料日</label><select id="etfHolderDate" disabled></select></div>
+<p class="small-status" id="etfHolderNote">等待週資料。</p>
+<div class="table-wrap"><table><thead><tr><th>ETF</th><th>總人數</th><th>人數變化</th><th>庫存單位</th><th>1–999單位人數</th><th>小額級距占比</th><th>100萬單位以上級距人數</th><th>大額級距占比</th><th>大額占比變化</th></tr></thead><tbody id="etfHolderRows"></tbody></table></div>
+<div class="notice">三層交叉觀察：第一層交易及持有人結構 → <a href="#aepPanel">第二層基金單位淨變動</a> → <a href="#aepStockPanel">第三層股票持股增減</a>。三層不可相加，不推定因果。新增模組不納入氣象、風險分數或交易條件。</div>
+<details><summary>來源、授權與採集狀態</summary><p class="footnote">金融監督管理委員會證券期貨局／投信投顧公會 <a href="https://data.gov.tw/dataset/11109">每日基金淨值</a>；證期局／臺灣證券交易所 <a href="https://data.gov.tw/dataset/11549">上市日成交資訊</a>；證期局／集保結算所 <a href="https://data.gov.tw/dataset/11452">集保戶股權分散表</a>。<a href="https://data.gov.tw/license">政府資料開放授權第1版</a>，RHEA自行篩選、彙整及估算。未確認授權的其他端點不自動替代。</p><p id="etfOpenErrors" class="small-status">等待採集。</p></details>
+</section>
 <section class="panel full aep-panel" id="aepPanel">
   <div class="heading"><div><h2>主動式ETF｜資金與持股變動觀察</h2><p>固定25檔台股型樣本 B25-v0.1 · 公開PCF彙整代理 · 不等於基金實際成交</p></div><span class="pill muted" id="aepStatus">WAIT DATA</span></div>
   <p class="small-status" id="aepClock">等待來源日期、前一交易日及覆蓋率驗收。</p>
@@ -129,6 +143,7 @@
 <script src="app.js?v=261127b"></script>
 <script src="overnight_views.js"></script>
 <script src="aep_views.js?v=261203misHold"></script>
+<script src="etf_secondary_views.js?v=261203"></script>
 <script src="credit_views.js"></script>
 <script src="margin_split_views.js"></script>
 <script src="foreign_views.js"></script>

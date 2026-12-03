@@ -7,6 +7,7 @@
  const val=(n)=>Number.isFinite(n)?String(n):'—';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let dataset=null,selected=null,chosen=null;
+ let stockIndex=[],stockSelected=null,stockLatest=null,stockSequence=0,stockLoaded=false;
  function reset(){
   for(const id of ['aepBreadth','aepThree','aepFlowRate','aepHoldBreadth'])$(id).textContent='—';
   $('aepFlowAmount').textContent='單位差 × 前日NAV，非實收付';
@@ -18,7 +19,7 @@
   paintScope();
   paintOfficial();
   paintHoldings();
-  paintStockMonitor();
+  loadStockSelection();
   const rows=Array.isArray(dataset?.rows)?dataset.rows:[];
   const row=rows.find(x=>x.date===selected)||rows.at(-1);
   $('aepStatus').className='pill muted';
@@ -76,8 +77,8 @@
    (Object.keys(s.issuer_errors||{}).length?'<br>投信補抓未取得：'+esc(Object.entries(s.issuer_errors).map(([k,v])=>k+' '+v).join('；')):'');
  }
  // UI-only view: use the identical dated stock-monitor snapshot as the tables.
- function paintBubbles(s,stocks,ready,period){
-  const el=$('aepBubbles'),note=$('aepBubbleNote');
+ function paintBubbles(s,stocks,ready,period,ids=['aepBubbles','aepBubbleNote'],historical=false){
+  const el=$(ids[0]),note=$(ids[1]);
   if(!el||!note)return;
   el.innerHTML='';
   if(!ready||!s?.date){note.textContent='WAIT DATA｜完整連續交易日不足';return;}
@@ -86,10 +87,10 @@
   const items=candidates.slice(0,30);
   const missing=stocks.filter(r=>!Number.isFinite(r.net_100m)||r.missing_price_days>0).length;
   const partial=s.state!=='complete'||s.n!==s.expected;
-  const stale=s.date!==dataset?.market_date||!!s.error;
+  const stale=(!historical&&s.date!==dataset?.market_date)||!!s.error;
   const scope=s.date+'｜'+(period===1?'單日':'近'+period+'交易日')+'｜固定母體 '+s.n+'/'+s.expected+' 檔';
   note.textContent=scope+(partial?'｜部分配對，非完整母體':'｜完整配對')+(stale?'｜保留舊日／來源異常，非最新完整資料':'')+
-   '｜有估值的非零異動 '+candidates.length+' 檔；展示前 '+items.length+' 檔｜無有效估值 '+missing+' 檔不入圖';
+   '｜取得 '+(s.observed_at||'—')+'｜有估值的非零異動 '+candidates.length+' 檔；展示前 '+items.length+' 檔｜無有效估值 '+missing+' 檔不入圖';
   if(!items.length){el.textContent='沒有可展示的非零淨增減估值。';return;}
   // Circle areas are proportional to absolute value above a legibility floor.
   // Search an expanding grid around the chart centre; reject intersecting circles.
@@ -124,12 +125,45 @@
   el.innerHTML='<p style="margin:4px 0 8px">圖內 '+items.length+' 檔淨額合計 <strong>'+fmt(sum,'億')+'</strong>｜<span style="color:#c74646">淨增持 '+up+' 檔</span>｜<span style="color:#16805b">淨減持 '+(items.length-up)+' 檔</span>（非全母體淨額）</p>'+
    '<div style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+bottom+'" role="img" aria-label="主動式ETF個股淨增減估值泡泡圖" style="display:block;width:100%;min-width:620px;max-width:900px;margin:auto">'+svg+'</svg></div>';
  }
+ function chooseStockDate(index,period,requested){
+  if(requested)return index.some(x=>x.date===requested)?requested:null;
+  return index.filter(x=>x.complete?.[String(period)]===true).map(x=>x.date).sort().at(-1)||null;
+ }
+ async function fetchStockDay(day){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day||''))return null;
+  const res=await fetch('./data/aep_stock_history/'+day+'.json?t='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw Error('stock history unavailable');
+  const x=await res.json();
+  if(x.daily?.date!==day||x.daily?.version!=='AEP-STOCK-v2')throw Error('stock date mismatch');
+  return x;
+ }
+ async function loadStockSelection(){
+  if(!$('aepStockPanel'))return;
+  const seq=++stockSequence,period=Number($('aepStockPeriod').value||1),requested=$('aepStockDate').value;
+  const day=chooseStockDate(stockIndex,period,requested);
+  stockLoaded=false;stockSelected=null;stockLatest=null;
+  paintStockMonitor();
+  $('aepBubbleTitle').textContent=requested?'歷史選定':'最新完整';
+  const latest=dataset?.market_date;
+  // Each fetch is isolated; a failed latest fetch cannot erase the selected historical record.
+  const [a,b]=await Promise.allSettled([day?fetchStockDay(day):Promise.resolve(null),latest&&stockIndex.some(x=>x.date===latest)?(day===latest?Promise.resolve(null):fetchStockDay(latest)):Promise.resolve(null)]);
+  if(seq!==stockSequence)return;
+  const selectedDay=a.status==='fulfilled'?a.value:null;
+  const latestDay=day===latest?selectedDay:b.status==='fulfilled'?b.value:null;
+  const candidate=period===1?selectedDay?.daily:selectedDay?.windows?.[String(period)];
+  stockSelected=candidate?.date===day?candidate:null;
+  // Latest daily monitor is already public; only use it for its exact date.
+  stockLatest=latestDay?.daily||(dataset?.stock_monitor?.date===latest?dataset.stock_monitor:null);
+  stockLoaded=true;
+  paintStockMonitor();
+  if(a.status==='rejected')$('aepBubbleNote').textContent='WAIT DATA｜選定歷史資料讀取失敗，不使用其他日期替代';
+  else if(!day)$('aepBubbleNote').textContent='WAIT DATA｜沒有符合完整性要求的'+(period===1?'單日':period+'日')+'歷史';
+ }
  function paintStockMonitor(){
   if(!$('aepStockPanel'))return;
   const period=Number($('aepStockPeriod').value||1);
-  const daily=dataset?.stock_monitor;
-  const s=period===1?daily:dataset?.stock_windows?.[String(period)];
-  const ready=period===1?!!s?.date:s?.state==='complete';
+  const s=stockSelected;
+  const ready=stockLoaded&&(period===1?!!s?.date:s?.state==='complete');
   const empty=(n)=>'<tr><td colspan="'+n+'" class="blank">'+(ready?'沒有符合條件的資料':'WAIT DATA｜完整連續交易日不足')+'</td></tr>';
   const table=(id,rows,n)=>$(id).innerHTML=rows.length?rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join(''):empty(n);
   const num=n=>Number.isFinite(n)?n.toLocaleString('zh-TW'):'—';
@@ -138,7 +172,15 @@
   const color=n=>!Number.isFinite(n)?'—':'<span style="color:'+(n>0?'#c74646':n<0?'#16805b':'inherit')+'">'+fmt(n)+'</span>';
   const stocks=ready&&Array.isArray(s?.stocks)?s.stocks:[];
   const complete=s?.state==='complete';
-  paintBubbles(s,stocks,ready,period);
+  paintBubbles(s,stocks,ready,period,['aepBubbles','aepBubbleNote'],true);
+  const live=stockLatest;
+  if(ready&&period===1&&s.date===live?.date&&complete&&live.state==='complete'){
+    $('aepTodayBubbles').innerHTML='';$('aepTodayBubbleNote').textContent=live.date+'｜'+live.n+'/'+live.expected+' 檔｜已完整，與上方單日圖相同。';
+  }else{
+    paintBubbles(live,Array.isArray(live?.stocks)?live.stocks:[],stockLoaded&&!!live?.date,1,['aepTodayBubbles','aepTodayBubbleNote']);
+    if(!live?.date&&stockLoaded)$('aepTodayBubbleNote').textContent='WAIT DATA｜最新市場日 '+(dataset?.market_date||'—')+' 尚無有效單日資料';
+  }
+  $('aepStockTableTitle').textContent='詳細表格｜'+(ready?s.date+'｜'+(period===1?'單日':'近'+period+'交易日'):'等待選定日期資料')+'（與上方歷史圖同口徑）';
   const oldCount=r=>period===1?(Array.isArray(r.previous_hold_etfs)?r.previous_hold_etfs.length:null):r.previous_hold_count;
   const transition=r=>num(oldCount(r))+' → '+num(r.hold_etfs.length);
   const persistence=r=>num(period===1?Number(r.net_shares>0):r.up_days)+' / '+num(period===1?Number(r.net_shares<0):r.down_days);
@@ -179,11 +221,22 @@
    $('aepDate').innerHTML=rows.length?rows.slice().reverse().map(r=>'<option value="'+esc(r.date)+'">'+esc(r.date)+'</option>').join(''):'<option>等待資料</option>';
    $('aepDate').disabled=!rows.length;
    if(selected)$('aepDate').value=selected;
+   try{
+    const response=await fetch('./data/aep_stock_history/index.json?t='+Date.now(),{cache:'no-store'});
+    if(!response.ok)throw Error('no stock history index');
+    const history=await response.json();
+    if(history.version!=='AEP-STOCK-PUBLIC-v1'||!Array.isArray(history.dates))throw Error('invalid history index');
+    stockIndex=history.dates.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date));
+   }catch(e){stockIndex=[];}
+   const dateSelect=$('aepStockDate'),oldDate=dateSelect.value;
+   dateSelect.innerHTML='<option value="">最新完整</option>'+stockIndex.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>'<option value="'+esc(x.date)+'">'+esc(x.date)+'｜'+esc(x.n)+'/'+esc(x.expected)+'</option>').join('');
+   dateSelect.value=stockIndex.some(x=>x.date===oldDate)?oldDate:'';
    render();
   }catch(e){$('aepStatus').textContent='WAIT DATA';$('aepClock').textContent='尚無可驗證ETF資料；其他市場資訊照常。';reset();}
  }
  $('aepStockFilter')?.addEventListener('input',paintStockMonitor);
- $('aepStockPeriod')?.addEventListener('change',paintStockMonitor);
+ $('aepStockPeriod')?.addEventListener('change',loadStockSelection);
+ $('aepStockDate')?.addEventListener('change',loadStockSelection);
  $('aepDate').addEventListener('change',e=>{selected=e.target.value;render();});
  $('aepCopy').addEventListener('click',async()=>{
   if(!chosen)return;

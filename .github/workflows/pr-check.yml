@@ -14,6 +14,8 @@ jobs:
           python-version: '3.11'
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: AEP bubble UI checks
+        run: node --check aep_views.js && node --test tests/test_aep_bubbles.js
       - name: Python syntax
         run: python -m compileall -q scripts
       - name: Candidate issuer live audit

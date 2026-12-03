@@ -9,6 +9,8 @@ on:
       - 'market_views.js'
       - 'overnight_views.js'
       - 'aep_views.js'
+      - 'etf_secondary_views.js'
+      - 'scripts/etf_secondary_open.py'
       - 'credit_views.js'
       - 'margin_split_views.js'
       - 'foreign_views.js'
@@ -62,6 +64,9 @@ jobs:
       - name: Check four-feed freshness and retry incomplete collectors once
         continue-on-error: true
         run: python scripts/check_freshness.py
+      - name: Collect licensed ETF secondary market observations (independent)
+        continue-on-error: true
+        run: python scripts/etf_secondary_open.py
       - name: Save verified history and audit status
         run: |
           git config user.name "github-actions[bot]"

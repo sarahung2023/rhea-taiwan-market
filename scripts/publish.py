@@ -6,15 +6,6 @@ import re
 from aep_collect import stock_window, COHORT
 ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/'_site'
-if DEST.exists():shutil.rmtree(DEST)
-DEST.mkdir()
-for name in ('index.html','style.css','app.js','market_views.js','overnight_views.js','aep_views.js','credit_views.js','margin_split_views.js','foreign_views.js'):
-    shutil.copy2(ROOT/name,DEST/name)
-(DEST/'.nojekyll').write_text('',encoding='utf-8')
-d=(DEST/'data');d.mkdir()
-for name in ('dashboard.json','status.json','alerts.json','intraday.json','overnight_proxy.json','aep.json','credit.json','margin_split.json','foreign.json','freshness.json'):
-    f=ROOT/'data'/name
-    if f.exists():shutil.copy2(f,d/name)
 # Publish only the existing public stock-monitor projection, never raw issuer snapshots.
 def publish_stock_history(source, destination):
     destination.mkdir(parents=True, exist_ok=True)
@@ -49,5 +40,19 @@ def publish_stock_history(source, destination):
         index.append({'date':day,'n':s.get('n'),'expected':s.get('expected'),'complete':{str(p):v.get('state')=='complete' and v.get('n')==len(COHORT) and v.get('expected')==len(COHORT) for p,v in [(1,s),(3,windows['3']),(5,windows['5'])]}})
     write(destination/'index.json',{'version':'AEP-STOCK-PUBLIC-v1','dates':index})
 
-publish_stock_history(ROOT/'data'/'aep_stock_history',d/'aep_stock_history')
-print('Static Pages export:', DEST)
+
+def main():
+    if DEST.exists():shutil.rmtree(DEST)
+    DEST.mkdir()
+    for name in ('index.html','style.css','app.js','market_views.js','overnight_views.js','aep_views.js','credit_views.js','margin_split_views.js','foreign_views.js'):
+        shutil.copy2(ROOT/name,DEST/name)
+    (DEST/'.nojekyll').write_text('',encoding='utf-8')
+    d=(DEST/'data');d.mkdir()
+    for name in ('dashboard.json','status.json','alerts.json','intraday.json','overnight_proxy.json','aep.json','credit.json','margin_split.json','foreign.json','freshness.json'):
+        f=ROOT/'data'/name
+        if f.exists():shutil.copy2(f,d/name)
+    publish_stock_history(ROOT/'data'/'aep_stock_history',d/'aep_stock_history')
+    print('Static Pages export:', DEST)
+
+if __name__=='__main__':
+    main()

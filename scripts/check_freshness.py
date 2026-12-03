@@ -65,18 +65,20 @@ def recover(data=ROOT):
         if cal.get('schema_version')!=1:raise ValueError('calendar schema')
         target=target_day(cal,now)
     except Exception as e:notes.append('calendar not available: '+str(e)[:150])
-    before=inspect(data,day)
+    before=inspect(data,target or day)
     # One bounded retry, only for a verified target. Never relabel a stale day.
-    if target is not None and day==target:
-        for k,mod in [('aep','aep_collect'),('credit','credit_collect'),('margin_split','margin_split_collect'),('foreign','foreign_collect')]:
+    if target is not None:
+        if day!=target:notes.append('market date differs from calendar target; AEP still requires verified quotes')
+        for k,mod in [('credit','credit_collect'),('margin_split','margin_split_collect'),('foreign','foreign_collect'),('aep','aep_collect')]:
             if before[k]['complete']:continue
+            if k=='aep' and day!=target:continue
             attempted.append(k)
-            try:__import__(mod).run(data)
+            try:
+                if k=='aep':__import__(mod).run(data)
+                else:__import__(mod).run(data,target=target)
             except Exception as e:notes.append(k+': '+str(e)[:150])
-    elif target is not None and (day is None or day<target):
-        notes.append('market date behind calendar target; primary quote recovery required')
     else:notes.append('no verified same-day retry target')
-    after=inspect(data,day)
+    after=inspect(data,target or day)
     result={'version':'freshness-v1','checked_at':stamp(),'market_date':day,'calendar_target':target,
             'calendar_verified':target is not None,'date_match':target is not None and day==target,
             'retried':attempted,'before':before,'feeds':after,'notes':notes}

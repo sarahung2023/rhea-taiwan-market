@@ -28,3 +28,19 @@ jobs:
       - name: Candidate issuer live audit
         if: github.head_ref == 'fix/aep-issuer-date-261202'
         run: python scripts/aep_candidate_audit.py
+      - name: Live licensed ETF observation test (no writes to repository)
+        if: github.head_ref == 'feat/aep-three-layer-open-261203'
+        run: |
+          python scripts/etf_secondary_open.py
+          python - <<'PY'
+          import json
+          x=json.load(open('data/etf_secondary_open.json'))
+          print('Live source state:',x['status'])
+          print('Daily coverage:',[(r['date'],r['nav_n'],r['quote_n'],r['paired_n']) for r in x['daily']])
+          print('Weekly coverage:',[(r['date'],r['n']) for r in x['weekly']])
+          assert x['institutional']['state']=='LICENSE_HOLD'
+          assert x['eligible_for_weather'] is False
+          assert any(r['nav_n']>0 for r in x['daily']), 'NAV endpoint failed'
+          assert any(r['quote_n']>0 for r in x['daily']), 'quote endpoint failed'
+          assert any(r['n']>0 for r in x['weekly']), 'holder endpoint failed'
+          PY

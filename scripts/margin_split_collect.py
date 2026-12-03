@@ -76,6 +76,23 @@ def valuation(bal,quotes,amount):
             'reference_prices':refs,'missing_prices':missing,
             'valuation_status':'partial' if missing else ('reference_estimate' if refs else 'close_estimate')}
 
+def same_day_stock_close(obj,day,code):
+    # STOCK_DAY is a monthly table. Its top-level date is NOT the quote date.
+    if obj.get('stat')!='OK':raise ValueError('stock report status')
+    if not str(obj.get('title','')).strip().startswith(str(date.fromisoformat(day).year-1911)+'年'+str(date.fromisoformat(day).month)+'月'):
+        raise ValueError('stock report month')
+    if not re.search(r'(?<![0-9A-Z])'+re.escape(code)+r'(?![0-9A-Z])',str(obj.get('title',''))):
+        raise ValueError('stock report identity')
+    fields=obj.get('fields',[])
+    i=fields.index('日期');j=fields.index('收盤價')
+    d=date.fromisoformat(day)
+    target=f'{d.year-1911:03d}/{d.month:02d}/{d.day:02d}'
+    rows=[r for r in obj.get('data',[]) if str(r[i]).strip()==target]
+    if len(rows)!=1:raise ValueError('no unique same-day close')
+    p=number(rows[0][j])
+    if p<=0:raise ValueError('no positive same-day close')
+    return p
+
 def tse(day):
     y=day.replace('-','')
     mu=TW+'marginTrading/MI_MARGN?response=json&date='+y+'&selectType=ALL'
@@ -100,8 +117,25 @@ def tse(day):
             return prices
         prices,qh,qu=verified(qu,get,quotes)
         v=valuation(bal,prices,amount)
+        # An exact-date individual official quote can recover a missing aggregate row.
+        # A suspended or zero-trade security stays missing; never use a different date.
+        recovered=[];fallback_errors={}
+        if 0<len(v['missing_prices'])<=10:
+            for item in v['missing_prices']:
+                code=item['code']
+                if not re.fullmatch(r'[0-9A-Z]{4,6}',code):continue
+                u=TW+'afterTrading/STOCK_DAY?response=json&date='+y+'&stockNo='+code
+                try:
+                    px,h,src=verified(u,get,lambda x:same_day_stock_close(x,day,code))
+                    prices[code]=(px,None)
+                    recovered.append({'code':code,'lots':item['lots'],'close':float(px),'date':day,'source':src})
+                    result['sources'][src]=h
+                except Exception as e:fallback_errors[code]=str(e)[:160]
+            v=valuation(bal,prices,amount)
         if v['financing_lots']!=lots:raise ValueError('listed lot total mismatch')
         result.update(v);result['sources'][qu]=qh
+        result['same_day_price_recoveries']=recovered
+        result['same_day_price_errors']=fallback_errors
     except Exception as e:result.update(maintenance_pct=None,valuation_status='partial',valuation_error=str(e)[:180])
     return result
 

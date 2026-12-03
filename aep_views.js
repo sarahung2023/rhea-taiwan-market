@@ -75,6 +75,55 @@
    '<br>取得 '+esc(s.observed_at)+'｜僅描述，不改原研究序列。'+
    (Object.keys(s.issuer_errors||{}).length?'<br>投信補抓未取得：'+esc(Object.entries(s.issuer_errors).map(([k,v])=>k+' '+v).join('；')):'');
  }
+ // UI-only view: use the identical dated stock-monitor snapshot as the tables.
+ function paintBubbles(s,stocks,ready,period){
+  const el=$('aepBubbles'),note=$('aepBubbleNote');
+  if(!el||!note)return;
+  el.innerHTML='';
+  if(!ready||!s?.date){note.textContent='WAIT DATA｜完整連續交易日不足';return;}
+  const candidates=stocks.filter(r=>Number.isFinite(r.net_100m)&&r.net_100m!==0&&!r.missing_price_days)
+   .sort((a,b)=>Math.abs(b.net_100m)-Math.abs(a.net_100m)||String(a.code).localeCompare(String(b.code)));
+  const items=candidates.slice(0,30);
+  const missing=stocks.filter(r=>!Number.isFinite(r.net_100m)||r.missing_price_days>0).length;
+  const partial=s.state!=='complete'||s.n!==s.expected;
+  const stale=s.date!==dataset?.market_date||!!s.error;
+  const scope=s.date+'｜'+(period===1?'單日':'近'+period+'交易日')+'｜固定母體 '+s.n+'/'+s.expected+' 檔';
+  note.textContent=scope+(partial?'｜部分配對，非完整母體':'｜完整配對')+(stale?'｜保留舊日／來源異常，非最新完整資料':'')+
+   '｜有估值的非零異動 '+candidates.length+' 檔；展示前 '+items.length+' 檔｜無有效估值 '+missing+' 檔不入圖';
+  if(!items.length){el.textContent='沒有可展示的非零淨增減估值。';return;}
+  // Circle areas are proportional to absolute value above a legibility floor.
+  // Search an expanding grid around the chart centre; reject intersecting circles.
+  const max=Math.abs(items[0].net_100m), W=840, H=540, pad=5, placed=[];
+  for(const item of items){
+   const r=Math.max(36,Math.sqrt(Math.abs(item.net_100m)/max)*81);
+   let best=null,score=Infinity;
+   for(let y=r+pad;y<=H-r-pad;y+=7){
+    for(let x=r+pad;x<=W-r-pad;x+=7){
+     if(placed.some(p=>Math.hypot(p.x-x,p.y-y)<p.r+r+pad))continue;
+     const d=(x-W/2)**2+(y-H/2)**2*1.12;
+     if(d<score){best={x,y};score=d;}
+    }
+   }
+   if(!best){
+    // A fallback strip below the canvas preserves every selected stock and avoids overlaps.
+    best={x:W/2,y:Math.max(H,...placed.map(p=>p.y+p.r))+r+pad};
+   }
+   placed.push({...best,r,item});
+  }
+  const bottom=Math.max(H,...placed.map(p=>p.y+p.r+pad));
+  const sum=items.reduce((a,b)=>a+b.net_100m,0);
+  const up=items.filter(r=>r.net_100m>0).length;
+  const svg=placed.map(({x,y,r,item})=>{
+   const amount=fmt(item.net_100m,'億'), full=String(item.name??''),short=Array.from(full).length>7?Array.from(full).slice(0,6).join('')+'…':full;
+   const detail=String(item.code)+' '+full+'｜淨增減估值 '+amount+'｜增持ETF '+(item.up_etfs||[]).join('、')+'｜減持ETF '+(item.down_etfs||[]).join('、');
+   return '<g><title>'+esc(detail)+'</title><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(item.net_100m>0?'#b83d49':'#087b58')+'" stroke="#ffffff" stroke-width="1.5"/>'+
+    '<text x="'+x+'" y="'+(y-13)+'" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">'+esc(item.code)+'</text>'+
+    '<text x="'+x+'" y="'+(y+1)+'" text-anchor="middle" fill="#ffffff" font-size="11">'+esc(short)+'</text>'+
+    '<text x="'+x+'" y="'+(y+16)+'" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">'+esc(amount)+'</text></g>';
+  }).join('');
+  el.innerHTML='<p style="margin:4px 0 8px">圖內 '+items.length+' 檔淨額合計 <strong>'+fmt(sum,'億')+'</strong>｜<span style="color:#c74646">淨增持 '+up+' 檔</span>｜<span style="color:#16805b">淨減持 '+(items.length-up)+' 檔</span>（非全母體淨額）</p>'+
+   '<div style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+bottom+'" role="img" aria-label="主動式ETF個股淨增減估值泡泡圖" style="display:block;width:100%;min-width:620px;max-width:900px;margin:auto">'+svg+'</svg></div>';
+ }
  function paintStockMonitor(){
   if(!$('aepStockPanel'))return;
   const period=Number($('aepStockPeriod').value||1);
@@ -89,6 +138,7 @@
   const color=n=>!Number.isFinite(n)?'—':'<span style="color:'+(n>0?'#c74646':n<0?'#16805b':'inherit')+'">'+fmt(n)+'</span>';
   const stocks=ready&&Array.isArray(s?.stocks)?s.stocks:[];
   const complete=s?.state==='complete';
+  paintBubbles(s,stocks,ready,period);
   const oldCount=r=>period===1?(Array.isArray(r.previous_hold_etfs)?r.previous_hold_etfs.length:null):r.previous_hold_count;
   const transition=r=>num(oldCount(r))+' → '+num(r.hold_etfs.length);
   const persistence=r=>num(period===1?Number(r.net_shares>0):r.up_days)+' / '+num(period===1?Number(r.net_shares<0):r.down_days);

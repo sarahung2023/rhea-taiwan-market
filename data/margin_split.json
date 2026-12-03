@@ -1,6 +1,6 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-12-03T20:43:31+08:00",
+  "checked_at": "2026-12-03T20:56:09+08:00",
   "market_date": "2026-12-03",
   "latest_date": "2026-12-03",
   "state": "partial",
@@ -507,15 +507,15 @@
     },
     {
       "date": "2026-12-03",
-      "observed_at": "2026-12-03T20:42:56+08:00",
-      "revision_count": 1,
+      "observed_at": "2026-12-03T20:55:30+08:00",
+      "revision_count": 2,
       "markets": {
         "TSE": {
           "balance_yuan": 437891916000.0,
           "previous_balance_yuan": 434179578000.0,
           "change_yuan": 3712338000.0,
           "sources": {
-            "https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261203&selectType=ALL": "f468f6ad90f731fea7d1af3803e8b1dddaf8a2eb92cb7da118e4a65a97db878c",
+            "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261203&selectType=ALL": "f468f6ad90f731fea7d1af3803e8b1dddaf8a2eb92cb7da118e4a65a97db878c",
             "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261203&type=ALLBUT0999": "730a318cc11d82696a91697407c051db631c17a827b63442487f270d8b7185fd"
           },
           "official_precision_yuan": 1000,

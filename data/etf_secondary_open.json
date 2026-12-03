@@ -1,0 +1,5802 @@
+{
+  "version": "ETF-SECONDARY-OPEN-v1",
+  "market_date": "2026-12-03",
+  "checked_at": "2026-12-03T20:56:27+08:00",
+  "cohort": [
+    "00400A",
+    "00401A",
+    "00403A",
+    "00404A",
+    "00405A",
+    "00406A",
+    "00407A",
+    "00408A",
+    "00410A",
+    "00413A",
+    "00415A",
+    "00416A",
+    "00418A",
+    "00980A",
+    "00981A",
+    "00982A",
+    "00984A",
+    "00985A",
+    "00987A",
+    "00991A",
+    "00992A",
+    "00993A",
+    "00994A",
+    "00995A",
+    "00999A"
+  ],
+  "expected": 25,
+  "sources": {
+    "nav": {
+      "dataset": "11109",
+      "provider": "金融監督管理委員會證券期貨局／投信投顧公會",
+      "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv"
+    },
+    "quotes": {
+      "dataset": "11549",
+      "provider": "金融監督管理委員會證券期貨局／臺灣證券交易所",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+      "backup": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"
+    },
+    "holders": {
+      "dataset": "11452",
+      "provider": "金融監督管理委員會證券期貨局／臺灣集中保管結算所",
+      "url": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+      "backup": "https://openapi.tdcc.com.tw/v1/opendata/1-5"
+    }
+  },
+  "license": "https://data.gov.tw/license",
+  "status": {
+    "nav": {
+      "state": "ok",
+      "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+      "observed_at": "2026-12-03T20:56:27+08:00",
+      "hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3",
+      "dates": [
+        "2026-12-03"
+      ],
+      "n": 25,
+      "errors": []
+    },
+    "quotes": {
+      "state": "ok",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+      "observed_at": "2026-12-03T20:56:22+08:00",
+      "hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2",
+      "dates": [
+        "2026-12-03"
+      ],
+      "n": 25,
+      "errors": []
+    },
+    "holders": {
+      "state": "ok",
+      "url": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+      "observed_at": "2026-12-03T20:56:24+08:00",
+      "hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc",
+      "dates": [
+        "2026-11-27"
+      ],
+      "n": 25,
+      "errors": []
+    }
+  },
+  "institutional": {
+    "state": "LICENSE_HOLD",
+    "reason": "上市逐檔T86公開再發布及自動採集授權未取得；不採集、不存入、不以其他市場替代。",
+    "official": "https://www.twse.com.tw/zh/trading/foreign/t86.html"
+  },
+  "daily": [
+    {
+      "date": "2026-12-03",
+      "nav_n": 25,
+      "quote_n": 25,
+      "paired_n": 25,
+      "rows": [
+        {
+          "code": "00400A",
+          "nav": {
+            "nav": 12.36,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 12.32,
+            "volume_units": 37156521,
+            "value_ntd": 452114997,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.3236
+        },
+        {
+          "code": "00401A",
+          "nav": {
+            "nav": 11.82,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 11.84,
+            "volume_units": 6662726,
+            "value_ntd": 78167019,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": 0.1692
+        },
+        {
+          "code": "00403A",
+          "nav": {
+            "nav": 8.74,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 8.71,
+            "volume_units": 144181324,
+            "value_ntd": 1240674140,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.3432
+        },
+        {
+          "code": "00404A",
+          "nav": {
+            "nav": 8.29,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 8.3,
+            "volume_units": 10199312,
+            "value_ntd": 83896400,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": 0.1206
+        },
+        {
+          "code": "00405A",
+          "nav": {
+            "nav": 7.16,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 7.13,
+            "volume_units": 48812379,
+            "value_ntd": 343103400,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.419
+        },
+        {
+          "code": "00406A",
+          "nav": {
+            "nav": 7.22,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 7.21,
+            "volume_units": 604730319,
+            "value_ntd": 4300161667,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.1385
+        },
+        {
+          "code": "00407A",
+          "nav": {
+            "nav": 8.12,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 8.1,
+            "volume_units": 34815280,
+            "value_ntd": 278563024,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.2463
+        },
+        {
+          "code": "00408A",
+          "nav": {
+            "nav": 8.24,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 8.18,
+            "volume_units": 1098599,
+            "value_ntd": 8905281,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.7282
+        },
+        {
+          "code": "00410A",
+          "nav": {
+            "nav": 10.54,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 10.57,
+            "volume_units": 9728601,
+            "value_ntd": 101343715,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": 0.2846
+        },
+        {
+          "code": "00413A",
+          "nav": {
+            "nav": 10.36,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 10.31,
+            "volume_units": 5703497,
+            "value_ntd": 57860576,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.4826
+        },
+        {
+          "code": "00415A",
+          "nav": {
+            "nav": 7.79,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 7.79,
+            "volume_units": 24543778,
+            "value_ntd": 187525860,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": 0.0
+        },
+        {
+          "code": "00416A",
+          "nav": {
+            "nav": 8.81,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 8.84,
+            "volume_units": 21177544,
+            "value_ntd": 184735764,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": 0.3405
+        },
+        {
+          "code": "00418A",
+          "nav": {
+            "nav": 9.67,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 9.7,
+            "volume_units": 36250422,
+            "value_ntd": 345031490,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": 0.3102
+        },
+        {
+          "code": "00980A",
+          "nav": {
+            "nav": 19.82,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 19.76,
+            "volume_units": 6044305,
+            "value_ntd": 118243245,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.3027
+        },
+        {
+          "code": "00981A",
+          "nav": {
+            "nav": 24.15,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 24.15,
+            "volume_units": 293132366,
+            "value_ntd": 6954310226,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": 0.0
+        },
+        {
+          "code": "00982A",
+          "nav": {
+            "nav": 18.0,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 18.0,
+            "volume_units": 21719007,
+            "value_ntd": 383805805,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": 0.0
+        },
+        {
+          "code": "00984A",
+          "nav": {
+            "nav": 12.99,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 12.95,
+            "volume_units": 1930150,
+            "value_ntd": 24762988,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.3079
+        },
+        {
+          "code": "00985A",
+          "nav": {
+            "nav": 18.74,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 18.66,
+            "volume_units": 8040705,
+            "value_ntd": 148425073,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.4269
+        },
+        {
+          "code": "00987A",
+          "nav": {
+            "nav": 13.76,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 13.75,
+            "volume_units": 4744181,
+            "value_ntd": 64080916,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.0727
+        },
+        {
+          "code": "00991A",
+          "nav": {
+            "nav": 13.9,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 13.88,
+            "volume_units": 68940279,
+            "value_ntd": 943014711,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.1439
+        },
+        {
+          "code": "00992A",
+          "nav": {
+            "nav": 14.18,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 14.19,
+            "volume_units": 63586447,
+            "value_ntd": 882705291,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": 0.0705
+        },
+        {
+          "code": "00993A",
+          "nav": {
+            "nav": 10.73,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 10.73,
+            "volume_units": 10785575,
+            "value_ntd": 114452980,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": 0.0
+        },
+        {
+          "code": "00994A",
+          "nav": {
+            "nav": 13.53,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 13.44,
+            "volume_units": 2304759,
+            "value_ntd": 30617240,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.6652
+        },
+        {
+          "code": "00995A",
+          "nav": {
+            "nav": 13.52,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 13.55,
+            "volume_units": 7765492,
+            "value_ntd": 104028663,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": 0.2219
+        },
+        {
+          "code": "00999A",
+          "nav": {
+            "nav": 9.16,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-03T20:56:27+08:00",
+            "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+          },
+          "quote": {
+            "close": 9.1,
+            "volume_units": 8559501,
+            "value_ntd": 77404119,
+            "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+            "observed_at": "2026-12-03T20:56:22+08:00",
+            "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+          },
+          "premium_pct": -0.655
+        }
+      ]
+    }
+  ],
+  "weekly": [
+    {
+      "date": "2026-11-27",
+      "n": 25,
+      "rows": [
+        {
+          "code": "00400A",
+          "total": {
+            "people": 149570,
+            "units": 2600140000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 14920,
+            "units": 4446552,
+            "pct": 0.17
+          },
+          "large": {
+            "people": 72,
+            "units": 358735822,
+            "pct": 13.79
+          },
+          "tiers": {
+            "1": {
+              "people": 14920,
+              "units": 4446552,
+              "pct": 0.17
+            },
+            "2": {
+              "people": 70031,
+              "units": 173076274,
+              "pct": 6.65
+            },
+            "3": {
+              "people": 24074,
+              "units": 203703016,
+              "pct": 7.83
+            },
+            "4": {
+              "people": 8991,
+              "units": 116761509,
+              "pct": 4.49
+            },
+            "5": {
+              "people": 8205,
+              "units": 155411109,
+              "pct": 5.97
+            },
+            "6": {
+              "people": 7492,
+              "units": 197440369,
+              "pct": 7.59
+            },
+            "7": {
+              "people": 3692,
+              "units": 134294594,
+              "pct": 5.16
+            },
+            "8": {
+              "people": 3218,
+              "units": 153504347,
+              "pct": 5.9
+            },
+            "9": {
+              "people": 5541,
+              "units": 413893727,
+              "pct": 15.91
+            },
+            "10": {
+              "people": 2337,
+              "units": 331410580,
+              "pct": 12.74
+            },
+            "11": {
+              "people": 742,
+              "units": 206530009,
+              "pct": 7.94
+            },
+            "12": {
+              "people": 166,
+              "units": 81751045,
+              "pct": 3.14
+            },
+            "13": {
+              "people": 55,
+              "units": 37801723,
+              "pct": 1.45
+            },
+            "14": {
+              "people": 34,
+              "units": 31379324,
+              "pct": 1.2
+            },
+            "15": {
+              "people": 72,
+              "units": 358735822,
+              "pct": 13.79
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00401A",
+          "total": {
+            "people": 22195,
+            "units": 377895000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1808,
+            "units": 472803,
+            "pct": 0.12
+          },
+          "large": {
+            "people": 18,
+            "units": 68469496,
+            "pct": 18.11
+          },
+          "tiers": {
+            "1": {
+              "people": 1808,
+              "units": 472803,
+              "pct": 0.12
+            },
+            "2": {
+              "people": 11122,
+              "units": 27204895,
+              "pct": 7.19
+            },
+            "3": {
+              "people": 3756,
+              "units": 32777262,
+              "pct": 8.67
+            },
+            "4": {
+              "people": 1184,
+              "units": 15573907,
+              "pct": 4.12
+            },
+            "5": {
+              "people": 1188,
+              "units": 22778729,
+              "pct": 6.02
+            },
+            "6": {
+              "people": 1030,
+              "units": 27640934,
+              "pct": 7.31
+            },
+            "7": {
+              "people": 454,
+              "units": 16567823,
+              "pct": 4.38
+            },
+            "8": {
+              "people": 481,
+              "units": 23104056,
+              "pct": 6.11
+            },
+            "9": {
+              "people": 756,
+              "units": 58441648,
+              "pct": 15.46
+            },
+            "10": {
+              "people": 272,
+              "units": 38007702,
+              "pct": 10.05
+            },
+            "11": {
+              "people": 95,
+              "units": 27039673,
+              "pct": 7.15
+            },
+            "12": {
+              "people": 16,
+              "units": 8036977,
+              "pct": 2.12
+            },
+            "13": {
+              "people": 9,
+              "units": 6380095,
+              "pct": 1.68
+            },
+            "14": {
+              "people": 6,
+              "units": 5399000,
+              "pct": 1.42
+            },
+            "15": {
+              "people": 18,
+              "units": 68469496,
+              "pct": 18.11
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00403A",
+          "total": {
+            "people": 809537,
+            "units": 15103019000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 45677,
+            "units": 13854615,
+            "pct": 0.09
+          },
+          "large": {
+            "people": 337,
+            "units": 2179539495,
+            "pct": 14.43
+          },
+          "tiers": {
+            "1": {
+              "people": 45677,
+              "units": 13854615,
+              "pct": 0.09
+            },
+            "2": {
+              "people": 377497,
+              "units": 981556723,
+              "pct": 6.49
+            },
+            "3": {
+              "people": 144815,
+              "units": 1239260370,
+              "pct": 8.2
+            },
+            "4": {
+              "people": 53947,
+              "units": 710609321,
+              "pct": 4.7
+            },
+            "5": {
+              "people": 51385,
+              "units": 979902486,
+              "pct": 6.48
+            },
+            "6": {
+              "people": 45734,
+              "units": 1217466610,
+              "pct": 8.06
+            },
+            "7": {
+              "people": 21693,
+              "units": 794215329,
+              "pct": 5.25
+            },
+            "8": {
+              "people": 19984,
+              "units": 959077942,
+              "pct": 6.35
+            },
+            "9": {
+              "people": 31051,
+              "units": 2352680945,
+              "pct": 15.57
+            },
+            "10": {
+              "people": 12221,
+              "units": 1764959389,
+              "pct": 11.68
+            },
+            "11": {
+              "people": 3805,
+              "units": 1076039257,
+              "pct": 7.12
+            },
+            "12": {
+              "people": 953,
+              "units": 476817767,
+              "pct": 3.15
+            },
+            "13": {
+              "people": 241,
+              "units": 170790516,
+              "pct": 1.13
+            },
+            "14": {
+              "people": 197,
+              "units": 186248235,
+              "pct": 1.23
+            },
+            "15": {
+              "people": 337,
+              "units": 2179539495,
+              "pct": 14.43
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00404A",
+          "total": {
+            "people": 28402,
+            "units": 441795000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1252,
+            "units": 371726,
+            "pct": 0.08
+          },
+          "large": {
+            "people": 15,
+            "units": 45528248,
+            "pct": 10.3
+          },
+          "tiers": {
+            "1": {
+              "people": 1252,
+              "units": 371726,
+              "pct": 0.08
+            },
+            "2": {
+              "people": 13662,
+              "units": 36124098,
+              "pct": 8.17
+            },
+            "3": {
+              "people": 5614,
+              "units": 49294061,
+              "pct": 11.15
+            },
+            "4": {
+              "people": 1765,
+              "units": 23217528,
+              "pct": 5.25
+            },
+            "5": {
+              "people": 1881,
+              "units": 36354896,
+              "pct": 8.22
+            },
+            "6": {
+              "people": 1555,
+              "units": 41682595,
+              "pct": 9.43
+            },
+            "7": {
+              "people": 650,
+              "units": 23829519,
+              "pct": 5.39
+            },
+            "8": {
+              "people": 716,
+              "units": 34771248,
+              "pct": 7.87
+            },
+            "9": {
+              "people": 905,
+              "units": 68419856,
+              "pct": 15.48
+            },
+            "10": {
+              "people": 285,
+              "units": 42029501,
+              "pct": 9.51
+            },
+            "11": {
+              "people": 69,
+              "units": 20094724,
+              "pct": 4.54
+            },
+            "12": {
+              "people": 23,
+              "units": 11340000,
+              "pct": 2.56
+            },
+            "13": {
+              "people": 3,
+              "units": 2140000,
+              "pct": 0.48
+            },
+            "14": {
+              "people": 7,
+              "units": 6597000,
+              "pct": 1.49
+            },
+            "15": {
+              "people": 15,
+              "units": 45528248,
+              "pct": 10.3
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00405A",
+          "total": {
+            "people": 129340,
+            "units": 3012245000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 5308,
+            "units": 1627458,
+            "pct": 0.05
+          },
+          "large": {
+            "people": 101,
+            "units": 474886717,
+            "pct": 15.76
+          },
+          "tiers": {
+            "1": {
+              "people": 5308,
+              "units": 1627458,
+              "pct": 0.05
+            },
+            "2": {
+              "people": 54772,
+              "units": 146135319,
+              "pct": 4.85
+            },
+            "3": {
+              "people": 23863,
+              "units": 205407974,
+              "pct": 6.81
+            },
+            "4": {
+              "people": 9133,
+              "units": 121001738,
+              "pct": 4.01
+            },
+            "5": {
+              "people": 9361,
+              "units": 178980492,
+              "pct": 5.94
+            },
+            "6": {
+              "people": 8488,
+              "units": 227646813,
+              "pct": 7.55
+            },
+            "7": {
+              "people": 4144,
+              "units": 151790955,
+              "pct": 5.03
+            },
+            "8": {
+              "people": 4036,
+              "units": 194382840,
+              "pct": 6.45
+            },
+            "9": {
+              "people": 6368,
+              "units": 487871260,
+              "pct": 16.19
+            },
+            "10": {
+              "people": 2573,
+              "units": 375311316,
+              "pct": 12.45
+            },
+            "11": {
+              "people": 864,
+              "units": 245767093,
+              "pct": 8.15
+            },
+            "12": {
+              "people": 211,
+              "units": 105106025,
+              "pct": 3.48
+            },
+            "13": {
+              "people": 67,
+              "units": 47668000,
+              "pct": 1.58
+            },
+            "14": {
+              "people": 51,
+              "units": 48661000,
+              "pct": 1.61
+            },
+            "15": {
+              "people": 101,
+              "units": 474886717,
+              "pct": 15.76
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00406A",
+          "total": {
+            "people": 676825,
+            "units": 26197562000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 23401,
+            "units": 7652905,
+            "pct": 0.02
+          },
+          "large": {
+            "people": 1146,
+            "units": 4095847706,
+            "pct": 15.63
+          },
+          "tiers": {
+            "1": {
+              "people": 23401,
+              "units": 7652905,
+              "pct": 0.02
+            },
+            "2": {
+              "people": 225450,
+              "units": 608590040,
+              "pct": 2.32
+            },
+            "3": {
+              "people": 112727,
+              "units": 954265826,
+              "pct": 3.64
+            },
+            "4": {
+              "people": 52494,
+              "units": 690174139,
+              "pct": 2.63
+            },
+            "5": {
+              "people": 49129,
+              "units": 928416296,
+              "pct": 3.54
+            },
+            "6": {
+              "people": 52516,
+              "units": 1385250009,
+              "pct": 5.28
+            },
+            "7": {
+              "people": 30842,
+              "units": 1127353423,
+              "pct": 4.3
+            },
+            "8": {
+              "people": 25336,
+              "units": 1199759590,
+              "pct": 4.57
+            },
+            "9": {
+              "people": 55933,
+              "units": 4188596038,
+              "pct": 15.98
+            },
+            "10": {
+              "people": 29951,
+              "units": 4279801769,
+              "pct": 16.33
+            },
+            "11": {
+              "people": 12558,
+              "units": 3529907040,
+              "pct": 13.47
+            },
+            "12": {
+              "people": 3302,
+              "units": 1630553070,
+              "pct": 6.22
+            },
+            "13": {
+              "people": 1360,
+              "units": 952885013,
+              "pct": 3.63
+            },
+            "14": {
+              "people": 680,
+              "units": 618509136,
+              "pct": 2.36
+            },
+            "15": {
+              "people": 1146,
+              "units": 4095847706,
+              "pct": 15.63
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00407A",
+          "total": {
+            "people": 114487,
+            "units": 2751739000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 5562,
+            "units": 1703827,
+            "pct": 0.06
+          },
+          "large": {
+            "people": 98,
+            "units": 694709519,
+            "pct": 25.24
+          },
+          "tiers": {
+            "1": {
+              "people": 5562,
+              "units": 1703827,
+              "pct": 0.06
+            },
+            "2": {
+              "people": 52714,
+              "units": 137621883,
+              "pct": 5.0
+            },
+            "3": {
+              "people": 20591,
+              "units": 176528323,
+              "pct": 6.41
+            },
+            "4": {
+              "people": 7759,
+              "units": 102368491,
+              "pct": 3.72
+            },
+            "5": {
+              "people": 7214,
+              "units": 137449936,
+              "pct": 4.99
+            },
+            "6": {
+              "people": 6598,
+              "units": 175850640,
+              "pct": 6.39
+            },
+            "7": {
+              "people": 3181,
+              "units": 116400070,
+              "pct": 4.23
+            },
+            "8": {
+              "people": 2909,
+              "units": 139845084,
+              "pct": 5.08
+            },
+            "9": {
+              "people": 4797,
+              "units": 364976414,
+              "pct": 13.26
+            },
+            "10": {
+              "people": 1979,
+              "units": 286156477,
+              "pct": 10.39
+            },
+            "11": {
+              "people": 745,
+              "units": 212632885,
+              "pct": 7.72
+            },
+            "12": {
+              "people": 226,
+              "units": 112709285,
+              "pct": 4.09
+            },
+            "13": {
+              "people": 60,
+              "units": 42135960,
+              "pct": 1.53
+            },
+            "14": {
+              "people": 54,
+              "units": 50650206,
+              "pct": 1.84
+            },
+            "15": {
+              "people": 98,
+              "units": 694709519,
+              "pct": 25.24
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00408A",
+          "total": {
+            "people": 9286,
+            "units": 166134000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 545,
+            "units": 141827,
+            "pct": 0.08
+          },
+          "large": {
+            "people": 10,
+            "units": 32648475,
+            "pct": 19.65
+          },
+          "tiers": {
+            "1": {
+              "people": 545,
+              "units": 141827,
+              "pct": 0.08
+            },
+            "2": {
+              "people": 4827,
+              "units": 12262762,
+              "pct": 7.38
+            },
+            "3": {
+              "people": 1652,
+              "units": 14527205,
+              "pct": 8.74
+            },
+            "4": {
+              "people": 456,
+              "units": 5997855,
+              "pct": 3.61
+            },
+            "5": {
+              "people": 576,
+              "units": 11136986,
+              "pct": 6.7
+            },
+            "6": {
+              "people": 410,
+              "units": 11159433,
+              "pct": 6.71
+            },
+            "7": {
+              "people": 154,
+              "units": 5712084,
+              "pct": 3.43
+            },
+            "8": {
+              "people": 235,
+              "units": 11436631,
+              "pct": 6.88
+            },
+            "9": {
+              "people": 265,
+              "units": 21945567,
+              "pct": 13.2
+            },
+            "10": {
+              "people": 104,
+              "units": 16638418,
+              "pct": 10.01
+            },
+            "11": {
+              "people": 29,
+              "units": 7904000,
+              "pct": 4.75
+            },
+            "12": {
+              "people": 15,
+              "units": 7704000,
+              "pct": 4.63
+            },
+            "13": {
+              "people": 3,
+              "units": 2171000,
+              "pct": 1.3
+            },
+            "14": {
+              "people": 5,
+              "units": 4747757,
+              "pct": 2.85
+            },
+            "15": {
+              "people": 10,
+              "units": 32648475,
+              "pct": 19.65
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00410A",
+          "total": {
+            "people": 14603,
+            "units": 190360000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1377,
+            "units": 406284,
+            "pct": 0.21
+          },
+          "large": {
+            "people": 8,
+            "units": 24600642,
+            "pct": 12.92
+          },
+          "tiers": {
+            "1": {
+              "people": 1377,
+              "units": 406284,
+              "pct": 0.21
+            },
+            "2": {
+              "people": 8026,
+              "units": 19462940,
+              "pct": 10.22
+            },
+            "3": {
+              "people": 2336,
+              "units": 20122342,
+              "pct": 10.57
+            },
+            "4": {
+              "people": 694,
+              "units": 9136508,
+              "pct": 4.79
+            },
+            "5": {
+              "people": 703,
+              "units": 13438869,
+              "pct": 7.05
+            },
+            "6": {
+              "people": 481,
+              "units": 13053837,
+              "pct": 6.85
+            },
+            "7": {
+              "people": 245,
+              "units": 9077974,
+              "pct": 4.76
+            },
+            "8": {
+              "people": 239,
+              "units": 11634212,
+              "pct": 6.11
+            },
+            "9": {
+              "people": 310,
+              "units": 25134920,
+              "pct": 13.2
+            },
+            "10": {
+              "people": 126,
+              "units": 19205472,
+              "pct": 10.08
+            },
+            "11": {
+              "people": 36,
+              "units": 10774000,
+              "pct": 5.65
+            },
+            "12": {
+              "people": 13,
+              "units": 6766000,
+              "pct": 3.55
+            },
+            "13": {
+              "people": 3,
+              "units": 2062000,
+              "pct": 1.08
+            },
+            "14": {
+              "people": 6,
+              "units": 5484000,
+              "pct": 2.88
+            },
+            "15": {
+              "people": 8,
+              "units": 24600642,
+              "pct": 12.92
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00413A",
+          "total": {
+            "people": 6886,
+            "units": 146150000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 360,
+            "units": 88251,
+            "pct": 0.06
+          },
+          "large": {
+            "people": 5,
+            "units": 22243202,
+            "pct": 15.21
+          },
+          "tiers": {
+            "1": {
+              "people": 360,
+              "units": 88251,
+              "pct": 0.06
+            },
+            "2": {
+              "people": 3471,
+              "units": 8813886,
+              "pct": 6.03
+            },
+            "3": {
+              "people": 1231,
+              "units": 11267402,
+              "pct": 7.7
+            },
+            "4": {
+              "people": 255,
+              "units": 3458201,
+              "pct": 2.36
+            },
+            "5": {
+              "people": 481,
+              "units": 9509800,
+              "pct": 6.5
+            },
+            "6": {
+              "people": 293,
+              "units": 8262324,
+              "pct": 5.65
+            },
+            "7": {
+              "people": 94,
+              "units": 3576000,
+              "pct": 2.44
+            },
+            "8": {
+              "people": 216,
+              "units": 10694000,
+              "pct": 7.31
+            },
+            "9": {
+              "people": 315,
+              "units": 28122000,
+              "pct": 19.24
+            },
+            "10": {
+              "people": 102,
+              "units": 16621692,
+              "pct": 11.37
+            },
+            "11": {
+              "people": 46,
+              "units": 13569242,
+              "pct": 9.28
+            },
+            "12": {
+              "people": 13,
+              "units": 6660000,
+              "pct": 4.55
+            },
+            "13": {
+              "people": 2,
+              "units": 1264000,
+              "pct": 0.86
+            },
+            "14": {
+              "people": 2,
+              "units": 2000000,
+              "pct": 1.36
+            },
+            "15": {
+              "people": 5,
+              "units": 22243202,
+              "pct": 15.21
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00415A",
+          "total": {
+            "people": 61079,
+            "units": 1578190000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1541,
+            "units": 494965,
+            "pct": 0.03
+          },
+          "large": {
+            "people": 48,
+            "units": 164059741,
+            "pct": 10.39
+          },
+          "tiers": {
+            "1": {
+              "people": 1541,
+              "units": 494965,
+              "pct": 0.03
+            },
+            "2": {
+              "people": 23434,
+              "units": 65849345,
+              "pct": 4.17
+            },
+            "3": {
+              "people": 12499,
+              "units": 111615428,
+              "pct": 7.07
+            },
+            "4": {
+              "people": 3980,
+              "units": 53233307,
+              "pct": 3.37
+            },
+            "5": {
+              "people": 5167,
+              "units": 100606926,
+              "pct": 6.37
+            },
+            "6": {
+              "people": 4387,
+              "units": 121362534,
+              "pct": 7.68
+            },
+            "7": {
+              "people": 1801,
+              "units": 66983419,
+              "pct": 4.24
+            },
+            "8": {
+              "people": 2617,
+              "units": 128452053,
+              "pct": 8.13
+            },
+            "9": {
+              "people": 3642,
+              "units": 299002339,
+              "pct": 18.94
+            },
+            "10": {
+              "people": 1312,
+              "units": 202750805,
+              "pct": 12.84
+            },
+            "11": {
+              "people": 429,
+              "units": 122452138,
+              "pct": 7.75
+            },
+            "12": {
+              "people": 147,
+              "units": 74482000,
+              "pct": 4.71
+            },
+            "13": {
+              "people": 26,
+              "units": 18778000,
+              "pct": 1.18
+            },
+            "14": {
+              "people": 49,
+              "units": 48067000,
+              "pct": 3.04
+            },
+            "15": {
+              "people": 48,
+              "units": 164059741,
+              "pct": 10.39
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00416A",
+          "total": {
+            "people": 27480,
+            "units": 864097000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 550,
+            "units": 146322,
+            "pct": 0.01
+          },
+          "large": {
+            "people": 41,
+            "units": 168734558,
+            "pct": 19.52
+          },
+          "tiers": {
+            "1": {
+              "people": 550,
+              "units": 146322,
+              "pct": 0.01
+            },
+            "2": {
+              "people": 9719,
+              "units": 28711894,
+              "pct": 3.32
+            },
+            "3": {
+              "people": 6060,
+              "units": 56452261,
+              "pct": 6.53
+            },
+            "4": {
+              "people": 1440,
+              "units": 19609461,
+              "pct": 2.26
+            },
+            "5": {
+              "people": 2745,
+              "units": 54111377,
+              "pct": 6.26
+            },
+            "6": {
+              "people": 2011,
+              "units": 57157842,
+              "pct": 6.61
+            },
+            "7": {
+              "people": 702,
+              "units": 26350010,
+              "pct": 3.04
+            },
+            "8": {
+              "people": 1585,
+              "units": 78488099,
+              "pct": 9.08
+            },
+            "9": {
+              "people": 1686,
+              "units": 143334749,
+              "pct": 16.58
+            },
+            "10": {
+              "people": 616,
+              "units": 98526427,
+              "pct": 11.4
+            },
+            "11": {
+              "people": 221,
+              "units": 64536000,
+              "pct": 7.46
+            },
+            "12": {
+              "people": 63,
+              "units": 32317000,
+              "pct": 3.73
+            },
+            "13": {
+              "people": 15,
+              "units": 10275000,
+              "pct": 1.18
+            },
+            "14": {
+              "people": 26,
+              "units": 25346000,
+              "pct": 2.93
+            },
+            "15": {
+              "people": 41,
+              "units": 168734558,
+              "pct": 19.52
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00418A",
+          "total": {
+            "people": 28459,
+            "units": 989618000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1293,
+            "units": 364444,
+            "pct": 0.03
+          },
+          "large": {
+            "people": 70,
+            "units": 273878829,
+            "pct": 27.67
+          },
+          "tiers": {
+            "1": {
+              "people": 1293,
+              "units": 364444,
+              "pct": 0.03
+            },
+            "2": {
+              "people": 12062,
+              "units": 32509095,
+              "pct": 3.28
+            },
+            "3": {
+              "people": 5481,
+              "units": 49603145,
+              "pct": 5.01
+            },
+            "4": {
+              "people": 1408,
+              "units": 18915005,
+              "pct": 1.91
+            },
+            "5": {
+              "people": 2108,
+              "units": 41303057,
+              "pct": 4.17
+            },
+            "6": {
+              "people": 1661,
+              "units": 46357681,
+              "pct": 4.68
+            },
+            "7": {
+              "people": 631,
+              "units": 23337269,
+              "pct": 2.35
+            },
+            "8": {
+              "people": 1151,
+              "units": 56787243,
+              "pct": 5.73
+            },
+            "9": {
+              "people": 1449,
+              "units": 122972418,
+              "pct": 12.42
+            },
+            "10": {
+              "people": 661,
+              "units": 107595014,
+              "pct": 10.87
+            },
+            "11": {
+              "people": 274,
+              "units": 79279800,
+              "pct": 8.01
+            },
+            "12": {
+              "people": 130,
+              "units": 67245000,
+              "pct": 6.79
+            },
+            "13": {
+              "people": 34,
+              "units": 24587000,
+              "pct": 2.48
+            },
+            "14": {
+              "people": 46,
+              "units": 44883000,
+              "pct": 4.53
+            },
+            "15": {
+              "people": 70,
+              "units": 273878829,
+              "pct": 27.67
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00980A",
+          "total": {
+            "people": 74763,
+            "units": 879230000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 8678,
+            "units": 2890096,
+            "pct": 0.32
+          },
+          "large": {
+            "people": 29,
+            "units": 181989894,
+            "pct": 20.69
+          },
+          "tiers": {
+            "1": {
+              "people": 8678,
+              "units": 2890096,
+              "pct": 0.32
+            },
+            "2": {
+              "people": 39727,
+              "units": 95560512,
+              "pct": 10.86
+            },
+            "3": {
+              "people": 11857,
+              "units": 97471462,
+              "pct": 11.08
+            },
+            "4": {
+              "people": 4264,
+              "units": 55129336,
+              "pct": 6.27
+            },
+            "5": {
+              "people": 3221,
+              "units": 60466559,
+              "pct": 6.87
+            },
+            "6": {
+              "people": 2783,
+              "units": 72500753,
+              "pct": 8.24
+            },
+            "7": {
+              "people": 1230,
+              "units": 44406400,
+              "pct": 5.05
+            },
+            "8": {
+              "people": 955,
+              "units": 45242863,
+              "pct": 5.14
+            },
+            "9": {
+              "people": 1386,
+              "units": 101525695,
+              "pct": 11.54
+            },
+            "10": {
+              "people": 471,
+              "units": 66327128,
+              "pct": 7.54
+            },
+            "11": {
+              "people": 121,
+              "units": 32721754,
+              "pct": 3.72
+            },
+            "12": {
+              "people": 32,
+              "units": 15892368,
+              "pct": 1.8
+            },
+            "13": {
+              "people": 5,
+              "units": 3401000,
+              "pct": 0.38
+            },
+            "14": {
+              "people": 4,
+              "units": 3704180,
+              "pct": 0.42
+            },
+            "15": {
+              "people": 29,
+              "units": 181989894,
+              "pct": 20.69
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00981A",
+          "total": {
+            "people": 1038004,
+            "units": 13050709000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 183525,
+            "units": 59524134,
+            "pct": 0.45
+          },
+          "large": {
+            "people": 329,
+            "units": 2976370677,
+            "pct": 22.8
+          },
+          "tiers": {
+            "1": {
+              "people": 183525,
+              "units": 59524134,
+              "pct": 0.45
+            },
+            "2": {
+              "people": 511537,
+              "units": 1209051658,
+              "pct": 9.26
+            },
+            "3": {
+              "people": 143555,
+              "units": 1136255931,
+              "pct": 8.7
+            },
+            "4": {
+              "people": 58072,
+              "units": 743577211,
+              "pct": 5.69
+            },
+            "5": {
+              "people": 38996,
+              "units": 716809188,
+              "pct": 5.49
+            },
+            "6": {
+              "people": 37732,
+              "units": 964556259,
+              "pct": 7.39
+            },
+            "7": {
+              "people": 19199,
+              "units": 685479966,
+              "pct": 5.25
+            },
+            "8": {
+              "people": 12303,
+              "units": 572430927,
+              "pct": 4.38
+            },
+            "9": {
+              "people": 20965,
+              "units": 1504409815,
+              "pct": 11.52
+            },
+            "10": {
+              "people": 8106,
+              "units": 1133517815,
+              "pct": 8.68
+            },
+            "11": {
+              "people": 2669,
+              "units": 736675419,
+              "pct": 5.64
+            },
+            "12": {
+              "people": 654,
+              "units": 322102139,
+              "pct": 2.46
+            },
+            "13": {
+              "people": 205,
+              "units": 145194121,
+              "pct": 1.11
+            },
+            "14": {
+              "people": 157,
+              "units": 144762740,
+              "pct": 1.1
+            },
+            "15": {
+              "people": 329,
+              "units": 2976370677,
+              "pct": 22.8
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00982A",
+          "total": {
+            "people": 182923,
+            "units": 2441936000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 16843,
+            "units": 5675191,
+            "pct": 0.23
+          },
+          "large": {
+            "people": 45,
+            "units": 251381031,
+            "pct": 10.29
+          },
+          "tiers": {
+            "1": {
+              "people": 16843,
+              "units": 5675191,
+              "pct": 0.23
+            },
+            "2": {
+              "people": 87938,
+              "units": 219709289,
+              "pct": 8.99
+            },
+            "3": {
+              "people": 31020,
+              "units": 254825684,
+              "pct": 10.43
+            },
+            "4": {
+              "people": 12685,
+              "units": 164352232,
+              "pct": 6.73
+            },
+            "5": {
+              "people": 9957,
+              "units": 186140541,
+              "pct": 7.62
+            },
+            "6": {
+              "people": 9336,
+              "units": 242377992,
+              "pct": 9.92
+            },
+            "7": {
+              "people": 4439,
+              "units": 160182518,
+              "pct": 6.55
+            },
+            "8": {
+              "people": 3326,
+              "units": 156861261,
+              "pct": 6.42
+            },
+            "9": {
+              "people": 5127,
+              "units": 374688739,
+              "pct": 15.34
+            },
+            "10": {
+              "people": 1648,
+              "units": 229123751,
+              "pct": 9.38
+            },
+            "11": {
+              "people": 421,
+              "units": 115470958,
+              "pct": 4.72
+            },
+            "12": {
+              "people": 92,
+              "units": 45052788,
+              "pct": 1.84
+            },
+            "13": {
+              "people": 30,
+              "units": 21516000,
+              "pct": 0.88
+            },
+            "14": {
+              "people": 16,
+              "units": 14578025,
+              "pct": 0.59
+            },
+            "15": {
+              "people": 45,
+              "units": 251381031,
+              "pct": 10.29
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00984A",
+          "total": {
+            "people": 68267,
+            "units": 729458000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 6900,
+            "units": 2244521,
+            "pct": 0.3
+          },
+          "large": {
+            "people": 16,
+            "units": 82456106,
+            "pct": 11.3
+          },
+          "tiers": {
+            "1": {
+              "people": 6900,
+              "units": 2244521,
+              "pct": 0.3
+            },
+            "2": {
+              "people": 36120,
+              "units": 87923217,
+              "pct": 12.05
+            },
+            "3": {
+              "people": 11325,
+              "units": 94401557,
+              "pct": 12.94
+            },
+            "4": {
+              "people": 3914,
+              "units": 50743765,
+              "pct": 6.95
+            },
+            "5": {
+              "people": 3297,
+              "units": 62222719,
+              "pct": 8.52
+            },
+            "6": {
+              "people": 2746,
+              "units": 71984754,
+              "pct": 9.86
+            },
+            "7": {
+              "people": 1227,
+              "units": 44480967,
+              "pct": 6.09
+            },
+            "8": {
+              "people": 955,
+              "units": 45253333,
+              "pct": 6.2
+            },
+            "9": {
+              "people": 1294,
+              "units": 96120753,
+              "pct": 13.17
+            },
+            "10": {
+              "people": 357,
+              "units": 49253395,
+              "pct": 6.75
+            },
+            "11": {
+              "people": 84,
+              "units": 22471656,
+              "pct": 3.08
+            },
+            "12": {
+              "people": 20,
+              "units": 10109755,
+              "pct": 1.38
+            },
+            "13": {
+              "people": 7,
+              "units": 5077000,
+              "pct": 0.69
+            },
+            "14": {
+              "people": 5,
+              "units": 4714502,
+              "pct": 0.64
+            },
+            "15": {
+              "people": 16,
+              "units": 82456106,
+              "pct": 11.3
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00985A",
+          "total": {
+            "people": 153892,
+            "units": 1489789000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 12090,
+            "units": 4123943,
+            "pct": 0.27
+          },
+          "large": {
+            "people": 27,
+            "units": 128040135,
+            "pct": 8.59
+          },
+          "tiers": {
+            "1": {
+              "people": 12090,
+              "units": 4123943,
+              "pct": 0.27
+            },
+            "2": {
+              "people": 87294,
+              "units": 215601854,
+              "pct": 14.47
+            },
+            "3": {
+              "people": 26280,
+              "units": 215365111,
+              "pct": 14.45
+            },
+            "4": {
+              "people": 8938,
+              "units": 115949566,
+              "pct": 7.78
+            },
+            "5": {
+              "people": 6500,
+              "units": 122089354,
+              "pct": 8.19
+            },
+            "6": {
+              "people": 5189,
+              "units": 134610562,
+              "pct": 9.03
+            },
+            "7": {
+              "people": 2395,
+              "units": 86844551,
+              "pct": 5.82
+            },
+            "8": {
+              "people": 1678,
+              "units": 79311992,
+              "pct": 5.32
+            },
+            "9": {
+              "people": 2400,
+              "units": 175222710,
+              "pct": 11.76
+            },
+            "10": {
+              "people": 816,
+              "units": 112784090,
+              "pct": 7.57
+            },
+            "11": {
+              "people": 217,
+              "units": 59437607,
+              "pct": 3.98
+            },
+            "12": {
+              "people": 46,
+              "units": 22834420,
+              "pct": 1.53
+            },
+            "13": {
+              "people": 12,
+              "units": 8109000,
+              "pct": 0.54
+            },
+            "14": {
+              "people": 10,
+              "units": 9469105,
+              "pct": 0.63
+            },
+            "15": {
+              "people": 27,
+              "units": 128040135,
+              "pct": 8.59
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00987A",
+          "total": {
+            "people": 15875,
+            "units": 159643000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1654,
+            "units": 476727,
+            "pct": 0.29
+          },
+          "large": {
+            "people": 9,
+            "units": 25342627,
+            "pct": 15.87
+          },
+          "tiers": {
+            "1": {
+              "people": 1654,
+              "units": 476727,
+              "pct": 0.29
+            },
+            "2": {
+              "people": 9066,
+              "units": 21844421,
+              "pct": 13.68
+            },
+            "3": {
+              "people": 2545,
+              "units": 21768306,
+              "pct": 13.63
+            },
+            "4": {
+              "people": 724,
+              "units": 9499935,
+              "pct": 5.95
+            },
+            "5": {
+              "people": 643,
+              "units": 12288103,
+              "pct": 7.69
+            },
+            "6": {
+              "people": 531,
+              "units": 14025784,
+              "pct": 8.78
+            },
+            "7": {
+              "people": 198,
+              "units": 7237455,
+              "pct": 4.53
+            },
+            "8": {
+              "people": 170,
+              "units": 8238100,
+              "pct": 5.16
+            },
+            "9": {
+              "people": 237,
+              "units": 17834017,
+              "pct": 11.17
+            },
+            "10": {
+              "people": 71,
+              "units": 10007780,
+              "pct": 6.26
+            },
+            "11": {
+              "people": 17,
+              "units": 4957745,
+              "pct": 3.1
+            },
+            "12": {
+              "people": 6,
+              "units": 3154000,
+              "pct": 1.97
+            },
+            "13": {
+              "people": 3,
+              "units": 1968000,
+              "pct": 1.23
+            },
+            "14": {
+              "people": 1,
+              "units": 1000000,
+              "pct": 0.62
+            },
+            "15": {
+              "people": 9,
+              "units": 25342627,
+              "pct": 15.87
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00991A",
+          "total": {
+            "people": 322133,
+            "units": 5869416000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 33214,
+            "units": 11249062,
+            "pct": 0.19
+          },
+          "large": {
+            "people": 135,
+            "units": 2034474217,
+            "pct": 34.66
+          },
+          "tiers": {
+            "1": {
+              "people": 33214,
+              "units": 11249062,
+              "pct": 0.19
+            },
+            "2": {
+              "people": 158151,
+              "units": 392496564,
+              "pct": 6.68
+            },
+            "3": {
+              "people": 52768,
+              "units": 431147890,
+              "pct": 7.34
+            },
+            "4": {
+              "people": 21146,
+              "units": 274060149,
+              "pct": 4.66
+            },
+            "5": {
+              "people": 15984,
+              "units": 298237661,
+              "pct": 5.08
+            },
+            "6": {
+              "people": 15279,
+              "units": 396192548,
+              "pct": 6.75
+            },
+            "7": {
+              "people": 7131,
+              "units": 257112072,
+              "pct": 4.38
+            },
+            "8": {
+              "people": 5449,
+              "units": 257336460,
+              "pct": 4.38
+            },
+            "9": {
+              "people": 8613,
+              "units": 630427289,
+              "pct": 10.74
+            },
+            "10": {
+              "people": 2984,
+              "units": 421131876,
+              "pct": 7.17
+            },
+            "11": {
+              "people": 944,
+              "units": 264448725,
+              "pct": 4.5
+            },
+            "12": {
+              "people": 215,
+              "units": 107450040,
+              "pct": 1.83
+            },
+            "13": {
+              "people": 79,
+              "units": 55484447,
+              "pct": 0.94
+            },
+            "14": {
+              "people": 41,
+              "units": 38167000,
+              "pct": 0.65
+            },
+            "15": {
+              "people": 135,
+              "units": 2034474217,
+              "pct": 34.66
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00992A",
+          "total": {
+            "people": 206334,
+            "units": 3143455000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 16096,
+            "units": 5468150,
+            "pct": 0.17
+          },
+          "large": {
+            "people": 85,
+            "units": 346147623,
+            "pct": 11.01
+          },
+          "tiers": {
+            "1": {
+              "people": 16096,
+              "units": 5468150,
+              "pct": 0.17
+            },
+            "2": {
+              "people": 98109,
+              "units": 248029532,
+              "pct": 7.89
+            },
+            "3": {
+              "people": 35941,
+              "units": 300334583,
+              "pct": 9.55
+            },
+            "4": {
+              "people": 14217,
+              "units": 185217707,
+              "pct": 5.89
+            },
+            "5": {
+              "people": 11754,
+              "units": 221361839,
+              "pct": 7.04
+            },
+            "6": {
+              "people": 11118,
+              "units": 291305387,
+              "pct": 9.26
+            },
+            "7": {
+              "people": 5173,
+              "units": 187652092,
+              "pct": 5.96
+            },
+            "8": {
+              "people": 4152,
+              "units": 197254319,
+              "pct": 6.27
+            },
+            "9": {
+              "people": 6406,
+              "units": 476430610,
+              "pct": 15.15
+            },
+            "10": {
+              "people": 2290,
+              "units": 325936612,
+              "pct": 10.36
+            },
+            "11": {
+              "people": 739,
+              "units": 204914339,
+              "pct": 6.51
+            },
+            "12": {
+              "people": 170,
+              "units": 84642208,
+              "pct": 2.69
+            },
+            "13": {
+              "people": 45,
+              "units": 32081004,
+              "pct": 1.02
+            },
+            "14": {
+              "people": 39,
+              "units": 36678995,
+              "pct": 1.16
+            },
+            "15": {
+              "people": 85,
+              "units": 346147623,
+              "pct": 11.01
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00993A",
+          "total": {
+            "people": 44150,
+            "units": 753591000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 2760,
+            "units": 872424,
+            "pct": 0.11
+          },
+          "large": {
+            "people": 21,
+            "units": 122232586,
+            "pct": 16.22
+          },
+          "tiers": {
+            "1": {
+              "people": 2760,
+              "units": 872424,
+              "pct": 0.11
+            },
+            "2": {
+              "people": 21525,
+              "units": 55938204,
+              "pct": 7.42
+            },
+            "3": {
+              "people": 8248,
+              "units": 71971685,
+              "pct": 9.55
+            },
+            "4": {
+              "people": 2501,
+              "units": 33065550,
+              "pct": 4.38
+            },
+            "5": {
+              "people": 2795,
+              "units": 53991121,
+              "pct": 7.16
+            },
+            "6": {
+              "people": 2245,
+              "units": 61160294,
+              "pct": 8.11
+            },
+            "7": {
+              "people": 825,
+              "units": 30491245,
+              "pct": 4.04
+            },
+            "8": {
+              "people": 1184,
+              "units": 57795364,
+              "pct": 7.66
+            },
+            "9": {
+              "people": 1386,
+              "units": 110530974,
+              "pct": 14.66
+            },
+            "10": {
+              "people": 420,
+              "units": 63592637,
+              "pct": 8.43
+            },
+            "11": {
+              "people": 165,
+              "units": 48198865,
+              "pct": 6.39
+            },
+            "12": {
+              "people": 55,
+              "units": 27617051,
+              "pct": 3.66
+            },
+            "13": {
+              "people": 11,
+              "units": 7583000,
+              "pct": 1.0
+            },
+            "14": {
+              "people": 9,
+              "units": 8550000,
+              "pct": 1.13
+            },
+            "15": {
+              "people": 21,
+              "units": 122232586,
+              "pct": 16.22
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00994A",
+          "total": {
+            "people": 24928,
+            "units": 232190000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 3501,
+            "units": 908257,
+            "pct": 0.39
+          },
+          "large": {
+            "people": 7,
+            "units": 20233768,
+            "pct": 8.71
+          },
+          "tiers": {
+            "1": {
+              "people": 3501,
+              "units": 908257,
+              "pct": 0.39
+            },
+            "2": {
+              "people": 14023,
+              "units": 31897664,
+              "pct": 13.73
+            },
+            "3": {
+              "people": 3449,
+              "units": 29002579,
+              "pct": 12.49
+            },
+            "4": {
+              "people": 1122,
+              "units": 14578884,
+              "pct": 6.27
+            },
+            "5": {
+              "people": 907,
+              "units": 17215436,
+              "pct": 7.41
+            },
+            "6": {
+              "people": 779,
+              "units": 20598697,
+              "pct": 8.87
+            },
+            "7": {
+              "people": 299,
+              "units": 10888427,
+              "pct": 4.68
+            },
+            "8": {
+              "people": 280,
+              "units": 13446258,
+              "pct": 5.79
+            },
+            "9": {
+              "people": 380,
+              "units": 28964245,
+              "pct": 12.47
+            },
+            "10": {
+              "people": 114,
+              "units": 17126635,
+              "pct": 7.37
+            },
+            "11": {
+              "people": 44,
+              "units": 13139002,
+              "pct": 5.65
+            },
+            "12": {
+              "people": 16,
+              "units": 7978148,
+              "pct": 3.43
+            },
+            "13": {
+              "people": 2,
+              "units": 1489000,
+              "pct": 0.64
+            },
+            "14": {
+              "people": 5,
+              "units": 4723000,
+              "pct": 2.03
+            },
+            "15": {
+              "people": 7,
+              "units": 20233768,
+              "pct": 8.71
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00995A",
+          "total": {
+            "people": 23406,
+            "units": 292535000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1807,
+            "units": 553681,
+            "pct": 0.18
+          },
+          "large": {
+            "people": 9,
+            "units": 43839579,
+            "pct": 14.98
+          },
+          "tiers": {
+            "1": {
+              "people": 1807,
+              "units": 553681,
+              "pct": 0.18
+            },
+            "2": {
+              "people": 12528,
+              "units": 31565623,
+              "pct": 10.79
+            },
+            "3": {
+              "people": 4191,
+              "units": 35990344,
+              "pct": 12.3
+            },
+            "4": {
+              "people": 1333,
+              "units": 17449445,
+              "pct": 5.96
+            },
+            "5": {
+              "people": 1170,
+              "units": 22366377,
+              "pct": 7.64
+            },
+            "6": {
+              "people": 854,
+              "units": 22920725,
+              "pct": 7.83
+            },
+            "7": {
+              "people": 387,
+              "units": 14069957,
+              "pct": 4.8
+            },
+            "8": {
+              "people": 425,
+              "units": 20425673,
+              "pct": 6.98
+            },
+            "9": {
+              "people": 493,
+              "units": 37924368,
+              "pct": 12.96
+            },
+            "10": {
+              "people": 141,
+              "units": 20195259,
+              "pct": 6.9
+            },
+            "11": {
+              "people": 49,
+              "units": 13896733,
+              "pct": 4.75
+            },
+            "12": {
+              "people": 12,
+              "units": 5707700,
+              "pct": 1.95
+            },
+            "13": {
+              "people": 4,
+              "units": 2770000,
+              "pct": 0.94
+            },
+            "14": {
+              "people": 3,
+              "units": 2859536,
+              "pct": 0.97
+            },
+            "15": {
+              "people": 9,
+              "units": 43839579,
+              "pct": 14.98
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        {
+          "code": "00999A",
+          "total": {
+            "people": 83246,
+            "units": 1072017000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 4500,
+            "units": 1341053,
+            "pct": 0.12
+          },
+          "large": {
+            "people": 22,
+            "units": 88503323,
+            "pct": 8.25
+          },
+          "tiers": {
+            "1": {
+              "people": 4500,
+              "units": 1341053,
+              "pct": 0.12
+            },
+            "2": {
+              "people": 43669,
+              "units": 110631501,
+              "pct": 10.31
+            },
+            "3": {
+              "people": 15626,
+              "units": 136667994,
+              "pct": 12.74
+            },
+            "4": {
+              "people": 4727,
+              "units": 62274495,
+              "pct": 5.8
+            },
+            "5": {
+              "people": 4713,
+              "units": 90400750,
+              "pct": 8.43
+            },
+            "6": {
+              "people": 3746,
+              "units": 100284461,
+              "pct": 9.35
+            },
+            "7": {
+              "people": 1613,
+              "units": 59164136,
+              "pct": 5.51
+            },
+            "8": {
+              "people": 1665,
+              "units": 80497330,
+              "pct": 7.5
+            },
+            "9": {
+              "people": 2043,
+              "units": 157383886,
+              "pct": 14.68
+            },
+            "10": {
+              "people": 691,
+              "units": 98919928,
+              "pct": 9.22
+            },
+            "11": {
+              "people": 165,
+              "units": 45840632,
+              "pct": 4.27
+            },
+            "12": {
+              "people": 43,
+              "units": 21462000,
+              "pct": 2.0
+            },
+            "13": {
+              "people": 12,
+              "units": 8227511,
+              "pct": 0.76
+            },
+            "14": {
+              "people": 11,
+              "units": 10418000,
+              "pct": 0.97
+            },
+            "15": {
+              "people": 22,
+              "units": 88503323,
+              "pct": 8.25
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "nav": {
+      "2026-12-03": {
+        "00994A": {
+          "nav": 13.53,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00408A": {
+          "nav": 8.24,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00413A": {
+          "nav": 10.36,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00981A": {
+          "nav": 24.15,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00403A": {
+          "nav": 8.74,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00405A": {
+          "nav": 7.16,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00401A": {
+          "nav": 11.82,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00982A": {
+          "nav": 18.0,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00992A": {
+          "nav": 14.18,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00415A": {
+          "nav": 7.79,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00404A": {
+          "nav": 8.29,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00991A": {
+          "nav": 13.9,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00418A": {
+          "nav": 9.67,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00410A": {
+          "nav": 10.54,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00995A": {
+          "nav": 13.52,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00406A": {
+          "nav": 7.22,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00980A": {
+          "nav": 19.82,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00985A": {
+          "nav": 18.74,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00999A": {
+          "nav": 9.16,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00984A": {
+          "nav": 12.99,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00993A": {
+          "nav": 10.73,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00400A": {
+          "nav": 12.36,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00407A": {
+          "nav": 8.12,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00987A": {
+          "nav": 13.76,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        },
+        "00416A": {
+          "nav": 8.81,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-03T20:56:27+08:00",
+          "source_hash": "12bad70fa318849c4f95f40d07665692e148017f9ce3134a779cfe442b669bd3"
+        }
+      }
+    },
+    "quotes": {
+      "2026-12-03": {
+        "00400A": {
+          "close": 12.32,
+          "volume_units": 37156521,
+          "value_ntd": 452114997,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00401A": {
+          "close": 11.84,
+          "volume_units": 6662726,
+          "value_ntd": 78167019,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00403A": {
+          "close": 8.71,
+          "volume_units": 144181324,
+          "value_ntd": 1240674140,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00404A": {
+          "close": 8.3,
+          "volume_units": 10199312,
+          "value_ntd": 83896400,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00405A": {
+          "close": 7.13,
+          "volume_units": 48812379,
+          "value_ntd": 343103400,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00406A": {
+          "close": 7.21,
+          "volume_units": 604730319,
+          "value_ntd": 4300161667,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00407A": {
+          "close": 8.1,
+          "volume_units": 34815280,
+          "value_ntd": 278563024,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00408A": {
+          "close": 8.18,
+          "volume_units": 1098599,
+          "value_ntd": 8905281,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00410A": {
+          "close": 10.57,
+          "volume_units": 9728601,
+          "value_ntd": 101343715,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00413A": {
+          "close": 10.31,
+          "volume_units": 5703497,
+          "value_ntd": 57860576,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00415A": {
+          "close": 7.79,
+          "volume_units": 24543778,
+          "value_ntd": 187525860,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00416A": {
+          "close": 8.84,
+          "volume_units": 21177544,
+          "value_ntd": 184735764,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00418A": {
+          "close": 9.7,
+          "volume_units": 36250422,
+          "value_ntd": 345031490,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00980A": {
+          "close": 19.76,
+          "volume_units": 6044305,
+          "value_ntd": 118243245,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00981A": {
+          "close": 24.15,
+          "volume_units": 293132366,
+          "value_ntd": 6954310226,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00982A": {
+          "close": 18.0,
+          "volume_units": 21719007,
+          "value_ntd": 383805805,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00984A": {
+          "close": 12.95,
+          "volume_units": 1930150,
+          "value_ntd": 24762988,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00985A": {
+          "close": 18.66,
+          "volume_units": 8040705,
+          "value_ntd": 148425073,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00987A": {
+          "close": 13.75,
+          "volume_units": 4744181,
+          "value_ntd": 64080916,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00991A": {
+          "close": 13.88,
+          "volume_units": 68940279,
+          "value_ntd": 943014711,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00992A": {
+          "close": 14.19,
+          "volume_units": 63586447,
+          "value_ntd": 882705291,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00993A": {
+          "close": 10.73,
+          "volume_units": 10785575,
+          "value_ntd": 114452980,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00994A": {
+          "close": 13.44,
+          "volume_units": 2304759,
+          "value_ntd": 30617240,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00995A": {
+          "close": 13.55,
+          "volume_units": 7765492,
+          "value_ntd": 104028663,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        },
+        "00999A": {
+          "close": 9.1,
+          "volume_units": 8559501,
+          "value_ntd": 77404119,
+          "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+          "observed_at": "2026-12-03T20:56:22+08:00",
+          "source_hash": "8e651ea8905be9952f22aef40924e97c9f5599df07c7f00aa44e193268bca6a2"
+        }
+      }
+    },
+    "holders": {
+      "2026-11-27": {
+        "00400A": {
+          "total": {
+            "people": 149570,
+            "units": 2600140000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 14920,
+            "units": 4446552,
+            "pct": 0.17
+          },
+          "large": {
+            "people": 72,
+            "units": 358735822,
+            "pct": 13.79
+          },
+          "tiers": {
+            "1": {
+              "people": 14920,
+              "units": 4446552,
+              "pct": 0.17
+            },
+            "2": {
+              "people": 70031,
+              "units": 173076274,
+              "pct": 6.65
+            },
+            "3": {
+              "people": 24074,
+              "units": 203703016,
+              "pct": 7.83
+            },
+            "4": {
+              "people": 8991,
+              "units": 116761509,
+              "pct": 4.49
+            },
+            "5": {
+              "people": 8205,
+              "units": 155411109,
+              "pct": 5.97
+            },
+            "6": {
+              "people": 7492,
+              "units": 197440369,
+              "pct": 7.59
+            },
+            "7": {
+              "people": 3692,
+              "units": 134294594,
+              "pct": 5.16
+            },
+            "8": {
+              "people": 3218,
+              "units": 153504347,
+              "pct": 5.9
+            },
+            "9": {
+              "people": 5541,
+              "units": 413893727,
+              "pct": 15.91
+            },
+            "10": {
+              "people": 2337,
+              "units": 331410580,
+              "pct": 12.74
+            },
+            "11": {
+              "people": 742,
+              "units": 206530009,
+              "pct": 7.94
+            },
+            "12": {
+              "people": 166,
+              "units": 81751045,
+              "pct": 3.14
+            },
+            "13": {
+              "people": 55,
+              "units": 37801723,
+              "pct": 1.45
+            },
+            "14": {
+              "people": 34,
+              "units": 31379324,
+              "pct": 1.2
+            },
+            "15": {
+              "people": 72,
+              "units": 358735822,
+              "pct": 13.79
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00401A": {
+          "total": {
+            "people": 22195,
+            "units": 377895000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1808,
+            "units": 472803,
+            "pct": 0.12
+          },
+          "large": {
+            "people": 18,
+            "units": 68469496,
+            "pct": 18.11
+          },
+          "tiers": {
+            "1": {
+              "people": 1808,
+              "units": 472803,
+              "pct": 0.12
+            },
+            "2": {
+              "people": 11122,
+              "units": 27204895,
+              "pct": 7.19
+            },
+            "3": {
+              "people": 3756,
+              "units": 32777262,
+              "pct": 8.67
+            },
+            "4": {
+              "people": 1184,
+              "units": 15573907,
+              "pct": 4.12
+            },
+            "5": {
+              "people": 1188,
+              "units": 22778729,
+              "pct": 6.02
+            },
+            "6": {
+              "people": 1030,
+              "units": 27640934,
+              "pct": 7.31
+            },
+            "7": {
+              "people": 454,
+              "units": 16567823,
+              "pct": 4.38
+            },
+            "8": {
+              "people": 481,
+              "units": 23104056,
+              "pct": 6.11
+            },
+            "9": {
+              "people": 756,
+              "units": 58441648,
+              "pct": 15.46
+            },
+            "10": {
+              "people": 272,
+              "units": 38007702,
+              "pct": 10.05
+            },
+            "11": {
+              "people": 95,
+              "units": 27039673,
+              "pct": 7.15
+            },
+            "12": {
+              "people": 16,
+              "units": 8036977,
+              "pct": 2.12
+            },
+            "13": {
+              "people": 9,
+              "units": 6380095,
+              "pct": 1.68
+            },
+            "14": {
+              "people": 6,
+              "units": 5399000,
+              "pct": 1.42
+            },
+            "15": {
+              "people": 18,
+              "units": 68469496,
+              "pct": 18.11
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00403A": {
+          "total": {
+            "people": 809537,
+            "units": 15103019000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 45677,
+            "units": 13854615,
+            "pct": 0.09
+          },
+          "large": {
+            "people": 337,
+            "units": 2179539495,
+            "pct": 14.43
+          },
+          "tiers": {
+            "1": {
+              "people": 45677,
+              "units": 13854615,
+              "pct": 0.09
+            },
+            "2": {
+              "people": 377497,
+              "units": 981556723,
+              "pct": 6.49
+            },
+            "3": {
+              "people": 144815,
+              "units": 1239260370,
+              "pct": 8.2
+            },
+            "4": {
+              "people": 53947,
+              "units": 710609321,
+              "pct": 4.7
+            },
+            "5": {
+              "people": 51385,
+              "units": 979902486,
+              "pct": 6.48
+            },
+            "6": {
+              "people": 45734,
+              "units": 1217466610,
+              "pct": 8.06
+            },
+            "7": {
+              "people": 21693,
+              "units": 794215329,
+              "pct": 5.25
+            },
+            "8": {
+              "people": 19984,
+              "units": 959077942,
+              "pct": 6.35
+            },
+            "9": {
+              "people": 31051,
+              "units": 2352680945,
+              "pct": 15.57
+            },
+            "10": {
+              "people": 12221,
+              "units": 1764959389,
+              "pct": 11.68
+            },
+            "11": {
+              "people": 3805,
+              "units": 1076039257,
+              "pct": 7.12
+            },
+            "12": {
+              "people": 953,
+              "units": 476817767,
+              "pct": 3.15
+            },
+            "13": {
+              "people": 241,
+              "units": 170790516,
+              "pct": 1.13
+            },
+            "14": {
+              "people": 197,
+              "units": 186248235,
+              "pct": 1.23
+            },
+            "15": {
+              "people": 337,
+              "units": 2179539495,
+              "pct": 14.43
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00404A": {
+          "total": {
+            "people": 28402,
+            "units": 441795000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1252,
+            "units": 371726,
+            "pct": 0.08
+          },
+          "large": {
+            "people": 15,
+            "units": 45528248,
+            "pct": 10.3
+          },
+          "tiers": {
+            "1": {
+              "people": 1252,
+              "units": 371726,
+              "pct": 0.08
+            },
+            "2": {
+              "people": 13662,
+              "units": 36124098,
+              "pct": 8.17
+            },
+            "3": {
+              "people": 5614,
+              "units": 49294061,
+              "pct": 11.15
+            },
+            "4": {
+              "people": 1765,
+              "units": 23217528,
+              "pct": 5.25
+            },
+            "5": {
+              "people": 1881,
+              "units": 36354896,
+              "pct": 8.22
+            },
+            "6": {
+              "people": 1555,
+              "units": 41682595,
+              "pct": 9.43
+            },
+            "7": {
+              "people": 650,
+              "units": 23829519,
+              "pct": 5.39
+            },
+            "8": {
+              "people": 716,
+              "units": 34771248,
+              "pct": 7.87
+            },
+            "9": {
+              "people": 905,
+              "units": 68419856,
+              "pct": 15.48
+            },
+            "10": {
+              "people": 285,
+              "units": 42029501,
+              "pct": 9.51
+            },
+            "11": {
+              "people": 69,
+              "units": 20094724,
+              "pct": 4.54
+            },
+            "12": {
+              "people": 23,
+              "units": 11340000,
+              "pct": 2.56
+            },
+            "13": {
+              "people": 3,
+              "units": 2140000,
+              "pct": 0.48
+            },
+            "14": {
+              "people": 7,
+              "units": 6597000,
+              "pct": 1.49
+            },
+            "15": {
+              "people": 15,
+              "units": 45528248,
+              "pct": 10.3
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00405A": {
+          "total": {
+            "people": 129340,
+            "units": 3012245000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 5308,
+            "units": 1627458,
+            "pct": 0.05
+          },
+          "large": {
+            "people": 101,
+            "units": 474886717,
+            "pct": 15.76
+          },
+          "tiers": {
+            "1": {
+              "people": 5308,
+              "units": 1627458,
+              "pct": 0.05
+            },
+            "2": {
+              "people": 54772,
+              "units": 146135319,
+              "pct": 4.85
+            },
+            "3": {
+              "people": 23863,
+              "units": 205407974,
+              "pct": 6.81
+            },
+            "4": {
+              "people": 9133,
+              "units": 121001738,
+              "pct": 4.01
+            },
+            "5": {
+              "people": 9361,
+              "units": 178980492,
+              "pct": 5.94
+            },
+            "6": {
+              "people": 8488,
+              "units": 227646813,
+              "pct": 7.55
+            },
+            "7": {
+              "people": 4144,
+              "units": 151790955,
+              "pct": 5.03
+            },
+            "8": {
+              "people": 4036,
+              "units": 194382840,
+              "pct": 6.45
+            },
+            "9": {
+              "people": 6368,
+              "units": 487871260,
+              "pct": 16.19
+            },
+            "10": {
+              "people": 2573,
+              "units": 375311316,
+              "pct": 12.45
+            },
+            "11": {
+              "people": 864,
+              "units": 245767093,
+              "pct": 8.15
+            },
+            "12": {
+              "people": 211,
+              "units": 105106025,
+              "pct": 3.48
+            },
+            "13": {
+              "people": 67,
+              "units": 47668000,
+              "pct": 1.58
+            },
+            "14": {
+              "people": 51,
+              "units": 48661000,
+              "pct": 1.61
+            },
+            "15": {
+              "people": 101,
+              "units": 474886717,
+              "pct": 15.76
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00406A": {
+          "total": {
+            "people": 676825,
+            "units": 26197562000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 23401,
+            "units": 7652905,
+            "pct": 0.02
+          },
+          "large": {
+            "people": 1146,
+            "units": 4095847706,
+            "pct": 15.63
+          },
+          "tiers": {
+            "1": {
+              "people": 23401,
+              "units": 7652905,
+              "pct": 0.02
+            },
+            "2": {
+              "people": 225450,
+              "units": 608590040,
+              "pct": 2.32
+            },
+            "3": {
+              "people": 112727,
+              "units": 954265826,
+              "pct": 3.64
+            },
+            "4": {
+              "people": 52494,
+              "units": 690174139,
+              "pct": 2.63
+            },
+            "5": {
+              "people": 49129,
+              "units": 928416296,
+              "pct": 3.54
+            },
+            "6": {
+              "people": 52516,
+              "units": 1385250009,
+              "pct": 5.28
+            },
+            "7": {
+              "people": 30842,
+              "units": 1127353423,
+              "pct": 4.3
+            },
+            "8": {
+              "people": 25336,
+              "units": 1199759590,
+              "pct": 4.57
+            },
+            "9": {
+              "people": 55933,
+              "units": 4188596038,
+              "pct": 15.98
+            },
+            "10": {
+              "people": 29951,
+              "units": 4279801769,
+              "pct": 16.33
+            },
+            "11": {
+              "people": 12558,
+              "units": 3529907040,
+              "pct": 13.47
+            },
+            "12": {
+              "people": 3302,
+              "units": 1630553070,
+              "pct": 6.22
+            },
+            "13": {
+              "people": 1360,
+              "units": 952885013,
+              "pct": 3.63
+            },
+            "14": {
+              "people": 680,
+              "units": 618509136,
+              "pct": 2.36
+            },
+            "15": {
+              "people": 1146,
+              "units": 4095847706,
+              "pct": 15.63
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00407A": {
+          "total": {
+            "people": 114487,
+            "units": 2751739000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 5562,
+            "units": 1703827,
+            "pct": 0.06
+          },
+          "large": {
+            "people": 98,
+            "units": 694709519,
+            "pct": 25.24
+          },
+          "tiers": {
+            "1": {
+              "people": 5562,
+              "units": 1703827,
+              "pct": 0.06
+            },
+            "2": {
+              "people": 52714,
+              "units": 137621883,
+              "pct": 5.0
+            },
+            "3": {
+              "people": 20591,
+              "units": 176528323,
+              "pct": 6.41
+            },
+            "4": {
+              "people": 7759,
+              "units": 102368491,
+              "pct": 3.72
+            },
+            "5": {
+              "people": 7214,
+              "units": 137449936,
+              "pct": 4.99
+            },
+            "6": {
+              "people": 6598,
+              "units": 175850640,
+              "pct": 6.39
+            },
+            "7": {
+              "people": 3181,
+              "units": 116400070,
+              "pct": 4.23
+            },
+            "8": {
+              "people": 2909,
+              "units": 139845084,
+              "pct": 5.08
+            },
+            "9": {
+              "people": 4797,
+              "units": 364976414,
+              "pct": 13.26
+            },
+            "10": {
+              "people": 1979,
+              "units": 286156477,
+              "pct": 10.39
+            },
+            "11": {
+              "people": 745,
+              "units": 212632885,
+              "pct": 7.72
+            },
+            "12": {
+              "people": 226,
+              "units": 112709285,
+              "pct": 4.09
+            },
+            "13": {
+              "people": 60,
+              "units": 42135960,
+              "pct": 1.53
+            },
+            "14": {
+              "people": 54,
+              "units": 50650206,
+              "pct": 1.84
+            },
+            "15": {
+              "people": 98,
+              "units": 694709519,
+              "pct": 25.24
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00408A": {
+          "total": {
+            "people": 9286,
+            "units": 166134000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 545,
+            "units": 141827,
+            "pct": 0.08
+          },
+          "large": {
+            "people": 10,
+            "units": 32648475,
+            "pct": 19.65
+          },
+          "tiers": {
+            "1": {
+              "people": 545,
+              "units": 141827,
+              "pct": 0.08
+            },
+            "2": {
+              "people": 4827,
+              "units": 12262762,
+              "pct": 7.38
+            },
+            "3": {
+              "people": 1652,
+              "units": 14527205,
+              "pct": 8.74
+            },
+            "4": {
+              "people": 456,
+              "units": 5997855,
+              "pct": 3.61
+            },
+            "5": {
+              "people": 576,
+              "units": 11136986,
+              "pct": 6.7
+            },
+            "6": {
+              "people": 410,
+              "units": 11159433,
+              "pct": 6.71
+            },
+            "7": {
+              "people": 154,
+              "units": 5712084,
+              "pct": 3.43
+            },
+            "8": {
+              "people": 235,
+              "units": 11436631,
+              "pct": 6.88
+            },
+            "9": {
+              "people": 265,
+              "units": 21945567,
+              "pct": 13.2
+            },
+            "10": {
+              "people": 104,
+              "units": 16638418,
+              "pct": 10.01
+            },
+            "11": {
+              "people": 29,
+              "units": 7904000,
+              "pct": 4.75
+            },
+            "12": {
+              "people": 15,
+              "units": 7704000,
+              "pct": 4.63
+            },
+            "13": {
+              "people": 3,
+              "units": 2171000,
+              "pct": 1.3
+            },
+            "14": {
+              "people": 5,
+              "units": 4747757,
+              "pct": 2.85
+            },
+            "15": {
+              "people": 10,
+              "units": 32648475,
+              "pct": 19.65
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00410A": {
+          "total": {
+            "people": 14603,
+            "units": 190360000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1377,
+            "units": 406284,
+            "pct": 0.21
+          },
+          "large": {
+            "people": 8,
+            "units": 24600642,
+            "pct": 12.92
+          },
+          "tiers": {
+            "1": {
+              "people": 1377,
+              "units": 406284,
+              "pct": 0.21
+            },
+            "2": {
+              "people": 8026,
+              "units": 19462940,
+              "pct": 10.22
+            },
+            "3": {
+              "people": 2336,
+              "units": 20122342,
+              "pct": 10.57
+            },
+            "4": {
+              "people": 694,
+              "units": 9136508,
+              "pct": 4.79
+            },
+            "5": {
+              "people": 703,
+              "units": 13438869,
+              "pct": 7.05
+            },
+            "6": {
+              "people": 481,
+              "units": 13053837,
+              "pct": 6.85
+            },
+            "7": {
+              "people": 245,
+              "units": 9077974,
+              "pct": 4.76
+            },
+            "8": {
+              "people": 239,
+              "units": 11634212,
+              "pct": 6.11
+            },
+            "9": {
+              "people": 310,
+              "units": 25134920,
+              "pct": 13.2
+            },
+            "10": {
+              "people": 126,
+              "units": 19205472,
+              "pct": 10.08
+            },
+            "11": {
+              "people": 36,
+              "units": 10774000,
+              "pct": 5.65
+            },
+            "12": {
+              "people": 13,
+              "units": 6766000,
+              "pct": 3.55
+            },
+            "13": {
+              "people": 3,
+              "units": 2062000,
+              "pct": 1.08
+            },
+            "14": {
+              "people": 6,
+              "units": 5484000,
+              "pct": 2.88
+            },
+            "15": {
+              "people": 8,
+              "units": 24600642,
+              "pct": 12.92
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00413A": {
+          "total": {
+            "people": 6886,
+            "units": 146150000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 360,
+            "units": 88251,
+            "pct": 0.06
+          },
+          "large": {
+            "people": 5,
+            "units": 22243202,
+            "pct": 15.21
+          },
+          "tiers": {
+            "1": {
+              "people": 360,
+              "units": 88251,
+              "pct": 0.06
+            },
+            "2": {
+              "people": 3471,
+              "units": 8813886,
+              "pct": 6.03
+            },
+            "3": {
+              "people": 1231,
+              "units": 11267402,
+              "pct": 7.7
+            },
+            "4": {
+              "people": 255,
+              "units": 3458201,
+              "pct": 2.36
+            },
+            "5": {
+              "people": 481,
+              "units": 9509800,
+              "pct": 6.5
+            },
+            "6": {
+              "people": 293,
+              "units": 8262324,
+              "pct": 5.65
+            },
+            "7": {
+              "people": 94,
+              "units": 3576000,
+              "pct": 2.44
+            },
+            "8": {
+              "people": 216,
+              "units": 10694000,
+              "pct": 7.31
+            },
+            "9": {
+              "people": 315,
+              "units": 28122000,
+              "pct": 19.24
+            },
+            "10": {
+              "people": 102,
+              "units": 16621692,
+              "pct": 11.37
+            },
+            "11": {
+              "people": 46,
+              "units": 13569242,
+              "pct": 9.28
+            },
+            "12": {
+              "people": 13,
+              "units": 6660000,
+              "pct": 4.55
+            },
+            "13": {
+              "people": 2,
+              "units": 1264000,
+              "pct": 0.86
+            },
+            "14": {
+              "people": 2,
+              "units": 2000000,
+              "pct": 1.36
+            },
+            "15": {
+              "people": 5,
+              "units": 22243202,
+              "pct": 15.21
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00415A": {
+          "total": {
+            "people": 61079,
+            "units": 1578190000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1541,
+            "units": 494965,
+            "pct": 0.03
+          },
+          "large": {
+            "people": 48,
+            "units": 164059741,
+            "pct": 10.39
+          },
+          "tiers": {
+            "1": {
+              "people": 1541,
+              "units": 494965,
+              "pct": 0.03
+            },
+            "2": {
+              "people": 23434,
+              "units": 65849345,
+              "pct": 4.17
+            },
+            "3": {
+              "people": 12499,
+              "units": 111615428,
+              "pct": 7.07
+            },
+            "4": {
+              "people": 3980,
+              "units": 53233307,
+              "pct": 3.37
+            },
+            "5": {
+              "people": 5167,
+              "units": 100606926,
+              "pct": 6.37
+            },
+            "6": {
+              "people": 4387,
+              "units": 121362534,
+              "pct": 7.68
+            },
+            "7": {
+              "people": 1801,
+              "units": 66983419,
+              "pct": 4.24
+            },
+            "8": {
+              "people": 2617,
+              "units": 128452053,
+              "pct": 8.13
+            },
+            "9": {
+              "people": 3642,
+              "units": 299002339,
+              "pct": 18.94
+            },
+            "10": {
+              "people": 1312,
+              "units": 202750805,
+              "pct": 12.84
+            },
+            "11": {
+              "people": 429,
+              "units": 122452138,
+              "pct": 7.75
+            },
+            "12": {
+              "people": 147,
+              "units": 74482000,
+              "pct": 4.71
+            },
+            "13": {
+              "people": 26,
+              "units": 18778000,
+              "pct": 1.18
+            },
+            "14": {
+              "people": 49,
+              "units": 48067000,
+              "pct": 3.04
+            },
+            "15": {
+              "people": 48,
+              "units": 164059741,
+              "pct": 10.39
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00416A": {
+          "total": {
+            "people": 27480,
+            "units": 864097000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 550,
+            "units": 146322,
+            "pct": 0.01
+          },
+          "large": {
+            "people": 41,
+            "units": 168734558,
+            "pct": 19.52
+          },
+          "tiers": {
+            "1": {
+              "people": 550,
+              "units": 146322,
+              "pct": 0.01
+            },
+            "2": {
+              "people": 9719,
+              "units": 28711894,
+              "pct": 3.32
+            },
+            "3": {
+              "people": 6060,
+              "units": 56452261,
+              "pct": 6.53
+            },
+            "4": {
+              "people": 1440,
+              "units": 19609461,
+              "pct": 2.26
+            },
+            "5": {
+              "people": 2745,
+              "units": 54111377,
+              "pct": 6.26
+            },
+            "6": {
+              "people": 2011,
+              "units": 57157842,
+              "pct": 6.61
+            },
+            "7": {
+              "people": 702,
+              "units": 26350010,
+              "pct": 3.04
+            },
+            "8": {
+              "people": 1585,
+              "units": 78488099,
+              "pct": 9.08
+            },
+            "9": {
+              "people": 1686,
+              "units": 143334749,
+              "pct": 16.58
+            },
+            "10": {
+              "people": 616,
+              "units": 98526427,
+              "pct": 11.4
+            },
+            "11": {
+              "people": 221,
+              "units": 64536000,
+              "pct": 7.46
+            },
+            "12": {
+              "people": 63,
+              "units": 32317000,
+              "pct": 3.73
+            },
+            "13": {
+              "people": 15,
+              "units": 10275000,
+              "pct": 1.18
+            },
+            "14": {
+              "people": 26,
+              "units": 25346000,
+              "pct": 2.93
+            },
+            "15": {
+              "people": 41,
+              "units": 168734558,
+              "pct": 19.52
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00418A": {
+          "total": {
+            "people": 28459,
+            "units": 989618000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1293,
+            "units": 364444,
+            "pct": 0.03
+          },
+          "large": {
+            "people": 70,
+            "units": 273878829,
+            "pct": 27.67
+          },
+          "tiers": {
+            "1": {
+              "people": 1293,
+              "units": 364444,
+              "pct": 0.03
+            },
+            "2": {
+              "people": 12062,
+              "units": 32509095,
+              "pct": 3.28
+            },
+            "3": {
+              "people": 5481,
+              "units": 49603145,
+              "pct": 5.01
+            },
+            "4": {
+              "people": 1408,
+              "units": 18915005,
+              "pct": 1.91
+            },
+            "5": {
+              "people": 2108,
+              "units": 41303057,
+              "pct": 4.17
+            },
+            "6": {
+              "people": 1661,
+              "units": 46357681,
+              "pct": 4.68
+            },
+            "7": {
+              "people": 631,
+              "units": 23337269,
+              "pct": 2.35
+            },
+            "8": {
+              "people": 1151,
+              "units": 56787243,
+              "pct": 5.73
+            },
+            "9": {
+              "people": 1449,
+              "units": 122972418,
+              "pct": 12.42
+            },
+            "10": {
+              "people": 661,
+              "units": 107595014,
+              "pct": 10.87
+            },
+            "11": {
+              "people": 274,
+              "units": 79279800,
+              "pct": 8.01
+            },
+            "12": {
+              "people": 130,
+              "units": 67245000,
+              "pct": 6.79
+            },
+            "13": {
+              "people": 34,
+              "units": 24587000,
+              "pct": 2.48
+            },
+            "14": {
+              "people": 46,
+              "units": 44883000,
+              "pct": 4.53
+            },
+            "15": {
+              "people": 70,
+              "units": 273878829,
+              "pct": 27.67
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00980A": {
+          "total": {
+            "people": 74763,
+            "units": 879230000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 8678,
+            "units": 2890096,
+            "pct": 0.32
+          },
+          "large": {
+            "people": 29,
+            "units": 181989894,
+            "pct": 20.69
+          },
+          "tiers": {
+            "1": {
+              "people": 8678,
+              "units": 2890096,
+              "pct": 0.32
+            },
+            "2": {
+              "people": 39727,
+              "units": 95560512,
+              "pct": 10.86
+            },
+            "3": {
+              "people": 11857,
+              "units": 97471462,
+              "pct": 11.08
+            },
+            "4": {
+              "people": 4264,
+              "units": 55129336,
+              "pct": 6.27
+            },
+            "5": {
+              "people": 3221,
+              "units": 60466559,
+              "pct": 6.87
+            },
+            "6": {
+              "people": 2783,
+              "units": 72500753,
+              "pct": 8.24
+            },
+            "7": {
+              "people": 1230,
+              "units": 44406400,
+              "pct": 5.05
+            },
+            "8": {
+              "people": 955,
+              "units": 45242863,
+              "pct": 5.14
+            },
+            "9": {
+              "people": 1386,
+              "units": 101525695,
+              "pct": 11.54
+            },
+            "10": {
+              "people": 471,
+              "units": 66327128,
+              "pct": 7.54
+            },
+            "11": {
+              "people": 121,
+              "units": 32721754,
+              "pct": 3.72
+            },
+            "12": {
+              "people": 32,
+              "units": 15892368,
+              "pct": 1.8
+            },
+            "13": {
+              "people": 5,
+              "units": 3401000,
+              "pct": 0.38
+            },
+            "14": {
+              "people": 4,
+              "units": 3704180,
+              "pct": 0.42
+            },
+            "15": {
+              "people": 29,
+              "units": 181989894,
+              "pct": 20.69
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00981A": {
+          "total": {
+            "people": 1038004,
+            "units": 13050709000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 183525,
+            "units": 59524134,
+            "pct": 0.45
+          },
+          "large": {
+            "people": 329,
+            "units": 2976370677,
+            "pct": 22.8
+          },
+          "tiers": {
+            "1": {
+              "people": 183525,
+              "units": 59524134,
+              "pct": 0.45
+            },
+            "2": {
+              "people": 511537,
+              "units": 1209051658,
+              "pct": 9.26
+            },
+            "3": {
+              "people": 143555,
+              "units": 1136255931,
+              "pct": 8.7
+            },
+            "4": {
+              "people": 58072,
+              "units": 743577211,
+              "pct": 5.69
+            },
+            "5": {
+              "people": 38996,
+              "units": 716809188,
+              "pct": 5.49
+            },
+            "6": {
+              "people": 37732,
+              "units": 964556259,
+              "pct": 7.39
+            },
+            "7": {
+              "people": 19199,
+              "units": 685479966,
+              "pct": 5.25
+            },
+            "8": {
+              "people": 12303,
+              "units": 572430927,
+              "pct": 4.38
+            },
+            "9": {
+              "people": 20965,
+              "units": 1504409815,
+              "pct": 11.52
+            },
+            "10": {
+              "people": 8106,
+              "units": 1133517815,
+              "pct": 8.68
+            },
+            "11": {
+              "people": 2669,
+              "units": 736675419,
+              "pct": 5.64
+            },
+            "12": {
+              "people": 654,
+              "units": 322102139,
+              "pct": 2.46
+            },
+            "13": {
+              "people": 205,
+              "units": 145194121,
+              "pct": 1.11
+            },
+            "14": {
+              "people": 157,
+              "units": 144762740,
+              "pct": 1.1
+            },
+            "15": {
+              "people": 329,
+              "units": 2976370677,
+              "pct": 22.8
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00982A": {
+          "total": {
+            "people": 182923,
+            "units": 2441936000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 16843,
+            "units": 5675191,
+            "pct": 0.23
+          },
+          "large": {
+            "people": 45,
+            "units": 251381031,
+            "pct": 10.29
+          },
+          "tiers": {
+            "1": {
+              "people": 16843,
+              "units": 5675191,
+              "pct": 0.23
+            },
+            "2": {
+              "people": 87938,
+              "units": 219709289,
+              "pct": 8.99
+            },
+            "3": {
+              "people": 31020,
+              "units": 254825684,
+              "pct": 10.43
+            },
+            "4": {
+              "people": 12685,
+              "units": 164352232,
+              "pct": 6.73
+            },
+            "5": {
+              "people": 9957,
+              "units": 186140541,
+              "pct": 7.62
+            },
+            "6": {
+              "people": 9336,
+              "units": 242377992,
+              "pct": 9.92
+            },
+            "7": {
+              "people": 4439,
+              "units": 160182518,
+              "pct": 6.55
+            },
+            "8": {
+              "people": 3326,
+              "units": 156861261,
+              "pct": 6.42
+            },
+            "9": {
+              "people": 5127,
+              "units": 374688739,
+              "pct": 15.34
+            },
+            "10": {
+              "people": 1648,
+              "units": 229123751,
+              "pct": 9.38
+            },
+            "11": {
+              "people": 421,
+              "units": 115470958,
+              "pct": 4.72
+            },
+            "12": {
+              "people": 92,
+              "units": 45052788,
+              "pct": 1.84
+            },
+            "13": {
+              "people": 30,
+              "units": 21516000,
+              "pct": 0.88
+            },
+            "14": {
+              "people": 16,
+              "units": 14578025,
+              "pct": 0.59
+            },
+            "15": {
+              "people": 45,
+              "units": 251381031,
+              "pct": 10.29
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00984A": {
+          "total": {
+            "people": 68267,
+            "units": 729458000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 6900,
+            "units": 2244521,
+            "pct": 0.3
+          },
+          "large": {
+            "people": 16,
+            "units": 82456106,
+            "pct": 11.3
+          },
+          "tiers": {
+            "1": {
+              "people": 6900,
+              "units": 2244521,
+              "pct": 0.3
+            },
+            "2": {
+              "people": 36120,
+              "units": 87923217,
+              "pct": 12.05
+            },
+            "3": {
+              "people": 11325,
+              "units": 94401557,
+              "pct": 12.94
+            },
+            "4": {
+              "people": 3914,
+              "units": 50743765,
+              "pct": 6.95
+            },
+            "5": {
+              "people": 3297,
+              "units": 62222719,
+              "pct": 8.52
+            },
+            "6": {
+              "people": 2746,
+              "units": 71984754,
+              "pct": 9.86
+            },
+            "7": {
+              "people": 1227,
+              "units": 44480967,
+              "pct": 6.09
+            },
+            "8": {
+              "people": 955,
+              "units": 45253333,
+              "pct": 6.2
+            },
+            "9": {
+              "people": 1294,
+              "units": 96120753,
+              "pct": 13.17
+            },
+            "10": {
+              "people": 357,
+              "units": 49253395,
+              "pct": 6.75
+            },
+            "11": {
+              "people": 84,
+              "units": 22471656,
+              "pct": 3.08
+            },
+            "12": {
+              "people": 20,
+              "units": 10109755,
+              "pct": 1.38
+            },
+            "13": {
+              "people": 7,
+              "units": 5077000,
+              "pct": 0.69
+            },
+            "14": {
+              "people": 5,
+              "units": 4714502,
+              "pct": 0.64
+            },
+            "15": {
+              "people": 16,
+              "units": 82456106,
+              "pct": 11.3
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00985A": {
+          "total": {
+            "people": 153892,
+            "units": 1489789000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 12090,
+            "units": 4123943,
+            "pct": 0.27
+          },
+          "large": {
+            "people": 27,
+            "units": 128040135,
+            "pct": 8.59
+          },
+          "tiers": {
+            "1": {
+              "people": 12090,
+              "units": 4123943,
+              "pct": 0.27
+            },
+            "2": {
+              "people": 87294,
+              "units": 215601854,
+              "pct": 14.47
+            },
+            "3": {
+              "people": 26280,
+              "units": 215365111,
+              "pct": 14.45
+            },
+            "4": {
+              "people": 8938,
+              "units": 115949566,
+              "pct": 7.78
+            },
+            "5": {
+              "people": 6500,
+              "units": 122089354,
+              "pct": 8.19
+            },
+            "6": {
+              "people": 5189,
+              "units": 134610562,
+              "pct": 9.03
+            },
+            "7": {
+              "people": 2395,
+              "units": 86844551,
+              "pct": 5.82
+            },
+            "8": {
+              "people": 1678,
+              "units": 79311992,
+              "pct": 5.32
+            },
+            "9": {
+              "people": 2400,
+              "units": 175222710,
+              "pct": 11.76
+            },
+            "10": {
+              "people": 816,
+              "units": 112784090,
+              "pct": 7.57
+            },
+            "11": {
+              "people": 217,
+              "units": 59437607,
+              "pct": 3.98
+            },
+            "12": {
+              "people": 46,
+              "units": 22834420,
+              "pct": 1.53
+            },
+            "13": {
+              "people": 12,
+              "units": 8109000,
+              "pct": 0.54
+            },
+            "14": {
+              "people": 10,
+              "units": 9469105,
+              "pct": 0.63
+            },
+            "15": {
+              "people": 27,
+              "units": 128040135,
+              "pct": 8.59
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00987A": {
+          "total": {
+            "people": 15875,
+            "units": 159643000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1654,
+            "units": 476727,
+            "pct": 0.29
+          },
+          "large": {
+            "people": 9,
+            "units": 25342627,
+            "pct": 15.87
+          },
+          "tiers": {
+            "1": {
+              "people": 1654,
+              "units": 476727,
+              "pct": 0.29
+            },
+            "2": {
+              "people": 9066,
+              "units": 21844421,
+              "pct": 13.68
+            },
+            "3": {
+              "people": 2545,
+              "units": 21768306,
+              "pct": 13.63
+            },
+            "4": {
+              "people": 724,
+              "units": 9499935,
+              "pct": 5.95
+            },
+            "5": {
+              "people": 643,
+              "units": 12288103,
+              "pct": 7.69
+            },
+            "6": {
+              "people": 531,
+              "units": 14025784,
+              "pct": 8.78
+            },
+            "7": {
+              "people": 198,
+              "units": 7237455,
+              "pct": 4.53
+            },
+            "8": {
+              "people": 170,
+              "units": 8238100,
+              "pct": 5.16
+            },
+            "9": {
+              "people": 237,
+              "units": 17834017,
+              "pct": 11.17
+            },
+            "10": {
+              "people": 71,
+              "units": 10007780,
+              "pct": 6.26
+            },
+            "11": {
+              "people": 17,
+              "units": 4957745,
+              "pct": 3.1
+            },
+            "12": {
+              "people": 6,
+              "units": 3154000,
+              "pct": 1.97
+            },
+            "13": {
+              "people": 3,
+              "units": 1968000,
+              "pct": 1.23
+            },
+            "14": {
+              "people": 1,
+              "units": 1000000,
+              "pct": 0.62
+            },
+            "15": {
+              "people": 9,
+              "units": 25342627,
+              "pct": 15.87
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00991A": {
+          "total": {
+            "people": 322133,
+            "units": 5869416000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 33214,
+            "units": 11249062,
+            "pct": 0.19
+          },
+          "large": {
+            "people": 135,
+            "units": 2034474217,
+            "pct": 34.66
+          },
+          "tiers": {
+            "1": {
+              "people": 33214,
+              "units": 11249062,
+              "pct": 0.19
+            },
+            "2": {
+              "people": 158151,
+              "units": 392496564,
+              "pct": 6.68
+            },
+            "3": {
+              "people": 52768,
+              "units": 431147890,
+              "pct": 7.34
+            },
+            "4": {
+              "people": 21146,
+              "units": 274060149,
+              "pct": 4.66
+            },
+            "5": {
+              "people": 15984,
+              "units": 298237661,
+              "pct": 5.08
+            },
+            "6": {
+              "people": 15279,
+              "units": 396192548,
+              "pct": 6.75
+            },
+            "7": {
+              "people": 7131,
+              "units": 257112072,
+              "pct": 4.38
+            },
+            "8": {
+              "people": 5449,
+              "units": 257336460,
+              "pct": 4.38
+            },
+            "9": {
+              "people": 8613,
+              "units": 630427289,
+              "pct": 10.74
+            },
+            "10": {
+              "people": 2984,
+              "units": 421131876,
+              "pct": 7.17
+            },
+            "11": {
+              "people": 944,
+              "units": 264448725,
+              "pct": 4.5
+            },
+            "12": {
+              "people": 215,
+              "units": 107450040,
+              "pct": 1.83
+            },
+            "13": {
+              "people": 79,
+              "units": 55484447,
+              "pct": 0.94
+            },
+            "14": {
+              "people": 41,
+              "units": 38167000,
+              "pct": 0.65
+            },
+            "15": {
+              "people": 135,
+              "units": 2034474217,
+              "pct": 34.66
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00992A": {
+          "total": {
+            "people": 206334,
+            "units": 3143455000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 16096,
+            "units": 5468150,
+            "pct": 0.17
+          },
+          "large": {
+            "people": 85,
+            "units": 346147623,
+            "pct": 11.01
+          },
+          "tiers": {
+            "1": {
+              "people": 16096,
+              "units": 5468150,
+              "pct": 0.17
+            },
+            "2": {
+              "people": 98109,
+              "units": 248029532,
+              "pct": 7.89
+            },
+            "3": {
+              "people": 35941,
+              "units": 300334583,
+              "pct": 9.55
+            },
+            "4": {
+              "people": 14217,
+              "units": 185217707,
+              "pct": 5.89
+            },
+            "5": {
+              "people": 11754,
+              "units": 221361839,
+              "pct": 7.04
+            },
+            "6": {
+              "people": 11118,
+              "units": 291305387,
+              "pct": 9.26
+            },
+            "7": {
+              "people": 5173,
+              "units": 187652092,
+              "pct": 5.96
+            },
+            "8": {
+              "people": 4152,
+              "units": 197254319,
+              "pct": 6.27
+            },
+            "9": {
+              "people": 6406,
+              "units": 476430610,
+              "pct": 15.15
+            },
+            "10": {
+              "people": 2290,
+              "units": 325936612,
+              "pct": 10.36
+            },
+            "11": {
+              "people": 739,
+              "units": 204914339,
+              "pct": 6.51
+            },
+            "12": {
+              "people": 170,
+              "units": 84642208,
+              "pct": 2.69
+            },
+            "13": {
+              "people": 45,
+              "units": 32081004,
+              "pct": 1.02
+            },
+            "14": {
+              "people": 39,
+              "units": 36678995,
+              "pct": 1.16
+            },
+            "15": {
+              "people": 85,
+              "units": 346147623,
+              "pct": 11.01
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00993A": {
+          "total": {
+            "people": 44150,
+            "units": 753591000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 2760,
+            "units": 872424,
+            "pct": 0.11
+          },
+          "large": {
+            "people": 21,
+            "units": 122232586,
+            "pct": 16.22
+          },
+          "tiers": {
+            "1": {
+              "people": 2760,
+              "units": 872424,
+              "pct": 0.11
+            },
+            "2": {
+              "people": 21525,
+              "units": 55938204,
+              "pct": 7.42
+            },
+            "3": {
+              "people": 8248,
+              "units": 71971685,
+              "pct": 9.55
+            },
+            "4": {
+              "people": 2501,
+              "units": 33065550,
+              "pct": 4.38
+            },
+            "5": {
+              "people": 2795,
+              "units": 53991121,
+              "pct": 7.16
+            },
+            "6": {
+              "people": 2245,
+              "units": 61160294,
+              "pct": 8.11
+            },
+            "7": {
+              "people": 825,
+              "units": 30491245,
+              "pct": 4.04
+            },
+            "8": {
+              "people": 1184,
+              "units": 57795364,
+              "pct": 7.66
+            },
+            "9": {
+              "people": 1386,
+              "units": 110530974,
+              "pct": 14.66
+            },
+            "10": {
+              "people": 420,
+              "units": 63592637,
+              "pct": 8.43
+            },
+            "11": {
+              "people": 165,
+              "units": 48198865,
+              "pct": 6.39
+            },
+            "12": {
+              "people": 55,
+              "units": 27617051,
+              "pct": 3.66
+            },
+            "13": {
+              "people": 11,
+              "units": 7583000,
+              "pct": 1.0
+            },
+            "14": {
+              "people": 9,
+              "units": 8550000,
+              "pct": 1.13
+            },
+            "15": {
+              "people": 21,
+              "units": 122232586,
+              "pct": 16.22
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00994A": {
+          "total": {
+            "people": 24928,
+            "units": 232190000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 3501,
+            "units": 908257,
+            "pct": 0.39
+          },
+          "large": {
+            "people": 7,
+            "units": 20233768,
+            "pct": 8.71
+          },
+          "tiers": {
+            "1": {
+              "people": 3501,
+              "units": 908257,
+              "pct": 0.39
+            },
+            "2": {
+              "people": 14023,
+              "units": 31897664,
+              "pct": 13.73
+            },
+            "3": {
+              "people": 3449,
+              "units": 29002579,
+              "pct": 12.49
+            },
+            "4": {
+              "people": 1122,
+              "units": 14578884,
+              "pct": 6.27
+            },
+            "5": {
+              "people": 907,
+              "units": 17215436,
+              "pct": 7.41
+            },
+            "6": {
+              "people": 779,
+              "units": 20598697,
+              "pct": 8.87
+            },
+            "7": {
+              "people": 299,
+              "units": 10888427,
+              "pct": 4.68
+            },
+            "8": {
+              "people": 280,
+              "units": 13446258,
+              "pct": 5.79
+            },
+            "9": {
+              "people": 380,
+              "units": 28964245,
+              "pct": 12.47
+            },
+            "10": {
+              "people": 114,
+              "units": 17126635,
+              "pct": 7.37
+            },
+            "11": {
+              "people": 44,
+              "units": 13139002,
+              "pct": 5.65
+            },
+            "12": {
+              "people": 16,
+              "units": 7978148,
+              "pct": 3.43
+            },
+            "13": {
+              "people": 2,
+              "units": 1489000,
+              "pct": 0.64
+            },
+            "14": {
+              "people": 5,
+              "units": 4723000,
+              "pct": 2.03
+            },
+            "15": {
+              "people": 7,
+              "units": 20233768,
+              "pct": 8.71
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00995A": {
+          "total": {
+            "people": 23406,
+            "units": 292535000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1807,
+            "units": 553681,
+            "pct": 0.18
+          },
+          "large": {
+            "people": 9,
+            "units": 43839579,
+            "pct": 14.98
+          },
+          "tiers": {
+            "1": {
+              "people": 1807,
+              "units": 553681,
+              "pct": 0.18
+            },
+            "2": {
+              "people": 12528,
+              "units": 31565623,
+              "pct": 10.79
+            },
+            "3": {
+              "people": 4191,
+              "units": 35990344,
+              "pct": 12.3
+            },
+            "4": {
+              "people": 1333,
+              "units": 17449445,
+              "pct": 5.96
+            },
+            "5": {
+              "people": 1170,
+              "units": 22366377,
+              "pct": 7.64
+            },
+            "6": {
+              "people": 854,
+              "units": 22920725,
+              "pct": 7.83
+            },
+            "7": {
+              "people": 387,
+              "units": 14069957,
+              "pct": 4.8
+            },
+            "8": {
+              "people": 425,
+              "units": 20425673,
+              "pct": 6.98
+            },
+            "9": {
+              "people": 493,
+              "units": 37924368,
+              "pct": 12.96
+            },
+            "10": {
+              "people": 141,
+              "units": 20195259,
+              "pct": 6.9
+            },
+            "11": {
+              "people": 49,
+              "units": 13896733,
+              "pct": 4.75
+            },
+            "12": {
+              "people": 12,
+              "units": 5707700,
+              "pct": 1.95
+            },
+            "13": {
+              "people": 4,
+              "units": 2770000,
+              "pct": 0.94
+            },
+            "14": {
+              "people": 3,
+              "units": 2859536,
+              "pct": 0.97
+            },
+            "15": {
+              "people": 9,
+              "units": 43839579,
+              "pct": 14.98
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        },
+        "00999A": {
+          "total": {
+            "people": 83246,
+            "units": 1072017000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 4500,
+            "units": 1341053,
+            "pct": 0.12
+          },
+          "large": {
+            "people": 22,
+            "units": 88503323,
+            "pct": 8.25
+          },
+          "tiers": {
+            "1": {
+              "people": 4500,
+              "units": 1341053,
+              "pct": 0.12
+            },
+            "2": {
+              "people": 43669,
+              "units": 110631501,
+              "pct": 10.31
+            },
+            "3": {
+              "people": 15626,
+              "units": 136667994,
+              "pct": 12.74
+            },
+            "4": {
+              "people": 4727,
+              "units": 62274495,
+              "pct": 5.8
+            },
+            "5": {
+              "people": 4713,
+              "units": 90400750,
+              "pct": 8.43
+            },
+            "6": {
+              "people": 3746,
+              "units": 100284461,
+              "pct": 9.35
+            },
+            "7": {
+              "people": 1613,
+              "units": 59164136,
+              "pct": 5.51
+            },
+            "8": {
+              "people": 1665,
+              "units": 80497330,
+              "pct": 7.5
+            },
+            "9": {
+              "people": 2043,
+              "units": 157383886,
+              "pct": 14.68
+            },
+            "10": {
+              "people": 691,
+              "units": 98919928,
+              "pct": 9.22
+            },
+            "11": {
+              "people": 165,
+              "units": 45840632,
+              "pct": 4.27
+            },
+            "12": {
+              "people": 43,
+              "units": 21462000,
+              "pct": 2.0
+            },
+            "13": {
+              "people": 12,
+              "units": 8227511,
+              "pct": 0.76
+            },
+            "14": {
+              "people": 11,
+              "units": 10418000,
+              "pct": 0.97
+            },
+            "15": {
+              "people": 22,
+              "units": 88503323,
+              "pct": 8.25
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-03T20:56:24+08:00",
+          "source_hash": "9669ee1d86ac17e636494c1f2d2b7d3cd260155da23d53290f5a46b67163ecdc"
+        }
+      }
+    }
+  },
+  "research_only": true,
+  "eligible_for_weather": false
+}

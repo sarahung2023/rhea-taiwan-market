@@ -31,3 +31,23 @@ test('top 30 by absolute amount, visible code, non-overlap including equal large
  for(let i=0;i<circles.length;i++)for(let j=0;j<i;j++){const [x,y,a]=circles[i],[u,v,b]=circles[j];assert.ok(Math.hypot(x-u,y-v)>=a+b-1e-8);}
 });
 test('empty valid rows do not show fake zero bubble',()=>{const r=render(snap,[row('2330',0)]);assert.doesNotMatch(r.html,/<circle/);});
+
+test('latest complete depends on period and explicit history date is not silently replaced',()=>{
+ const index=[{date:'2026-12-01',complete:{1:true,3:true,5:true}},{date:'2026-12-02',complete:{1:true,3:true,5:false}},{date:'2026-12-03',complete:{1:false,3:false,5:false}}];
+ const start=code.indexOf(' function chooseStockDate('),end=code.indexOf(' async function fetchStockDay(');
+ const choose=vm.runInNewContext(code.slice(start,end)+';chooseStockDate;');
+ assert.equal(choose(index,1,''),'2026-12-02');
+ assert.equal(choose(index,3,''),'2026-12-02');
+ assert.equal(choose(index,5,''),'2026-12-01');
+ assert.equal(choose(index,1,'2026-12-03'),'2026-12-03');
+ assert.equal(choose(index,1,'2026-11-20'),null);
+ assert.equal(choose([],1,''),null);
+});
+test('historical rendering retains exact date without labelling it as stale live data',()=>{
+ const elements={aepBubbles:{innerHTML:''},aepBubbleNote:{}};
+ const start=code.indexOf(' function paintBubbles('),end=code.indexOf(' function chooseStockDate(');
+ const context={document:{getElementById:id=>elements[id]},s:{...snap,n:25,state:'complete'},stocks:[row('2330',3)]};
+ vm.runInNewContext("const $=id=>document.getElementById(id);const dataset={market_date:'2026-12-03'};const fmt=(n,s='')=>n.toFixed(2)+s;const esc=s=>String(s);"+code.slice(start,end)+";paintBubbles(s,stocks,true,1,['aepBubbles','aepBubbleNote'],true);",context);
+ assert.match(elements.aepBubbleNote.textContent,/2026-12-02.*25\/25.*完整配對/);
+ assert.doesNotMatch(elements.aepBubbleNote.textContent,/保留舊日/);
+});

@@ -1,7 +1,7 @@
 {
   "version": "AEP-B25-v0.1-20261125",
   "state": "ok",
-  "checked_at": "2026-12-04T19:02:59+08:00",
+  "checked_at": "2026-12-05T01:07:55+08:00",
   "source": "https://github.com/nctuwanglin/active-etf",
   "cohort": [
     "00400A",
@@ -37,9 +37,7 @@
     "00419A"
   ],
   "market_date": "2026-12-04",
-  "errors": [
-    "2026-12-04: HTTP Error 404: Not Found"
-  ],
+  "errors": [],
   "rows": [
     {
       "version": "AEP-B25-v0.1-20261125",
@@ -377,7 +375,7 @@
     "aep1": null,
     "research_only": true,
     "source_hash": "f4803b69c9715455863a705091dd14ca07a1d3b636c28590e7997fd902719342",
-    "checked_at": "2026-12-04T19:02:59+08:00",
+    "checked_at": "2026-12-05T01:07:54+08:00",
     "date_audit": {
       "status": "DATE_BASIS_HOLD",
       "eligible_for_weather": false,
@@ -407,7 +405,7 @@
   },
   "descriptive": {
     "date": "2026-12-04",
-    "observed_at": "2026-12-04T19:02:59+08:00",
+    "observed_at": "2026-12-05T01:07:55+08:00",
     "n": 21,
     "expected": 25,
     "state": "partial",
@@ -424,10 +422,10 @@
         "up": 4,
         "down": 1,
         "nonstock_residual_pct": 6.34,
-        "source": "https://www.ezmoney.com.tw/ETF/Transaction/GetPCF",
-        "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 5
+        "source": "https://github.com/nctuwanglin/active-etf",
+        "hold_increase_100m": 17.8569,
+        "hold_decrease_100m": 10.323,
+        "unpriced_changes": 0
       },
       {
         "code": "00991A",
@@ -438,7 +436,7 @@
         "up": 0,
         "down": 0,
         "nonstock_residual_pct": 2.254,
-        "source": "https://www.fhtrust.com.tw/api/assets",
+        "source": "https://github.com/nctuwanglin/active-etf",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
@@ -466,10 +464,10 @@
         "up": 3,
         "down": 1,
         "nonstock_residual_pct": 15.47,
-        "source": "https://www.ezmoney.com.tw/ETF/Transaction/GetPCF",
-        "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 4
+        "source": "https://github.com/nctuwanglin/active-etf",
+        "hold_increase_100m": 8.5377,
+        "hold_decrease_100m": 2.8305,
+        "unpriced_changes": 0
       },
       {
         "code": "00407A",
@@ -480,10 +478,10 @@
         "up": 0,
         "down": 3,
         "nonstock_residual_pct": 4.47,
-        "source": "https://www.kgifund.com.tw/Fund/Detail",
+        "source": "https://github.com/nctuwanglin/active-etf",
         "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 3
+        "hold_decrease_100m": 4.20995,
+        "unpriced_changes": 0
       },
       {
         "code": "00987A",
@@ -494,10 +492,10 @@
         "up": 0,
         "down": 1,
         "nonstock_residual_pct": 1.8825,
-        "source": "https://www.tsit.com.tw/ETF/Home/ETFSeriesDetail/00987A",
+        "source": "https://github.com/nctuwanglin/active-etf",
         "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 1
+        "hold_decrease_100m": 0.45765,
+        "unpriced_changes": 0
       },
       {
         "code": "00993A",
@@ -522,10 +520,10 @@
         "up": 2,
         "down": 2,
         "nonstock_residual_pct": 3.681,
-        "source": "https://www.fhtrust.com.tw/api/assets",
-        "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 4
+        "source": "https://github.com/nctuwanglin/active-etf",
+        "hold_increase_100m": 1.00365,
+        "hold_decrease_100m": 0.914,
+        "unpriced_changes": 0
       },
       {
         "code": "00413A",
@@ -536,10 +534,10 @@
         "up": 0,
         "down": 2,
         "nonstock_residual_pct": 4.88,
-        "source": "https://www.esunam.com/ETFAPI/GetFundTradeInfo",
+        "source": "https://github.com/nctuwanglin/active-etf",
         "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 2
+        "hold_decrease_100m": 0.188,
+        "unpriced_changes": 0
       },
       {
         "code": "00992A",
@@ -550,10 +548,10 @@
         "up": 2,
         "down": 0,
         "nonstock_residual_pct": 1.6527,
-        "source": "https://www.capitalfund.com.tw/CFWeb/api/etf/buyback",
-        "hold_increase_100m": 0.0,
+        "source": "https://github.com/nctuwanglin/active-etf",
+        "hold_increase_100m": 4.3598,
         "hold_decrease_100m": 0.0,
-        "unpriced_changes": 2
+        "unpriced_changes": 0
       },
       {
         "code": "00415A",
@@ -564,7 +562,7 @@
         "up": 0,
         "down": 0,
         "nonstock_residual_pct": 4.6351,
-        "source": "https://www.capitalfund.com.tw/CFWeb/api/etf/buyback",
+        "source": "https://github.com/nctuwanglin/active-etf",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
@@ -578,7 +576,7 @@
         "up": 0,
         "down": 0,
         "nonstock_residual_pct": 7.7797,
-        "source": "https://www.tsit.com.tw/ETF/Home/ETFSeriesDetail/00416A",
+        "source": "https://github.com/nctuwanglin/active-etf",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
@@ -592,7 +590,7 @@
         "up": 0,
         "down": 0,
         "nonstock_residual_pct": 7.52,
-        "source": "https://www.fsitc.com.tw/WebAPI.aspx/Get_BuySellA",
+        "source": "https://github.com/nctuwanglin/active-etf",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
@@ -620,7 +618,7 @@
         "up": 0,
         "down": 0,
         "nonstock_residual_pct": 1.032,
-        "source": "https://www.capitalfund.com.tw/CFWeb/api/etf/buyback",
+        "source": "https://github.com/nctuwanglin/active-etf",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
@@ -635,9 +633,9 @@
         "down": 1,
         "nonstock_residual_pct": 2.03,
         "source": "https://etf.allianzgi.com.tw/webapi/api/Fund/GetFundTradeInfo",
-        "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 4
+        "hold_increase_100m": 1.357635,
+        "hold_decrease_100m": 0.73836,
+        "unpriced_changes": 0
       },
       {
         "code": "00994A",
@@ -648,7 +646,7 @@
         "up": 0,
         "down": 0,
         "nonstock_residual_pct": 3.26,
-        "source": "https://www.fsitc.com.tw/WebAPI.aspx/Get_BuySellA",
+        "source": "https://github.com/nctuwanglin/active-etf",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
@@ -676,10 +674,10 @@
         "up": 4,
         "down": 3,
         "nonstock_residual_pct": 4.99,
-        "source": "https://www.ctbcinvestments.com.tw/API/etf/ETFHoldingWeight",
-        "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 7
+        "source": "https://github.com/nctuwanglin/active-etf",
+        "hold_increase_100m": 0.28694,
+        "hold_decrease_100m": 0.249155,
+        "unpriced_changes": 0
       },
       {
         "code": "00410A",
@@ -690,10 +688,10 @@
         "up": 1,
         "down": 1,
         "nonstock_residual_pct": 11.31,
-        "source": "https://sitc.sinopac.com/SinopacEtfs/Etfs/SinglePcf/00410A",
-        "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 2
+        "source": "https://github.com/nctuwanglin/active-etf",
+        "hold_increase_100m": 0.1752,
+        "hold_decrease_100m": 0.1134,
+        "unpriced_changes": 0
       },
       {
         "code": "00406A",
@@ -704,13 +702,56 @@
         "up": 8,
         "down": 4,
         "nonstock_residual_pct": 16.75,
-        "source": "https://www.ctbcinvestments.com.tw/API/etf/ETFHoldingWeight",
-        "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 12
+        "source": "https://github.com/nctuwanglin/active-etf",
+        "hold_increase_100m": 36.23085,
+        "hold_decrease_100m": 34.69316,
+        "unpriced_changes": 0
       }
     ],
-    "top_reduced": [],
+    "top_reduced": [
+      {
+        "code": "6669",
+        "name": "緯穎",
+        "etfs": [
+          "00407A",
+          "00981A"
+        ],
+        "value_100m": 11.563
+      },
+      {
+        "code": "3665",
+        "name": "貿聯-KY",
+        "etfs": [
+          "00403A"
+        ],
+        "value_100m": 2.8305
+      },
+      {
+        "code": "6510",
+        "name": "中華精測科技",
+        "etfs": [
+          "00407A"
+        ],
+        "value_100m": 1.71275
+      },
+      {
+        "code": "3034",
+        "name": "聯詠科技",
+        "etfs": [
+          "00407A"
+        ],
+        "value_100m": 1.2572
+      },
+      {
+        "code": "2330",
+        "name": "台積電",
+        "etfs": [
+          "00413A",
+          "00418A"
+        ],
+        "value_100m": 0.565
+      }
+    ],
     "cash_available": false,
     "missing": [
       "00400A",
@@ -758,7 +799,7 @@
     "date": "2026-12-04",
     "previous_date": "2026-12-03",
     "next_date": "2026-12-07",
-    "observed_at": "2026-12-04T19:01:15+08:00",
+    "observed_at": "2026-12-05T01:06:23+08:00",
     "cutoff": "2026-12-07T08:30:00+08:00",
     "timely": false,
     "state": "partial",
@@ -813,18 +854,18 @@
     ],
     "roster_id": "SRC-41d3dfaf6fba",
     "scope": "upstream_tracked_not_official_universe",
-    "source_batch": "2026-12-03",
+    "source_batch": "2026-12-04",
     "added_vs_fixed": [
       "00419A"
     ],
     "absent_vs_fixed": [],
-    "revision_count": 1
+    "revision_count": 2
   },
   "stock_monitor": {
     "version": "AEP-STOCK-v2",
     "date": "2026-12-04",
     "previous_date": "2026-12-03",
-    "observed_at": "2026-12-04T19:02:59+08:00",
+    "observed_at": "2026-12-05T01:07:55+08:00",
     "n": 21,
     "expected": 25,
     "state": "partial",
@@ -836,7 +877,7 @@
     ],
     "price_sources": {
       "official": 198,
-      "missing": 2
+      "upstream_same_day": 2
     },
     "research_only": true,
     "stocks": [
@@ -1983,13 +2024,13 @@
         ],
         "up_etfs": [],
         "down_etfs": [],
-        "price_source": null,
-        "close": null,
+        "price_source": "upstream_same_day",
+        "close": 1565.0,
         "net_shares": 0,
-        "market_value_100m": null,
-        "increase_100m": null,
-        "decrease_100m": null,
-        "net_100m": null
+        "market_value_100m": 255.9401,
+        "increase_100m": 0.0,
+        "decrease_100m": 0.0,
+        "net_100m": 0.0
       },
       {
         "code": "2351",
@@ -4853,13 +4894,13 @@
         ],
         "up_etfs": [],
         "down_etfs": [],
-        "price_source": null,
-        "close": null,
+        "price_source": "upstream_same_day",
+        "close": 678.0,
         "net_shares": 0,
-        "market_value_100m": null,
-        "increase_100m": null,
-        "decrease_100m": null,
-        "net_100m": null
+        "market_value_100m": 2.73234,
+        "increase_100m": 0.0,
+        "decrease_100m": 0.0,
+        "net_100m": 0.0
       },
       {
         "code": "4770",

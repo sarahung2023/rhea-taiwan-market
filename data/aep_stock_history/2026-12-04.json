@@ -2,7 +2,7 @@
   "version": "AEP-STOCK-v2",
   "date": "2026-12-04",
   "previous_date": "2026-12-03",
-  "observed_at": "2026-12-04T19:02:59+08:00",
+  "observed_at": "2026-12-05T01:07:55+08:00",
   "n": 21,
   "expected": 25,
   "state": "partial",
@@ -14,7 +14,7 @@
   ],
   "price_sources": {
     "official": 198,
-    "missing": 2
+    "upstream_same_day": 2
   },
   "research_only": true,
   "stocks": [
@@ -1161,13 +1161,13 @@
       ],
       "up_etfs": [],
       "down_etfs": [],
-      "price_source": null,
-      "close": null,
+      "price_source": "upstream_same_day",
+      "close": 1565.0,
       "net_shares": 0,
-      "market_value_100m": null,
-      "increase_100m": null,
-      "decrease_100m": null,
-      "net_100m": null
+      "market_value_100m": 255.9401,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.0,
+      "net_100m": 0.0
     },
     {
       "code": "2351",
@@ -4031,13 +4031,13 @@
       ],
       "up_etfs": [],
       "down_etfs": [],
-      "price_source": null,
-      "close": null,
+      "price_source": "upstream_same_day",
+      "close": 678.0,
       "net_shares": 0,
-      "market_value_100m": null,
-      "increase_100m": null,
-      "decrease_100m": null,
-      "net_100m": null
+      "market_value_100m": 2.73234,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.0,
+      "net_100m": 0.0
     },
     {
       "code": "4770",

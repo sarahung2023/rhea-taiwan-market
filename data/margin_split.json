@@ -1,32 +1,34 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-12-04T05:31:35+08:00",
-  "market_date": "2026-12-03",
+  "checked_at": "2026-12-04T16:03:37+08:00",
+  "market_date": "2026-12-04",
   "latest_date": "2026-12-03",
   "state": "partial",
   "errors": [
-    "2026-11-27 OTC: OTC margin lots not available for date",
-    "2026-11-30 TSE: unpriced lots",
+    "2026-11-30 TSE: https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261130&type=ALLBUT0999: <urlopen error [Errno -5] No address associated with hostname> | https://www.twse.",
     "2026-11-30 OTC: OTC margin lots not available for date",
     "2026-12-01 TSE: unpriced lots",
     "2026-12-01 OTC: OTC margin lots not available for date",
     "2026-12-02 TSE: unpriced lots",
     "2026-12-02 OTC: OTC margin lots not available for date",
-    "2026-12-03 TSE: unpriced lots"
+    "2026-12-03 TSE: unpriced lots",
+    "2026-12-03 OTC: OTC quotes not available for date",
+    "2026-12-04 TSE: https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261204&selectType=ALL: source date/status mismatch | https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MAR",
+    "2026-12-04 OTC: '2026-12-04'"
   ],
   "history_count": 11,
   "rows": [
     {
       "date": "2026-11-27",
-      "observed_at": "2026-12-03T08:51:45+08:00",
-      "revision_count": 5,
+      "observed_at": "2026-12-04T16:02:21+08:00",
+      "revision_count": 6,
       "markets": {
         "TSE": {
           "balance_yuan": 430171978000.0,
           "previous_balance_yuan": 434484476000.0,
           "change_yuan": -4312498000.0,
           "sources": {
-            "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261127&selectType=ALL": "d7a1c45b34947e1e4ccfe35f06247056453dc3edd8ddb0a83dc2625a5ebc6487",
+            "https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261127&selectType=ALL": "d7a1c45b34947e1e4ccfe35f06247056453dc3edd8ddb0a83dc2625a5ebc6487",
             "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261127&type=ALLBUT0999": "849443a036587dbac9bd3cc5bfe5998a8b120872dfa195345a84a75566903348"
           },
           "official_precision_yuan": 1000,
@@ -154,51 +156,20 @@
     },
     {
       "date": "2026-11-30",
-      "observed_at": "2026-12-03T08:51:50+08:00",
-      "revision_count": 4,
+      "observed_at": "2026-12-04T16:03:20+08:00",
+      "revision_count": 6,
       "markets": {
         "TSE": {
           "balance_yuan": 431064581000.0,
           "previous_balance_yuan": 430171978000.0,
           "change_yuan": 892603000.0,
           "sources": {
-            "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261130&selectType=ALL": "7970f9571e13eb773984006f4acbaaea3da7ca183a038500cea691f74ed0254b",
-            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261130&type=ALLBUT0999": "c1e4cdbe5313cf761fc9e78d2e7418f42f8b79a707fe2daf9196f969ff2eec84"
+            "https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261130&selectType=ALL": "7970f9571e13eb773984006f4acbaaea3da7ca183a038500cea691f74ed0254b"
           },
           "official_precision_yuan": 1000,
-          "financing_lots": 8711811,
-          "valued_market_yuan": 724726670410.0,
-          "missing_lots": 190,
-          "priced_lot_coverage_pct": 99.99781905277788,
-          "priced_value_ratio_lower_bound_pct": 168.12484772670294,
           "maintenance_pct": null,
-          "reference_prices": [],
-          "missing_prices": [
-            {
-              "code": "00682U",
-              "lots": 2
-            },
-            {
-              "code": "1423",
-              "lots": 82
-            },
-            {
-              "code": "1583",
-              "lots": 46
-            },
-            {
-              "code": "2024",
-              "lots": 60
-            }
-          ],
           "valuation_status": "partial",
-          "same_day_price_recoveries": [],
-          "same_day_price_errors": {
-            "00682U": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261130&stockNo=00682U: invalid number",
-            "1423": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261130&stockNo=1423: invalid number",
-            "1583": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261130&stockNo=1583: invalid number",
-            "2024": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261130&stockNo=2024: invalid number"
-          },
+          "valuation_error": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261130&type=ALLBUT0999: <urlopen error [Errno -5] No address associated with hostname> | https://www.twse.",
           "maintenance_change_pp": null,
           "balance_change_pct": 0.20749910399788987
         },

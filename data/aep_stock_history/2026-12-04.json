@@ -2,7 +2,7 @@
   "version": "AEP-STOCK-v2",
   "date": "2026-12-04",
   "previous_date": "2026-12-03",
-  "observed_at": "2026-12-05T01:07:55+08:00",
+  "observed_at": "2026-12-05T12:28:31+08:00",
   "n": 21,
   "expected": 25,
   "state": "partial",
@@ -13,8 +13,8 @@
     "00405A"
   ],
   "price_sources": {
-    "official": 198,
-    "upstream_same_day": 2
+    "official": 199,
+    "upstream_same_day": 1
   },
   "research_only": true,
   "stocks": [
@@ -1119,7 +1119,7 @@
     {
       "code": "2345",
       "name": "智邦",
-      "industry": "未分類",
+      "industry": "通信網路",
       "shares": 16354000,
       "increase_shares": 0,
       "decrease_shares": 0,
@@ -1161,7 +1161,7 @@
       ],
       "up_etfs": [],
       "down_etfs": [],
-      "price_source": "upstream_same_day",
+      "price_source": "official",
       "close": 1565.0,
       "net_shares": 0,
       "market_value_100m": 255.9401,
@@ -6337,7 +6337,7 @@
     },
     {
       "industry": "未分類",
-      "stocks": 2,
+      "stocks": 1,
       "changed_stocks": 0,
       "unpriced_changes": 0,
       "increase_100m": 0.0,
@@ -6427,7 +6427,7 @@
     },
     {
       "industry": "通信網路",
-      "stocks": 9,
+      "stocks": 10,
       "changed_stocks": 1,
       "unpriced_changes": 0,
       "increase_100m": 0.0,

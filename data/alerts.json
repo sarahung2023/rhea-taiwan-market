@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-12-07T18:21:31+08:00",
+  "as_of_fetch": "2026-12-08T05:57:52+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -9,7 +9,7 @@
     },
     "TWSE_disposal": {
       "source": "https://openapi.twse.com.tw/v1/announcement/punish",
-      "count_parsed": 7,
+      "count_parsed": 10,
       "rows": [
         {
           "code": "2313",
@@ -33,6 +33,13 @@
           "type": "disposal"
         },
         {
+          "code": "6213",
+          "name": "聯茂",
+          "raw_date": "1151207",
+          "market": "TWSE",
+          "type": "disposal"
+        },
+        {
           "code": "6225",
           "name": "天瀚",
           "raw_date": "1151201",
@@ -40,9 +47,23 @@
           "type": "disposal"
         },
         {
+          "code": "6272",
+          "name": "驊陞",
+          "raw_date": "1151207",
+          "market": "TWSE",
+          "type": "disposal"
+        },
+        {
           "code": "6908",
           "name": "宏碁遊戲-創",
           "raw_date": "1151203",
+          "market": "TWSE",
+          "type": "disposal"
+        },
+        {
+          "code": "8466",
+          "name": "美吉吉-KY",
+          "raw_date": "1151207",
           "market": "TWSE",
           "type": "disposal"
         },

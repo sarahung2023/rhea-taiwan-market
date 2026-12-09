@@ -1,0 +1,163 @@
+[
+  {
+    "date": "2026-12-09",
+    "observed_at": "2026-12-10T07:30:58+08:00",
+    "source": "https://mis.twse.com.tw/stock/data/all_etf.txt",
+    "state": "partial",
+    "n": 19,
+    "expected": 25,
+    "plus": 2,
+    "minus": 9,
+    "flat": 8,
+    "flow_100m": null,
+    "partial_flow_100m": 11.27945,
+    "missing": {
+      "00400A": "missing or duplicate code",
+      "00407A": "invalid integer",
+      "00410A": "missing or duplicate code",
+      "00415A": "missing or duplicate code",
+      "00982A": "missing or duplicate code",
+      "00992A": "missing or duplicate code"
+    },
+    "details": {
+      "00401A": {
+        "units": 375395000,
+        "unit_delta": 0,
+        "prior_nav": 11.18,
+        "estimate": 0.0,
+        "source_time": "17:00:00"
+      },
+      "00403A": {
+        "units": 14593519000,
+        "unit_delta": -64000000,
+        "prior_nav": 7.93,
+        "estimate": -507520000.0,
+        "source_time": "16:59:54"
+      },
+      "00404A": {
+        "units": 453795000,
+        "unit_delta": 6000000,
+        "prior_nav": 7.8,
+        "estimate": 46800000.0,
+        "source_time": "16:59:51"
+      },
+      "00405A": {
+        "units": 2882745000,
+        "unit_delta": -21000000,
+        "prior_nav": 6.4,
+        "estimate": -134400000.0,
+        "source_time": "17:05:00"
+      },
+      "00406A": {
+        "units": 27578562000,
+        "unit_delta": 374000000,
+        "prior_nav": 6.5,
+        "estimate": 2431000000.0,
+        "source_time": "13:34:45"
+      },
+      "00408A": {
+        "units": 161134000,
+        "unit_delta": 0,
+        "prior_nav": 7.42,
+        "estimate": 0.0,
+        "source_time": "17:00:50"
+      },
+      "00413A": {
+        "units": 134150000,
+        "unit_delta": -1500000,
+        "prior_nav": 9.28,
+        "estimate": -13919999.999999998,
+        "source_time": "16:59:50"
+      },
+      "00416A": {
+        "units": 827097000,
+        "unit_delta": -10000000,
+        "prior_nav": 7.93,
+        "estimate": -79300000.0,
+        "source_time": "16:59:46"
+      },
+      "00418A": {
+        "units": 947118000,
+        "unit_delta": 0,
+        "prior_nav": 8.5,
+        "estimate": 0.0,
+        "source_time": "16:59:56"
+      },
+      "00980A": {
+        "units": 866730000,
+        "unit_delta": -4000000,
+        "prior_nav": 17.85,
+        "estimate": -71400000.0,
+        "source_time": "17:09:36"
+      },
+      "00981A": {
+        "units": 12165209000,
+        "unit_delta": -20500000,
+        "prior_nav": 21.48,
+        "estimate": -440340000.0,
+        "source_time": "16:59:57"
+      },
+      "00984A": {
+        "units": 725958000,
+        "unit_delta": 0,
+        "prior_nav": 12.16,
+        "estimate": 0.0,
+        "source_time": "16:59:45"
+      },
+      "00985A": {
+        "units": 1465789000,
+        "unit_delta": 0,
+        "prior_nav": 17.15,
+        "estimate": 0.0,
+        "source_time": "17:09:36"
+      },
+      "00987A": {
+        "units": 149643000,
+        "unit_delta": -2500000,
+        "prior_nav": 12.06,
+        "estimate": -30150000.0,
+        "source_time": "16:59:46"
+      },
+      "00991A": {
+        "units": 4648916000,
+        "unit_delta": -2500000,
+        "prior_nav": 12.23,
+        "estimate": -30575000.0,
+        "source_time": "16:59:56"
+      },
+      "00993A": {
+        "units": 760591000,
+        "unit_delta": 0,
+        "prior_nav": 9.57,
+        "estimate": 0.0,
+        "source_time": "16:59:45"
+      },
+      "00994A": {
+        "units": 228190000,
+        "unit_delta": 0,
+        "prior_nav": 12.02,
+        "estimate": 0.0,
+        "source_time": "17:00:50"
+      },
+      "00995A": {
+        "units": 293035000,
+        "unit_delta": 0,
+        "prior_nav": 12.16,
+        "estimate": 0.0,
+        "source_time": "13:34:45"
+      },
+      "00999A": {
+        "units": 1065017000,
+        "unit_delta": -5000000,
+        "prior_nav": 8.45,
+        "estimate": -42250000.0,
+        "source_time": "17:09:36"
+      }
+    },
+    "redeem_100m": 13.49855,
+    "subscribe_100m": 24.778,
+    "aep1": null,
+    "research_only": true,
+    "source_hash": "015c4f77ce578d02d75b79ecef1f6be9952380e01ffc74791530c1324c630847"
+  }
+]

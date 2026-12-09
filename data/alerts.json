@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-12-09T15:44:52+08:00",
+  "as_of_fetch": "2026-12-10T07:30:53+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -9,7 +9,7 @@
     },
     "TWSE_disposal": {
       "source": "https://openapi.twse.com.tw/v1/announcement/punish",
-      "count_parsed": 9,
+      "count_parsed": 7,
       "rows": [
         {
           "code": "2313",
@@ -22,13 +22,6 @@
           "code": "2485",
           "name": "兆赫",
           "raw_date": "1151203",
-          "market": "TWSE",
-          "type": "disposal"
-        },
-        {
-          "code": "3653",
-          "name": "健策",
-          "raw_date": "1151202",
           "market": "TWSE",
           "type": "disposal"
         },
@@ -66,21 +59,91 @@
           "raw_date": "1151204",
           "market": "TWSE",
           "type": "disposal"
-        },
-        {
-          "code": "9103",
-          "name": "美德醫療-DR",
-          "raw_date": "1151202",
-          "market": "TWSE",
-          "type": "disposal"
         }
       ],
       "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
     },
     "TPEx_notice": {
       "source": "https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information",
-      "count_parsed": 18,
+      "count_parsed": 29,
       "rows": [
+        {
+          "code": "3529",
+          "name": "力旺",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "3624",
+          "name": "光頡",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "5490",
+          "name": "同亨",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6245",
+          "name": "立端",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6274",
+          "name": "台燿",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6590",
+          "name": "普鴻",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6690",
+          "name": "安碁資訊",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6708",
+          "name": "天擎",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6865",
+          "name": "偉康科技",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "7714",
+          "name": "創泓科技",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "8155",
+          "name": "博智",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "notice"
+        },
         {
           "code": "3105",
           "name": "穩懋",
@@ -212,8 +275,36 @@
     },
     "TPEx_disposal": {
       "source": "https://www.tpex.org.tw/openapi/v1/tpex_disposal_information",
-      "count_parsed": 7,
+      "count_parsed": 11,
       "rows": [
+        {
+          "code": "5490",
+          "name": "同亨",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6245",
+          "name": "立端",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6590",
+          "name": "普鴻",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6865",
+          "name": "偉康科技",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "disposal"
+        },
         {
           "code": "3529",
           "name": "力旺",

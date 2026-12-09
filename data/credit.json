@@ -1,34 +1,12 @@
 {
   "version": "TWSE-credit-all-v1",
-  "checked_at": "2026-12-09T15:46:16+08:00",
+  "checked_at": "2026-12-10T07:31:10+08:00",
   "market_date": "2026-12-09",
-  "latest_date": "2026-12-08",
-  "state": "error",
-  "errors": [
-    "2026-12-09: https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261209: unexpected response date, status or window | https://wwwc.twse.com.tw/rwd/zh/marginTra"
-  ],
-  "history_count": 14,
+  "latest_date": "2026-12-09",
+  "state": "ok",
+  "errors": [],
+  "history_count": 15,
   "rows": [
-    {
-      "date": "2026-12-02",
-      "observed_at": "2026-12-03T08:45:08+08:00",
-      "source": "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261202",
-      "revision_count": 1,
-      "crdAmt": 110386696620,
-      "keepRate": 180.56,
-      "belowAccNum": 84,
-      "callAccNum": 5,
-      "callAmt": 809000,
-      "exeAccNum": 8,
-      "exeAmt": 827600,
-      "marginAccNum": 66966,
-      "marginAccRate": 0.24,
-      "previous_date": "2026-12-01",
-      "marginAccChangePct": 6.447305674773496,
-      "belowAccChangePct": -1.17647058823529,
-      "callAccChangePct": -50.0,
-      "threshold_pct": 120
-    },
     {
       "date": "2026-12-03",
       "observed_at": "2026-12-03T20:42:21+08:00",
@@ -107,6 +85,26 @@
       "marginAccChangePct": -22.00573065902579,
       "belowAccChangePct": -5.932203389830503,
       "callAccChangePct": -59.09090909090908,
+      "threshold_pct": 120
+    },
+    {
+      "date": "2026-12-09",
+      "observed_at": "2026-12-10T07:31:13+08:00",
+      "source": "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261209",
+      "revision_count": 1,
+      "crdAmt": 36868994630,
+      "keepRate": 170.87,
+      "belowAccNum": 113,
+      "callAccNum": 11,
+      "callAmt": 4648000,
+      "exeAccNum": 9,
+      "exeAmt": 6794407,
+      "marginAccNum": 41393,
+      "marginAccRate": 0.15,
+      "previous_date": "2026-12-08",
+      "marginAccChangePct": -1.8913986395202809,
+      "belowAccChangePct": 1.8018018018018056,
+      "callAccChangePct": 22.222222222222232,
       "threshold_pct": 120
     }
   ]

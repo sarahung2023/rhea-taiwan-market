@@ -1,93 +1,82 @@
 {
   "version": "freshness-v1",
-  "checked_at": "2026-12-09T15:47:13+08:00",
-  "market_date": "2026-12-08",
+  "checked_at": "2026-12-10T07:33:07+08:00",
+  "market_date": "2026-12-09",
   "calendar_target": "2026-12-09",
   "calendar_verified": true,
-  "date_match": false,
+  "date_match": true,
   "retried": [
-    "credit",
     "margin_split",
-    "foreign"
+    "aep"
   ],
   "before": {
     "aep": {
-      "date": null,
-      "source_market_date": "2026-12-08",
+      "date": "2026-12-09",
+      "source_market_date": "2026-12-09",
       "complete": false,
       "missing": [
-        "same-day data unavailable"
+        "5d stock window"
       ],
       "state": "ok"
     },
     "credit": {
-      "date": null,
-      "source_market_date": "2026-12-08",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
+      "date": "2026-12-09",
+      "source_market_date": "2026-12-09",
+      "complete": true,
+      "missing": [],
       "state": "ok"
     },
     "margin_split": {
-      "date": null,
-      "source_market_date": "2026-12-08",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
-      "state": "partial"
-    },
-    "foreign": {
-      "date": null,
-      "source_market_date": "2026-12-08",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
-      "state": "ok"
-    }
-  },
-  "feeds": {
-    "aep": {
-      "date": null,
-      "source_market_date": "2026-12-08",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
-      "state": "ok"
-    },
-    "credit": {
-      "date": null,
+      "date": "2026-12-09",
       "source_market_date": "2026-12-09",
       "complete": false,
       "missing": [
-        "same-day data unavailable"
-      ],
-      "state": "error"
-    },
-    "margin_split": {
-      "date": null,
-      "source_market_date": "2026-12-09",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
+        "TSE maintenance"
       ],
       "state": "partial"
     },
     "foreign": {
       "date": "2026-12-09",
       "source_market_date": "2026-12-09",
-      "complete": false,
-      "missing": [
-        "OTC overview"
-      ],
-      "state": "partial"
+      "complete": true,
+      "missing": [],
+      "state": "ok"
     }
   },
-  "notes": [
-    "market date differs from calendar target; AEP still requires verified quotes"
-  ],
+  "feeds": {
+    "aep": {
+      "date": "2026-12-09",
+      "source_market_date": "2026-12-09",
+      "complete": false,
+      "missing": [
+        "5d stock window"
+      ],
+      "state": "ok"
+    },
+    "credit": {
+      "date": "2026-12-09",
+      "source_market_date": "2026-12-09",
+      "complete": true,
+      "missing": [],
+      "state": "ok"
+    },
+    "margin_split": {
+      "date": "2026-12-09",
+      "source_market_date": "2026-12-09",
+      "complete": false,
+      "missing": [
+        "TSE maintenance"
+      ],
+      "state": "partial"
+    },
+    "foreign": {
+      "date": "2026-12-09",
+      "source_market_date": "2026-12-09",
+      "complete": true,
+      "missing": [],
+      "state": "ok"
+    }
+  },
+  "notes": [],
   "complete": false
 }

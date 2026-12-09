@@ -3,7 +3,7 @@
   "status": "collecting",
   "days_observed": 4,
   "days_required": 5,
-  "latest_date": "2026-12-08",
+  "latest_date": "2026-12-09",
   "universe": "All TWSE and TPEx ordinary stocks with verified daily turnover >=5%, not top 150 by value",
   "turnover_definition": "Official traded shares divided by issued common shares",
   "universe_count": null,
@@ -22,55 +22,6 @@
   "previous_20day_event_pct": null,
   "baseline_ready": false,
   "days": [
-    {
-      "model_version": "high-turnover-v1-20261102",
-      "status": "ok",
-      "date": "2026-12-02",
-      "previous_date": "2026-12-01",
-      "universe_count": 1966,
-      "cohort_count": 61,
-      "very_high_count": 23,
-      "matched": 61,
-      "eligible": 48,
-      "events": 42,
-      "fades": 48,
-      "continuations": 5,
-      "event_pct": 68.85,
-      "fade_pct": 78.69,
-      "continuation_pct": 8.2,
-      "examples": [
-        {
-          "code": "6148",
-          "market": "TPEx",
-          "gap_pct": 1.79,
-          "intraday_pct": -7.12
-        },
-        {
-          "code": "4916",
-          "market": "TWSE",
-          "gap_pct": 6.01,
-          "intraday_pct": -11.74
-        },
-        {
-          "code": "3715",
-          "market": "TWSE",
-          "gap_pct": 3.34,
-          "intraday_pct": -4.71
-        },
-        {
-          "code": "3441",
-          "market": "TPEx",
-          "gap_pct": 4.93,
-          "intraday_pct": -11.75
-        },
-        {
-          "code": "2355",
-          "market": "TWSE",
-          "gap_pct": 3.63,
-          "intraday_pct": -5.93
-        }
-      ]
-    },
     {
       "model_version": "high-turnover-v1-20261102",
       "status": "ok",
@@ -150,6 +101,43 @@
       "fade_pct": 2.63,
       "continuation_pct": 5.26,
       "examples": []
+    },
+    {
+      "model_version": "high-turnover-v1-20261102",
+      "status": "ok",
+      "date": "2026-12-09",
+      "previous_date": "2026-12-08",
+      "universe_count": 1946,
+      "cohort_count": 54,
+      "very_high_count": 15,
+      "matched": 53,
+      "eligible": 5,
+      "events": 3,
+      "fades": 6,
+      "continuations": 4,
+      "event_pct": 5.66,
+      "fade_pct": 11.32,
+      "continuation_pct": 7.55,
+      "examples": [
+        {
+          "code": "3105",
+          "market": "TPEx",
+          "gap_pct": 1.56,
+          "intraday_pct": -4.43
+        },
+        {
+          "code": "2465",
+          "market": "TWSE",
+          "gap_pct": 1.63,
+          "intraday_pct": -8.8
+        },
+        {
+          "code": "3701",
+          "market": "TWSE",
+          "gap_pct": 2.81,
+          "intraday_pct": -1.06
+        }
+      ]
     }
   ],
   "note": "Five latest recorded sessions; missing or legacy selection days never backfilled. Price patterns cannot identify overnight traders or their volume."

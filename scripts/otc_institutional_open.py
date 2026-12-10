@@ -119,7 +119,6 @@ def window(history,prior):
             'aep':{'state':'LICENSE_HOLD','reason':'ETF underlying holding source reuse rights need separate verification'}}
 def run(data=DATA):
     data=Path(data)
-    prev=read(data/'otc_institutional.json')
     archive=data/'otc_institutional_history'
     archive.mkdir(parents=True,exist_ok=True)
     checked=stamp();errors={};target=None
@@ -151,7 +150,11 @@ def run(data=DATA):
             ds=days[-n:]
             if all(records[d].get('date')==d for d in ds):
                 prior=records[days[-n-1]]
-                windows[str(n)]=window([records[d] for d in ds],prior)
+                w=window([records[d] for d in ds],prior)
+                used_dates=ds+([prior['date']] if w['exclude_top10'] is not None else [])
+                w['reused_after_error']=[d for d in used_dates if d in errors]
+                w['source_observed_at']={d:{str(src['dataset']):src.get('observed_at') for src in records[d].get('sources',[]) if src.get('dataset') in ('11856','11371')} for d in used_dates}
+                windows[str(n)]=w
             else:windows[str(n)]={'dates':ds,'state':'WAIT_DATA'}
         result={'version':'OTC-INST-v1','scope':'TPEx only','target':target,'checked_at':checked,'errors':errors,'windows':windows,'provider':PROVIDER,'license':LICENSE,'datasets':SOURCES,'listed':'LICENSE_HOLD','eligible_for_weather':False,'research_only':True}
     except Exception as e:

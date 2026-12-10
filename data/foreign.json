@@ -1,52 +1,14 @@
 {
   "version": "foreign-flow-v1",
-  "state": "ok",
-  "market_date": "2026-12-09",
-  "latest_date": "2026-12-09",
-  "checked_at": "2026-12-10T07:32:12+08:00",
-  "history_count": 15,
-  "errors": [],
+  "state": "partial",
+  "market_date": "2026-12-10",
+  "latest_date": "2026-12-10",
+  "checked_at": "2026-12-10T18:24:47+08:00",
+  "history_count": 16,
+  "errors": [
+    "2026-12-10 OTC overview unavailable"
+  ],
   "rows": [
-    {
-      "date": "2026-12-03",
-      "observed_at": "2026-12-04T05:30:50+08:00",
-      "markets": {
-        "TSE": {
-          "buy_yuan": 309671789540,
-          "sell_yuan": 275294946065,
-          "net_yuan": 34376843475,
-          "precision_yuan": 1,
-          "source": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&type=day&dayDate=20261203",
-          "source_hash": "f6318cacacabd9292905d945248855dbb714bb1891c773833c825883dbc836de",
-          "observed_at": "2026-12-03T20:43:02+08:00"
-        },
-        "OTC_detail": {
-          "buy_yuan": 60852683873,
-          "sell_yuan": 57281669298,
-          "net_yuan": 3571014575,
-          "precision_yuan": 1,
-          "source": "https://www.tpex.org.tw/www/zh-tw/insti/summary?date=2026/12/03&response=json",
-          "source_hash": "df22095d0f6f9cb4844849a5c56b2d134a4b3f121a18fa771ef3b1a5d937e9d1",
-          "observed_at": "2026-12-03T18:23:11+08:00"
-        },
-        "OTC": {
-          "buy_yuan": 61405000000,
-          "sell_yuan": 57466000000,
-          "net_yuan": 3940000000,
-          "precision_yuan": 1000000,
-          "source": "https://www.tpex.org.tw/data/home/dayChart.json",
-          "source_hash": "b0badcc4892857e0e7e3b83a1b59d4bf8083268a8a790e03979aa158af62d1d3",
-          "scope": "TPEx overview foreignBSN",
-          "observed_at": "2026-12-04T05:30:50+08:00"
-        }
-      },
-      "revision_count": 5,
-      "tse_net_yuan": 34376843475,
-      "otc_net_yuan": 3940000000,
-      "otc_detail_net_yuan": 3571014575,
-      "difference_yuan": 30436843475,
-      "direction": "雙買"
-    },
     {
       "date": "2026-12-04",
       "observed_at": "2026-12-05T01:07:13+08:00",
@@ -206,6 +168,36 @@
       "otc_detail_net_yuan": -1807806042,
       "difference_yuan": -33896599876,
       "direction": "雙賣"
+    },
+    {
+      "date": "2026-12-10",
+      "observed_at": "2026-12-10T18:23:16+08:00",
+      "markets": {
+        "TSE": {
+          "buy_yuan": 232643263719,
+          "sell_yuan": 240941081360,
+          "net_yuan": -8297817641,
+          "precision_yuan": 1,
+          "source": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&type=day&dayDate=20261210",
+          "source_hash": "c7d80308272d1d50a306292440f551cfffd320772a7b209ccdf0167c35095380",
+          "observed_at": "2026-12-10T18:23:16+08:00"
+        },
+        "OTC_detail": {
+          "buy_yuan": 49920632154,
+          "sell_yuan": 48928770001,
+          "net_yuan": 991862153,
+          "precision_yuan": 1,
+          "source": "https://www.tpex.org.tw/www/zh-tw/insti/summary?date=2026/12/10&response=json",
+          "source_hash": "5bc702804531e021f163aaa01f2c7b46bdec2c7b9a501f3517168948e9253e56",
+          "observed_at": "2026-12-10T18:23:16+08:00"
+        }
+      },
+      "revision_count": 2,
+      "tse_net_yuan": -8297817641,
+      "otc_net_yuan": null,
+      "otc_detail_net_yuan": 991862153,
+      "difference_yuan": null,
+      "direction": null
     }
   ]
 }

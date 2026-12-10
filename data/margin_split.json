@@ -1,19 +1,20 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-12-10T07:33:05+08:00",
-  "market_date": "2026-12-09",
+  "checked_at": "2026-12-10T18:24:43+08:00",
+  "market_date": "2026-12-10",
   "latest_date": "2026-12-09",
   "state": "partial",
   "errors": [
-    "2026-12-03 TSE: unpriced lots",
-    "2026-12-03 OTC: OTC margin lots not available for date",
     "2026-12-04 TSE: unpriced lots",
     "2026-12-04 OTC: OTC margin lots not available for date",
     "2026-12-07 TSE: unpriced lots",
     "2026-12-07 OTC: OTC margin lots not available for date",
     "2026-12-08 TSE: unpriced lots",
     "2026-12-08 OTC: OTC margin lots not available for date",
-    "2026-12-09 TSE: unpriced lots"
+    "2026-12-09 TSE: unpriced lots",
+    "2026-12-09 OTC: OTC quotes not available for date",
+    "2026-12-10 TSE: https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261210&selectType=ALL: source date/status mismatch | https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MAR",
+    "2026-12-10 OTC: '2026-12-10'"
   ],
   "history_count": 15,
   "rows": [

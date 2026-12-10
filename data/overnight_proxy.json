@@ -3,7 +3,7 @@
   "status": "collecting",
   "days_observed": 4,
   "days_required": 5,
-  "latest_date": "2026-12-09",
+  "latest_date": "2026-12-10",
   "universe": "All TWSE and TPEx ordinary stocks with verified daily turnover >=5%, not top 150 by value",
   "turnover_definition": "Official traded shares divided by issued common shares",
   "universe_count": null,
@@ -19,34 +19,9 @@
   "event_pct": null,
   "fade_pct": null,
   "continuation_pct": null,
-  "previous_20day_event_pct": null,
+  "previous_20day_event_pct": 10.55,
   "baseline_ready": false,
   "days": [
-    {
-      "model_version": "high-turnover-v1-20261102",
-      "status": "ok",
-      "date": "2026-12-03",
-      "previous_date": "2026-12-02",
-      "universe_count": 1961,
-      "cohort_count": 82,
-      "very_high_count": 28,
-      "matched": 81,
-      "eligible": 9,
-      "events": 1,
-      "fades": 1,
-      "continuations": 27,
-      "event_pct": 1.23,
-      "fade_pct": 1.23,
-      "continuation_pct": 33.33,
-      "examples": [
-        {
-          "code": "5457",
-          "market": "TPEx",
-          "gap_pct": 1.53,
-          "intraday_pct": -2.71
-        }
-      ]
-    },
     {
       "model_version": "high-turnover-v1-20261102",
       "status": "ok",
@@ -136,6 +111,49 @@
           "market": "TWSE",
           "gap_pct": 2.81,
           "intraday_pct": -1.06
+        }
+      ]
+    },
+    {
+      "model_version": "high-turnover-v1-20261102",
+      "status": "ok",
+      "date": "2026-12-10",
+      "previous_date": "2026-12-09",
+      "universe_count": 1945,
+      "cohort_count": 45,
+      "very_high_count": 20,
+      "matched": 43,
+      "eligible": 8,
+      "events": 4,
+      "fades": 15,
+      "continuations": 8,
+      "event_pct": 9.3,
+      "fade_pct": 34.88,
+      "continuation_pct": 18.6,
+      "examples": [
+        {
+          "code": "4979",
+          "market": "TPEx",
+          "gap_pct": 4.14,
+          "intraday_pct": -6.52
+        },
+        {
+          "code": "3163",
+          "market": "TPEx",
+          "gap_pct": 4.18,
+          "intraday_pct": -3.33
+        },
+        {
+          "code": "6426",
+          "market": "TWSE",
+          "gap_pct": 4.04,
+          "intraday_pct": -4.24
+        },
+        {
+          "code": "6465",
+          "market": "TPEx",
+          "gap_pct": 5.05,
+          "intraday_pct": -2.16
         }
       ]
     }

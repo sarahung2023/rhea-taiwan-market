@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-12-10T18:20:41+08:00",
+  "as_of_fetch": "2026-12-11T09:39:06+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -9,15 +9,8 @@
     },
     "TWSE_disposal": {
       "source": "https://openapi.twse.com.tw/v1/announcement/punish",
-      "count_parsed": 7,
+      "count_parsed": 5,
       "rows": [
-        {
-          "code": "2313",
-          "name": "華通",
-          "raw_date": "1151203",
-          "market": "TWSE",
-          "type": "disposal"
-        },
         {
           "code": "2485",
           "name": "兆赫",
@@ -36,13 +29,6 @@
           "code": "6272",
           "name": "驊陞",
           "raw_date": "1151207",
-          "market": "TWSE",
-          "type": "disposal"
-        },
-        {
-          "code": "6908",
-          "name": "宏碁遊戲-創",
-          "raw_date": "1151203",
           "market": "TWSE",
           "type": "disposal"
         },

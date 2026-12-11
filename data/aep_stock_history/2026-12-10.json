@@ -2,21 +2,13 @@
   "version": "AEP-STOCK-v2",
   "date": "2026-12-10",
   "previous_date": "2026-12-09",
-  "observed_at": "2026-12-10T18:25:12+08:00",
-  "n": 19,
+  "observed_at": "2026-12-11T09:40:50+08:00",
+  "n": 25,
   "expected": 25,
-  "state": "partial",
-  "missing": [
-    "00400A",
-    "00401A",
-    "00404A",
-    "00405A",
-    "00408A",
-    "00994A"
-  ],
+  "state": "complete",
+  "missing": [],
   "price_sources": {
-    "official": 194,
-    "missing": 1
+    "official": 214
   },
   "research_only": true,
   "stocks": [
@@ -44,17 +36,46 @@
       "net_100m": 0.0
     },
     {
+      "code": "1215",
+      "name": "卜蜂",
+      "industry": "食品",
+      "shares": 197702,
+      "increase_shares": 0,
+      "decrease_shares": 156,
+      "hold_etfs": [
+        "00400A"
+      ],
+      "previous_hold_etfs": [
+        "00400A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
+      "price_source": "official",
+      "close": 103.5,
+      "net_shares": -156,
+      "market_value_100m": 0.204622,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.000161,
+      "net_100m": -0.000161
+    },
+    {
       "code": "1216",
       "name": "統一",
       "industry": "食品",
-      "shares": 2165000,
+      "shares": 2333000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
+        "00408A",
         "00984A",
         "00985A"
       ],
       "previous_hold_etfs": [
+        "00401A",
+        "00408A",
         "00984A",
         "00985A"
       ],
@@ -63,7 +84,7 @@
       "price_source": "official",
       "close": 78.7,
       "net_shares": 0,
-      "market_value_100m": 1.703855,
+      "market_value_100m": 1.836071,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -95,13 +116,18 @@
       "code": "1303",
       "name": "南亞",
       "industry": "塑膠",
-      "shares": 67825000,
-      "increase_shares": 0,
+      "shares": 70051121,
+      "increase_shares": 3969,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -113,13 +139,19 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -131,18 +163,21 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00400A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 247.0,
-      "net_shares": 0,
-      "market_value_100m": 167.52775,
-      "increase_100m": 0.0,
+      "net_shares": 3969,
+      "market_value_100m": 173.026269,
+      "increase_100m": 0.009803,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.009803
     },
     {
       "code": "1326",
@@ -221,51 +256,67 @@
       "code": "1476",
       "name": "儒鴻",
       "industry": "紡織纖維",
-      "shares": 814000,
+      "shares": 1185970,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 56,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00407A",
+        "00408A",
         "00984A",
-        "00991A"
+        "00991A",
+        "00994A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00407A",
+        "00408A",
         "00984A",
-        "00991A"
+        "00991A",
+        "00994A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 389.0,
-      "net_shares": 0,
-      "market_value_100m": 3.16646,
+      "net_shares": -56,
+      "market_value_100m": 4.613423,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.000218,
+      "net_100m": -0.000218
     },
     {
       "code": "1477",
       "name": "聚陽",
       "industry": "紡織纖維",
-      "shares": 500000,
+      "shares": 1533567,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 460,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00991A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00991A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 272.0,
-      "net_shares": 0,
-      "market_value_100m": 1.36,
+      "net_shares": -460,
+      "market_value_100m": 4.171302,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.001251,
+      "net_100m": -0.001251
     },
     {
       "code": "1504",
@@ -317,31 +368,35 @@
       "code": "1560",
       "name": "中砂",
       "industry": "電機機械",
-      "shares": 4895000,
+      "shares": 4925000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
         "00403A",
         "00406A",
         "00407A",
+        "00408A",
         "00413A",
         "00415A",
         "00418A",
         "00981A",
         "00984A",
         "00992A",
+        "00994A",
         "00995A"
       ],
       "previous_hold_etfs": [
         "00403A",
         "00406A",
         "00407A",
+        "00408A",
         "00413A",
         "00415A",
         "00418A",
         "00981A",
         "00984A",
         "00992A",
+        "00994A",
         "00995A"
       ],
       "up_etfs": [],
@@ -349,7 +404,7 @@
       "price_source": "official",
       "close": 702.0,
       "net_shares": 0,
-      "market_value_100m": 34.3629,
+      "market_value_100m": 34.5735,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -358,14 +413,16 @@
       "code": "1590",
       "name": "亞德客-KY",
       "industry": "電機機械",
-      "shares": 178000,
+      "shares": 179000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00405A",
         "00981A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00405A",
         "00981A",
         "00999A"
       ],
@@ -374,7 +431,7 @@
       "price_source": "official",
       "close": 981.0,
       "net_shares": 0,
-      "market_value_100m": 1.74618,
+      "market_value_100m": 1.75599,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -528,28 +585,35 @@
       "code": "1815",
       "name": "富喬",
       "industry": "電子零組件",
-      "shares": 27400868,
-      "increase_shares": 0,
+      "shares": 27638868,
+      "increase_shares": 102000,
       "decrease_shares": 0,
       "hold_etfs": [
         "00406A",
+        "00408A",
         "00987A",
-        "00992A"
+        "00992A",
+        "00994A"
       ],
       "previous_hold_etfs": [
         "00406A",
+        "00408A",
         "00987A",
-        "00992A"
+        "00992A",
+        "00994A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00408A",
+        "00994A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 113.0,
-      "net_shares": 0,
-      "market_value_100m": 30.962981,
-      "increase_100m": 0.0,
+      "net_shares": 102000,
+      "market_value_100m": 31.231921,
+      "increase_100m": 0.11526,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.11526
     },
     {
       "code": "2002",
@@ -578,24 +642,28 @@
       "code": "2006",
       "name": "東和鋼鐵",
       "industry": "鋼鐵",
-      "shares": 1638000,
+      "shares": 2172000,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 18000,
       "hold_etfs": [
+        "00404A",
         "00984A"
       ],
       "previous_hold_etfs": [
+        "00404A",
         "00984A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00404A"
+      ],
       "price_source": "official",
       "close": 90.1,
-      "net_shares": 0,
-      "market_value_100m": 1.475838,
+      "net_shares": -18000,
+      "market_value_100m": 1.956972,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.016218,
+      "net_100m": -0.016218
     },
     {
       "code": "2027",
@@ -655,11 +723,14 @@
       "code": "2059",
       "name": "川湖",
       "industry": "電子零組件",
-      "shares": 1868000,
+      "shares": 2110094,
       "increase_shares": 15000,
-      "decrease_shares": 0,
+      "decrease_shares": 144,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
         "00410A",
@@ -677,7 +748,10 @@
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
         "00410A",
@@ -698,14 +772,16 @@
         "00416A",
         "00985A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 6525.0,
-      "net_shares": 15000,
-      "market_value_100m": 121.887,
+      "net_shares": 14856,
+      "market_value_100m": 137.683634,
       "increase_100m": 0.97875,
-      "decrease_100m": 0.0,
-      "net_100m": 0.97875
+      "decrease_100m": 0.009396,
+      "net_100m": 0.969354
     },
     {
       "code": "2207",
@@ -734,85 +810,111 @@
       "code": "2301",
       "name": "光寶科",
       "industry": "電腦及週邊設備",
-      "shares": 1791000,
+      "shares": 3343221,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 1052,
       "hold_etfs": [
+        "00400A",
         "00403A",
+        "00404A",
         "00407A",
+        "00408A",
         "00415A",
-        "00981A"
+        "00981A",
+        "00994A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
+        "00404A",
         "00407A",
+        "00408A",
         "00415A",
-        "00981A"
+        "00981A",
+        "00994A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 211.0,
-      "net_shares": 0,
-      "market_value_100m": 3.77901,
+      "net_shares": -1052,
+      "market_value_100m": 7.054196,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.00222,
+      "net_100m": -0.00222
     },
     {
       "code": "2303",
       "name": "聯電",
       "industry": "半導體",
-      "shares": 98875000,
-      "increase_shares": 0,
+      "shares": 101083000,
+      "increase_shares": 212000,
       "decrease_shares": 1939000,
       "hold_etfs": [
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00415A",
         "00980A",
         "00981A",
         "00985A",
         "00991A",
         "00993A",
+        "00994A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00415A",
         "00980A",
         "00981A",
         "00985A",
         "00991A",
         "00993A",
+        "00994A",
         "00995A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
       "down_etfs": [
         "00985A",
         "00995A"
       ],
       "price_source": "official",
       "close": 88.1,
-      "net_shares": -1939000,
-      "market_value_100m": 87.108875,
-      "increase_100m": 0.0,
+      "net_shares": -1727000,
+      "market_value_100m": 89.054123,
+      "increase_100m": 0.186772,
       "decrease_100m": 1.708259,
-      "net_100m": -1.708259
+      "net_100m": -1.521487
     },
     {
       "code": "2308",
       "name": "台達電",
       "industry": "電子零組件",
-      "shares": 14943000,
+      "shares": 15596287,
       "increase_shares": 0,
-      "decrease_shares": 400000,
+      "decrease_shares": 400352,
       "hold_etfs": [
+        "00400A",
+        "00401A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00413A",
         "00416A",
         "00418A",
@@ -822,12 +924,17 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00413A",
         "00416A",
         "00418A",
@@ -837,29 +944,33 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [],
       "down_etfs": [
+        "00400A",
         "00991A"
       ],
       "price_source": "official",
       "close": 1045.0,
-      "net_shares": -400000,
-      "market_value_100m": 156.15435,
+      "net_shares": -400352,
+      "market_value_100m": 162.981199,
       "increase_100m": 0.0,
-      "decrease_100m": 4.18,
-      "net_100m": -4.18
+      "decrease_100m": 4.183678,
+      "net_100m": -4.183678
     },
     {
       "code": "2313",
       "name": "華通",
       "industry": "電子零組件",
-      "shares": 6440000,
+      "shares": 7798103,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 872,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
         "00407A",
         "00981A",
@@ -868,6 +979,8 @@
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
         "00407A",
         "00981A",
@@ -876,14 +989,16 @@
         "00995A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 226.0,
-      "net_shares": 0,
-      "market_value_100m": 14.5544,
+      "net_shares": -872,
+      "market_value_100m": 17.623713,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.001971,
+      "net_100m": -0.001971
     },
     {
       "code": "2316",
@@ -914,11 +1029,13 @@
       "code": "2317",
       "name": "鴻海",
       "industry": "其他電子",
-      "shares": 15371000,
-      "increase_shares": 0,
+      "shares": 15972000,
+      "increase_shares": 436000,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
         "00403A",
+        "00404A",
         "00406A",
         "00980A",
         "00981A",
@@ -928,7 +1045,9 @@
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00403A",
+        "00404A",
         "00406A",
         "00980A",
         "00981A",
@@ -937,24 +1056,27 @@
         "00991A",
         "00995A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 213.0,
-      "net_shares": 0,
-      "market_value_100m": 32.74023,
-      "increase_100m": 0.0,
+      "net_shares": 436000,
+      "market_value_100m": 34.02036,
+      "increase_100m": 0.92868,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.92868
     },
     {
       "code": "2327",
       "name": "國巨*",
       "industry": "電子零組件",
-      "shares": 34890000,
+      "shares": 34936000,
       "increase_shares": 0,
       "decrease_shares": 168000,
       "hold_etfs": [
+        "00401A",
         "00403A",
         "00407A",
         "00980A",
@@ -964,6 +1086,7 @@
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00403A",
         "00407A",
         "00980A",
@@ -979,7 +1102,7 @@
       "price_source": "official",
       "close": 367.5,
       "net_shares": -168000,
-      "market_value_100m": 128.22075,
+      "market_value_100m": 128.3898,
       "increase_100m": 0.0,
       "decrease_100m": 0.6174,
       "net_100m": -0.6174
@@ -987,14 +1110,19 @@
     {
       "code": "2330",
       "name": "台積電",
-      "industry": "未分類",
-      "shares": 49602000,
-      "increase_shares": 0,
-      "decrease_shares": 0,
+      "industry": "半導體",
+      "shares": 52737344,
+      "increase_shares": 8000,
+      "decrease_shares": 274825,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -1009,13 +1137,19 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -1030,18 +1164,25 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
-      "up_etfs": [],
-      "down_etfs": [],
-      "price_source": null,
-      "close": null,
-      "net_shares": 0,
-      "market_value_100m": null,
-      "increase_100m": null,
-      "decrease_100m": null,
-      "net_100m": null
+      "up_etfs": [
+        "00404A"
+      ],
+      "down_etfs": [
+        "00400A",
+        "00408A",
+        "00994A"
+      ],
+      "price_source": "official",
+      "close": 2110.0,
+      "net_shares": -266825,
+      "market_value_100m": 1112.757958,
+      "increase_100m": 0.1688,
+      "decrease_100m": 5.798807,
+      "net_100m": -5.630007
     },
     {
       "code": "2337",
@@ -1103,13 +1244,17 @@
       "code": "2345",
       "name": "智邦",
       "industry": "通信網路",
-      "shares": 17003000,
-      "increase_shares": 108000,
-      "decrease_shares": 49000,
+      "shares": 18277343,
+      "increase_shares": 120000,
+      "decrease_shares": 49336,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00415A",
         "00418A",
         "00980A",
@@ -1119,13 +1264,18 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00415A",
         "00418A",
         "00980A",
@@ -1135,23 +1285,52 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [
         "00407A",
-        "00991A"
+        "00408A",
+        "00991A",
+        "00994A"
       ],
       "down_etfs": [
+        "00400A",
         "00985A"
       ],
       "price_source": "official",
       "close": 1685.0,
-      "net_shares": 59000,
-      "market_value_100m": 286.50055,
-      "increase_100m": 1.8198,
-      "decrease_100m": 0.82565,
-      "net_100m": 0.99415
+      "net_shares": 70664,
+      "market_value_100m": 307.97323,
+      "increase_100m": 2.022,
+      "decrease_100m": 0.831312,
+      "net_100m": 1.190688
+    },
+    {
+      "code": "2347",
+      "name": "聯強",
+      "industry": "電子通路",
+      "shares": 366000,
+      "increase_shares": 0,
+      "decrease_shares": 367000,
+      "hold_etfs": [
+        "00404A"
+      ],
+      "previous_hold_etfs": [
+        "00404A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [
+        "00404A"
+      ],
+      "price_source": "official",
+      "close": 71.3,
+      "net_shares": -367000,
+      "market_value_100m": 0.260958,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.261671,
+      "net_100m": -0.261671
     },
     {
       "code": "2351",
@@ -1205,10 +1384,13 @@
       "code": "2357",
       "name": "華碩",
       "industry": "電腦及週邊設備",
-      "shares": 550000,
+      "shares": 677000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
+        "00404A",
+        "00408A",
         "00415A",
         "00984A",
         "00992A",
@@ -1216,6 +1398,9 @@
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00401A",
+        "00404A",
+        "00408A",
         "00415A",
         "00984A",
         "00992A",
@@ -1227,7 +1412,7 @@
       "price_source": "official",
       "close": 768.0,
       "net_shares": 0,
-      "market_value_100m": 4.224,
+      "market_value_100m": 5.19936,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -1236,10 +1421,12 @@
       "code": "2360",
       "name": "致茂",
       "industry": "其他電子",
-      "shares": 970000,
+      "shares": 1222502,
       "increase_shares": 80000,
-      "decrease_shares": 0,
+      "decrease_shares": 13156,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
         "00406A",
         "00407A",
@@ -1248,7 +1435,10 @@
         "00981A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
         "00406A",
         "00407A",
         "00418A",
@@ -1258,26 +1448,32 @@
       "up_etfs": [
         "00403A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A",
+        "00404A"
+      ],
       "price_source": "official",
       "close": 1120.0,
-      "net_shares": 80000,
-      "market_value_100m": 10.864,
+      "net_shares": 66844,
+      "market_value_100m": 13.692022,
       "increase_100m": 0.896,
-      "decrease_100m": 0.0,
-      "net_100m": 0.896
+      "decrease_100m": 0.147347,
+      "net_100m": 0.748653
     },
     {
       "code": "2368",
       "name": "金像電",
       "industry": "電子零組件",
-      "shares": 21916000,
+      "shares": 24055263,
       "increase_shares": 0,
-      "decrease_shares": 60000,
+      "decrease_shares": 60708,
       "hold_etfs": [
+        "00400A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00413A",
         "00416A",
         "00418A",
@@ -1289,13 +1485,17 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00413A",
         "00416A",
         "00418A",
@@ -1308,20 +1508,22 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [],
       "down_etfs": [
+        "00400A",
         "00987A"
       ],
       "price_source": "official",
       "close": 719.0,
-      "net_shares": -60000,
-      "market_value_100m": 157.57604,
+      "net_shares": -60708,
+      "market_value_100m": 172.957341,
       "increase_100m": 0.0,
-      "decrease_100m": 0.4314,
-      "net_100m": -0.4314
+      "decrease_100m": 0.436491,
+      "net_100m": -0.436491
     },
     {
       "code": "2376",
@@ -1356,15 +1558,17 @@
       "code": "2377",
       "name": "微星",
       "industry": "電腦及週邊設備",
-      "shares": 3040000,
+      "shares": 3146000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00404A",
         "00982A",
         "00984A",
         "00985A"
       ],
       "previous_hold_etfs": [
+        "00404A",
         "00982A",
         "00984A",
         "00985A"
@@ -1374,7 +1578,7 @@
       "price_source": "official",
       "close": 124.5,
       "net_shares": 0,
-      "market_value_100m": 3.7848,
+      "market_value_100m": 3.91677,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -1383,77 +1587,99 @@
       "code": "2379",
       "name": "瑞昱",
       "industry": "半導體",
-      "shares": 328000,
-      "increase_shares": 0,
+      "shares": 789000,
+      "increase_shares": 50000,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00407A",
         "00984A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00407A",
         "00984A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00405A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 694.0,
-      "net_shares": 0,
-      "market_value_100m": 2.27632,
-      "increase_100m": 0.0,
+      "net_shares": 50000,
+      "market_value_100m": 5.47566,
+      "increase_100m": 0.347,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.347
     },
     {
       "code": "2382",
       "name": "廣達",
       "industry": "電腦及週邊設備",
-      "shares": 4807500,
+      "shares": 5142500,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 55000,
       "hold_etfs": [
+        "00401A",
         "00406A",
+        "00408A",
         "00415A",
         "00418A",
         "00980A",
         "00981A",
         "00991A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00401A",
+        "00404A",
         "00406A",
+        "00408A",
         "00415A",
         "00418A",
         "00980A",
         "00981A",
         "00991A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00404A"
+      ],
       "price_source": "official",
       "close": 268.0,
-      "net_shares": 0,
-      "market_value_100m": 12.8841,
+      "net_shares": -55000,
+      "market_value_100m": 13.7819,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.1474,
+      "net_100m": -0.1474
     },
     {
       "code": "2383",
       "name": "台光電",
       "industry": "電子零組件",
-      "shares": 14348000,
+      "shares": 15118176,
       "increase_shares": 75000,
-      "decrease_shares": 0,
+      "decrease_shares": 368,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -1468,13 +1694,19 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -1489,64 +1721,80 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [
         "00403A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 3970.0,
-      "net_shares": 75000,
-      "market_value_100m": 569.6156,
+      "net_shares": 74632,
+      "market_value_100m": 600.191587,
       "increase_100m": 2.9775,
-      "decrease_100m": 0.0,
-      "net_100m": 2.9775
+      "decrease_100m": 0.01461,
+      "net_100m": 2.96289
     },
     {
       "code": "2395",
       "name": "研華",
       "industry": "電腦及週邊設備",
-      "shares": 2212000,
+      "shares": 2609187,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 184,
       "hold_etfs": [
+        "00400A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
+        "00408A",
         "00415A",
         "00982A",
         "00991A",
         "00992A",
-        "00993A"
+        "00993A",
+        "00994A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
+        "00408A",
         "00415A",
         "00982A",
         "00991A",
         "00992A",
-        "00993A"
+        "00993A",
+        "00994A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 674.0,
-      "net_shares": 0,
-      "market_value_100m": 14.90888,
+      "net_shares": -184,
+      "market_value_100m": 17.58592,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.00124,
+      "net_100m": -0.00124
     },
     {
       "code": "2404",
       "name": "漢唐",
       "industry": "其他電子",
-      "shares": 421000,
-      "increase_shares": 0,
+      "shares": 448000,
+      "increase_shares": 27000,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00404A",
         "00984A",
         "00991A",
         "00992A"
@@ -1556,15 +1804,17 @@
         "00991A",
         "00992A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 966.0,
-      "net_shares": 0,
-      "market_value_100m": 4.06686,
-      "increase_100m": 0.0,
+      "net_shares": 27000,
+      "market_value_100m": 4.32768,
+      "increase_100m": 0.26082,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.26082
     },
     {
       "code": "2408",
@@ -1634,16 +1884,18 @@
       "code": "2412",
       "name": "中華電",
       "industry": "通信網路",
-      "shares": 1027000,
+      "shares": 1259000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
         "00984A",
         "00985A",
         "00991A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00984A",
         "00985A",
         "00991A",
@@ -1654,7 +1906,7 @@
       "price_source": "official",
       "close": 169.0,
       "net_shares": 0,
-      "market_value_100m": 1.73563,
+      "market_value_100m": 2.12771,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -1688,17 +1940,21 @@
       "code": "2449",
       "name": "京元電子",
       "industry": "半導體",
-      "shares": 11959450,
+      "shares": 13436706,
       "increase_shares": 60000,
-      "decrease_shares": 0,
+      "decrease_shares": 1132,
       "hold_etfs": [
+        "00400A",
         "00403A",
+        "00405A",
         "00981A",
         "00984A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
+        "00405A",
         "00981A",
         "00984A",
         "00995A"
@@ -1706,14 +1962,16 @@
       "up_etfs": [
         "00995A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 180.0,
-      "net_shares": 60000,
-      "market_value_100m": 21.52701,
+      "net_shares": 58868,
+      "market_value_100m": 24.186071,
       "increase_100m": 0.108,
-      "decrease_100m": 0.0,
-      "net_100m": 0.108
+      "decrease_100m": 0.002038,
+      "net_100m": 0.105962
     },
     {
       "code": "2451",
@@ -1746,13 +2004,18 @@
       "code": "2454",
       "name": "聯發科",
       "industry": "半導體",
-      "shares": 15418000,
+      "shares": 16558059,
       "increase_shares": 11000,
-      "decrease_shares": 0,
+      "decrease_shares": 448,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -1767,13 +2030,19 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -1788,30 +2057,35 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [
         "00407A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 3795.0,
-      "net_shares": 11000,
-      "market_value_100m": 585.1131,
+      "net_shares": 10552,
+      "market_value_100m": 628.378339,
       "increase_100m": 0.41745,
-      "decrease_100m": 0.0,
-      "net_100m": 0.41745
+      "decrease_100m": 0.017002,
+      "net_100m": 0.400448
     },
     {
       "code": "2455",
       "name": "全新",
       "industry": "通信網路",
-      "shares": 3693000,
+      "shares": 3839000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
         "00403A",
+        "00408A",
         "00410A",
         "00415A",
         "00416A",
@@ -1821,10 +2095,13 @@
         "00987A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00403A",
+        "00408A",
         "00410A",
         "00415A",
         "00416A",
@@ -1834,6 +2111,7 @@
         "00987A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A"
       ],
       "up_etfs": [],
@@ -1841,7 +2119,7 @@
       "price_source": "official",
       "close": 332.0,
       "net_shares": 0,
-      "market_value_100m": 12.26076,
+      "market_value_100m": 12.74548,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -1987,6 +2265,29 @@
       "net_100m": 0.0
     },
     {
+      "code": "2542",
+      "name": "興富發",
+      "industry": "建材營造",
+      "shares": 1250000,
+      "increase_shares": 0,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00408A"
+      ],
+      "previous_hold_etfs": [
+        "00408A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 39.3,
+      "net_shares": 0,
+      "market_value_100m": 0.49125,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.0,
+      "net_100m": 0.0
+    },
+    {
       "code": "2597",
       "name": "潤弘",
       "industry": "建材營造",
@@ -2013,10 +2314,13 @@
       "code": "2603",
       "name": "長榮",
       "industry": "航運",
-      "shares": 3914000,
-      "increase_shares": 0,
+      "shares": 4607000,
+      "increase_shares": 62000,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
+        "00404A",
+        "00408A",
         "00984A",
         "00985A",
         "00991A",
@@ -2024,21 +2328,51 @@
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00401A",
+        "00404A",
+        "00408A",
         "00984A",
         "00985A",
         "00991A",
         "00993A",
         "00999A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 259.5,
-      "net_shares": 0,
-      "market_value_100m": 10.15683,
-      "increase_100m": 0.0,
+      "net_shares": 62000,
+      "market_value_100m": 11.955165,
+      "increase_100m": 0.16089,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.16089
+    },
+    {
+      "code": "2606",
+      "name": "裕民",
+      "industry": "航運",
+      "shares": 1439676,
+      "increase_shares": 0,
+      "decrease_shares": 1136,
+      "hold_etfs": [
+        "00400A"
+      ],
+      "previous_hold_etfs": [
+        "00400A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
+      "price_source": "official",
+      "close": 68.5,
+      "net_shares": -1136,
+      "market_value_100m": 0.986178,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.000778,
+      "net_100m": -0.000778
     },
     {
       "code": "2609",
@@ -2119,10 +2453,11 @@
       "code": "2618",
       "name": "長榮航",
       "industry": "航運",
-      "shares": 26236000,
-      "increase_shares": 0,
+      "shares": 27331000,
+      "increase_shares": 1095000,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00404A",
         "00407A",
         "00981A",
         "00984A",
@@ -2136,40 +2471,73 @@
         "00991A",
         "00999A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 43.95,
-      "net_shares": 0,
-      "market_value_100m": 11.530722,
-      "increase_100m": 0.0,
+      "net_shares": 1095000,
+      "market_value_100m": 12.011975,
+      "increase_100m": 0.481253,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.481253
     },
     {
       "code": "2637",
       "name": "慧洋-KY",
       "industry": "航運",
-      "shares": 595000,
+      "shares": 1330880,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 224,
       "hold_etfs": [
+        "00400A",
+        "00404A",
         "00981A",
         "00984A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00404A",
         "00981A",
         "00984A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 91.3,
-      "net_shares": 0,
-      "market_value_100m": 0.543235,
+      "net_shares": -224,
+      "market_value_100m": 1.215093,
       "increase_100m": 0.0,
+      "decrease_100m": 0.000205,
+      "net_100m": -0.000205
+    },
+    {
+      "code": "2851",
+      "name": "中再保",
+      "industry": "金融保險",
+      "shares": 1222000,
+      "increase_shares": 246000,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00404A"
+      ],
+      "previous_hold_etfs": [
+        "00404A"
+      ],
+      "up_etfs": [
+        "00404A"
+      ],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 44.4,
+      "net_shares": 246000,
+      "market_value_100m": 0.542568,
+      "increase_100m": 0.109224,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.109224
     },
     {
       "code": "2855",
@@ -2225,10 +2593,12 @@
       "code": "2881",
       "name": "富邦金",
       "industry": "金融保險",
-      "shares": 7252250,
+      "shares": 9084194,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 1036,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00406A",
         "00982A",
         "00984A",
@@ -2236,6 +2606,8 @@
         "00993A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00406A",
         "00982A",
         "00984A",
@@ -2243,57 +2615,66 @@
         "00993A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 123.0,
-      "net_shares": 0,
-      "market_value_100m": 8.920267,
+      "net_shares": -1036,
+      "market_value_100m": 11.173559,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.001274,
+      "net_100m": -0.001274
     },
     {
       "code": "2882",
       "name": "國泰金",
       "industry": "金融保險",
-      "shares": 24976000,
+      "shares": 25342000,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 1150000,
       "hold_etfs": [
+        "00401A",
         "00403A",
         "00406A",
         "00984A",
         "00991A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00403A",
+        "00404A",
         "00406A",
         "00984A",
         "00991A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00404A"
+      ],
       "price_source": "official",
       "close": 95.6,
-      "net_shares": 0,
-      "market_value_100m": 23.877056,
+      "net_shares": -1150000,
+      "market_value_100m": 24.226952,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 1.0994,
+      "net_100m": -1.0994
     },
     {
       "code": "2883",
       "name": "凱基金",
       "industry": "金融保險",
-      "shares": 4652000,
+      "shares": 6438000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
         "00403A",
         "00991A",
         "00993A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00403A",
         "00991A",
         "00993A"
@@ -2303,7 +2684,7 @@
       "price_source": "official",
       "close": 28.9,
       "net_shares": 0,
-      "market_value_100m": 1.344428,
+      "market_value_100m": 1.860582,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -2312,16 +2693,18 @@
       "code": "2884",
       "name": "玉山金",
       "industry": "金融保險",
-      "shares": 27934622,
+      "shares": 30295622,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
         "00406A",
         "00980A",
         "00984A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00406A",
         "00980A",
         "00984A",
@@ -2332,7 +2715,7 @@
       "price_source": "official",
       "close": 39.7,
       "net_shares": 0,
-      "market_value_100m": 11.090045,
+      "market_value_100m": 12.027362,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -2341,10 +2724,12 @@
       "code": "2885",
       "name": "元大金",
       "industry": "金融保險",
-      "shares": 22090556,
-      "increase_shares": 0,
+      "shares": 24032556,
+      "increase_shares": 135000,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
+        "00404A",
         "00406A",
         "00982A",
         "00984A",
@@ -2354,6 +2739,8 @@
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00401A",
+        "00404A",
         "00406A",
         "00982A",
         "00984A",
@@ -2362,24 +2749,27 @@
         "00995A",
         "00999A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 62.2,
-      "net_shares": 0,
-      "market_value_100m": 13.740326,
-      "increase_100m": 0.0,
+      "net_shares": 135000,
+      "market_value_100m": 14.94825,
+      "increase_100m": 0.08397,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.08397
     },
     {
       "code": "2886",
       "name": "兆豐金",
       "industry": "金融保險",
-      "shares": 28667000,
+      "shares": 30573000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
         "00406A",
         "00982A",
         "00984A",
@@ -2387,6 +2777,7 @@
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00406A",
         "00982A",
         "00984A",
@@ -2398,7 +2789,7 @@
       "price_source": "official",
       "close": 46.45,
       "net_shares": 0,
-      "market_value_100m": 13.315822,
+      "market_value_100m": 14.201159,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -2407,86 +2798,106 @@
       "code": "2887",
       "name": "台新新光金",
       "industry": "金融保險",
-      "shares": 34629360,
-      "increase_shares": 0,
+      "shares": 38188510,
+      "increase_shares": 551000,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
+        "00404A",
         "00406A",
         "00991A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00401A",
+        "00404A",
         "00406A",
         "00991A",
         "00999A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 32.1,
-      "net_shares": 0,
-      "market_value_100m": 11.116025,
-      "increase_100m": 0.0,
+      "net_shares": 551000,
+      "market_value_100m": 12.258512,
+      "increase_100m": 0.176871,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.176871
     },
     {
       "code": "2890",
       "name": "永豐金",
       "industry": "金融保險",
-      "shares": 13685749,
+      "shares": 15129055,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 976999,
       "hold_etfs": [
+        "00401A",
+        "00404A",
         "00406A",
         "00991A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00401A",
+        "00404A",
         "00406A",
         "00991A",
         "00999A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00404A"
+      ],
       "price_source": "official",
       "close": 36.5,
-      "net_shares": 0,
-      "market_value_100m": 4.995298,
+      "net_shares": -976999,
+      "market_value_100m": 5.522105,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.356605,
+      "net_100m": -0.356605
     },
     {
       "code": "2891",
       "name": "中信金",
       "industry": "金融保險",
-      "shares": 18331000,
-      "increase_shares": 0,
+      "shares": 26892510,
+      "increase_shares": 4979,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00408A",
         "00980A",
         "00981A",
         "00984A",
         "00991A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00408A",
         "00980A",
         "00981A",
         "00984A",
         "00991A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00400A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 60.3,
-      "net_shares": 0,
-      "market_value_100m": 11.053593,
-      "increase_100m": 0.0,
+      "net_shares": 4979,
+      "market_value_100m": 16.216184,
+      "increase_100m": 0.003002,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.003002
     },
     {
       "code": "2892",
@@ -2514,14 +2925,40 @@
       "net_100m": 0.0
     },
     {
+      "code": "2912",
+      "name": "統一超",
+      "industry": "貿易百貨",
+      "shares": 48000,
+      "increase_shares": 0,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00401A"
+      ],
+      "previous_hold_etfs": [
+        "00401A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 206.5,
+      "net_shares": 0,
+      "market_value_100m": 0.09912,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.0,
+      "net_100m": 0.0
+    },
+    {
       "code": "3008",
       "name": "大立光",
       "industry": "光電",
-      "shares": 1997000,
+      "shares": 2079101,
       "increase_shares": 35000,
-      "decrease_shares": 20000,
+      "decrease_shares": 20052,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
         "00410A",
@@ -2539,7 +2976,10 @@
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
         "00410A",
@@ -2560,27 +3000,55 @@
         "00403A"
       ],
       "down_etfs": [
+        "00400A",
         "00418A"
       ],
       "price_source": "official",
       "close": 4275.0,
-      "net_shares": 15000,
-      "market_value_100m": 85.37175,
+      "net_shares": 14948,
+      "market_value_100m": 88.881568,
       "increase_100m": 1.49625,
-      "decrease_100m": 0.855,
-      "net_100m": 0.64125
+      "decrease_100m": 0.857223,
+      "net_100m": 0.639027
+    },
+    {
+      "code": "3014",
+      "name": "聯陽",
+      "industry": "半導體",
+      "shares": 320000,
+      "increase_shares": 0,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00404A"
+      ],
+      "previous_hold_etfs": [
+        "00404A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 120.0,
+      "net_shares": 0,
+      "market_value_100m": 0.384,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.0,
+      "net_100m": 0.0
     },
     {
       "code": "3017",
       "name": "奇鋐",
       "industry": "電腦及週邊設備",
-      "shares": 19724000,
+      "shares": 20736674,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 420,
       "hold_etfs": [
+        "00400A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -2595,13 +3063,18 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -2616,18 +3089,46 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 2535.0,
-      "net_shares": 0,
-      "market_value_100m": 500.0034,
+      "net_shares": -420,
+      "market_value_100m": 525.674686,
       "increase_100m": 0.0,
+      "decrease_100m": 0.010647,
+      "net_100m": -0.010647
+    },
+    {
+      "code": "3023",
+      "name": "信邦",
+      "industry": "電子零組件",
+      "shares": 902332,
+      "increase_shares": 4361,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00400A"
+      ],
+      "previous_hold_etfs": [
+        "00400A"
+      ],
+      "up_etfs": [
+        "00400A"
+      ],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 296.5,
+      "net_shares": 4361,
+      "market_value_100m": 2.675414,
+      "increase_100m": 0.01293,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.01293
     },
     {
       "code": "3026",
@@ -2686,48 +3187,106 @@
       "net_100m": 0.0
     },
     {
+      "code": "3029",
+      "name": "零壹",
+      "industry": "資訊服務",
+      "shares": 104000,
+      "increase_shares": 104000,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00404A"
+      ],
+      "previous_hold_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 150.0,
+      "net_shares": 104000,
+      "market_value_100m": 0.156,
+      "increase_100m": 0.156,
+      "decrease_100m": 0.0,
+      "net_100m": 0.156
+    },
+    {
+      "code": "3034",
+      "name": "聯詠",
+      "industry": "半導體",
+      "shares": 177000,
+      "increase_shares": 0,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00401A",
+        "00404A"
+      ],
+      "previous_hold_etfs": [
+        "00401A",
+        "00404A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 444.0,
+      "net_shares": 0,
+      "market_value_100m": 0.78588,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.0,
+      "net_100m": 0.0
+    },
+    {
       "code": "3036",
       "name": "文曄",
       "industry": "電子通路",
-      "shares": 7405000,
-      "increase_shares": 1612000,
+      "shares": 9841206,
+      "increase_shares": 1615329,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00400A",
         "00403A",
+        "00404A",
         "00980A",
         "00985A",
         "00993A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00404A",
         "00980A",
         "00985A",
         "00993A",
         "00995A"
       ],
       "up_etfs": [
+        "00400A",
         "00403A",
         "00985A"
       ],
       "down_etfs": [],
       "price_source": "official",
       "close": 167.5,
-      "net_shares": 1612000,
-      "market_value_100m": 12.403375,
-      "increase_100m": 2.7001,
+      "net_shares": 1615329,
+      "market_value_100m": 16.48402,
+      "increase_100m": 2.705676,
       "decrease_100m": 0.0,
-      "net_100m": 2.7001
+      "net_100m": 2.705676
     },
     {
       "code": "3037",
       "name": "欣興",
       "industry": "電子零組件",
-      "shares": 42745000,
+      "shares": 45624899,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 1172,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00407A",
+        "00408A",
         "00413A",
         "00415A",
         "00418A",
@@ -2739,12 +3298,18 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00407A",
+        "00408A",
         "00413A",
         "00415A",
         "00418A",
@@ -2756,29 +3321,35 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 671.0,
-      "net_shares": 0,
-      "market_value_100m": 286.81895,
+      "net_shares": -1172,
+      "market_value_100m": 306.143072,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.007864,
+      "net_100m": -0.007864
     },
     {
       "code": "3044",
       "name": "健鼎",
       "industry": "電子零組件",
-      "shares": 3937000,
-      "increase_shares": 0,
-      "decrease_shares": 0,
+      "shares": 6633016,
+      "increase_shares": 34000,
+      "decrease_shares": 1964,
       "hold_etfs": [
+        "00400A",
         "00403A",
+        "00404A",
         "00407A",
+        "00408A",
         "00415A",
         "00980A",
         "00982A",
@@ -2786,12 +3357,15 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
         "00407A",
+        "00408A",
         "00415A",
         "00980A",
         "00982A",
@@ -2799,18 +3373,23 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
-      "up_etfs": [],
-      "down_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 518.0,
-      "net_shares": 0,
-      "market_value_100m": 20.39366,
-      "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_shares": 32036,
+      "market_value_100m": 34.359023,
+      "increase_100m": 0.17612,
+      "decrease_100m": 0.010174,
+      "net_100m": 0.165946
     },
     {
       "code": "3045",
@@ -2841,11 +3420,13 @@
       "code": "3081",
       "name": "聯亞",
       "industry": "通信網路",
-      "shares": 1809100,
-      "increase_shares": 12000,
-      "decrease_shares": 126000,
+      "shares": 1963832,
+      "increase_shares": 22000,
+      "decrease_shares": 126100,
       "hold_etfs": [
+        "00400A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -2856,10 +3437,13 @@
         "00987A",
         "00992A",
         "00993A",
+        "00994A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -2870,21 +3454,25 @@
         "00987A",
         "00992A",
         "00993A",
+        "00994A",
         "00999A"
       ],
       "up_etfs": [
-        "00416A"
+        "00408A",
+        "00416A",
+        "00994A"
       ],
       "down_etfs": [
+        "00400A",
         "00985A"
       ],
       "price_source": "official",
       "close": 1690.0,
-      "net_shares": -114000,
-      "market_value_100m": 30.57379,
-      "increase_100m": 0.2028,
-      "decrease_100m": 2.1294,
-      "net_100m": -1.9266
+      "net_shares": -104100,
+      "market_value_100m": 33.188761,
+      "increase_100m": 0.3718,
+      "decrease_100m": 2.13109,
+      "net_100m": -1.75929
     },
     {
       "code": "3090",
@@ -2913,11 +3501,12 @@
       "code": "3105",
       "name": "穩懋",
       "industry": "半導體",
-      "shares": 13873000,
+      "shares": 13919000,
       "increase_shares": 18000,
       "decrease_shares": 0,
       "hold_etfs": [
         "00406A",
+        "00408A",
         "00410A",
         "00413A",
         "00418A",
@@ -2925,10 +3514,12 @@
         "00984A",
         "00985A",
         "00993A",
+        "00994A",
         "00995A"
       ],
       "previous_hold_etfs": [
         "00406A",
+        "00408A",
         "00410A",
         "00413A",
         "00418A",
@@ -2936,6 +3527,7 @@
         "00984A",
         "00985A",
         "00993A",
+        "00994A",
         "00995A"
       ],
       "up_etfs": [
@@ -2945,7 +3537,7 @@
       "price_source": "official",
       "close": 565.0,
       "net_shares": 18000,
-      "market_value_100m": 78.38245,
+      "market_value_100m": 78.64235,
       "increase_100m": 0.1017,
       "decrease_100m": 0.0,
       "net_100m": 0.1017
@@ -3000,42 +3592,51 @@
       "code": "3167",
       "name": "大量",
       "industry": "電機機械",
-      "shares": 1822000,
+      "shares": 1959593,
       "increase_shares": 25000,
-      "decrease_shares": 0,
+      "decrease_shares": 92,
       "hold_etfs": [
+        "00400A",
         "00406A",
+        "00408A",
         "00416A",
         "00418A",
-        "00984A"
+        "00984A",
+        "00994A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00406A",
+        "00408A",
         "00416A",
         "00418A",
-        "00984A"
+        "00984A",
+        "00994A"
       ],
       "up_etfs": [
         "00416A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 619.0,
-      "net_shares": 25000,
-      "market_value_100m": 11.27818,
+      "net_shares": 24908,
+      "market_value_100m": 12.129881,
       "increase_100m": 0.15475,
-      "decrease_100m": 0.0,
-      "net_100m": 0.15475
+      "decrease_100m": 0.000569,
+      "net_100m": 0.154181
     },
     {
       "code": "3189",
       "name": "景碩",
       "industry": "半導體",
-      "shares": 19060013,
+      "shares": 19229013,
       "increase_shares": 0,
       "decrease_shares": 200000,
       "hold_etfs": [
         "00403A",
+        "00408A",
         "00415A",
         "00418A",
         "00980A",
@@ -3044,10 +3645,12 @@
         "00985A",
         "00991A",
         "00992A",
-        "00993A"
+        "00993A",
+        "00994A"
       ],
       "previous_hold_etfs": [
         "00403A",
+        "00408A",
         "00415A",
         "00416A",
         "00418A",
@@ -3057,7 +3660,8 @@
         "00985A",
         "00991A",
         "00992A",
-        "00993A"
+        "00993A",
+        "00994A"
       ],
       "up_etfs": [],
       "down_etfs": [
@@ -3066,7 +3670,7 @@
       "price_source": "official",
       "close": 475.0,
       "net_shares": -200000,
-      "market_value_100m": 90.535062,
+      "market_value_100m": 91.337812,
       "increase_100m": 0.0,
       "decrease_100m": 0.95,
       "net_100m": -0.95
@@ -3075,12 +3679,15 @@
       "code": "3231",
       "name": "緯創",
       "industry": "電腦及週邊設備",
-      "shares": 35543000,
+      "shares": 37673031,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 1272,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00406A",
         "00407A",
+        "00408A",
         "00415A",
         "00418A",
         "00980A",
@@ -3094,8 +3701,11 @@
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00406A",
         "00407A",
+        "00408A",
         "00415A",
         "00418A",
         "00980A",
@@ -3109,14 +3719,16 @@
         "00995A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 156.5,
-      "net_shares": 0,
-      "market_value_100m": 55.624795,
+      "net_shares": -1272,
+      "market_value_100m": 58.958294,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.001991,
+      "net_100m": -0.001991
     },
     {
       "code": "3260",
@@ -3147,23 +3759,31 @@
       "code": "3264",
       "name": "欣銓",
       "industry": "半導體",
-      "shares": 16363000,
-      "increase_shares": 100000,
-      "decrease_shares": 0,
+      "shares": 16763633,
+      "increase_shares": 190000,
+      "decrease_shares": 152,
       "hold_etfs": [
+        "00400A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
+        "00408A",
         "00413A",
         "00415A",
         "00980A",
         "00981A",
         "00984A",
         "00992A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00413A",
         "00415A",
@@ -3175,25 +3795,31 @@
         "00999A"
       ],
       "up_etfs": [
+        "00408A",
+        "00994A",
         "00995A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 161.0,
-      "net_shares": 100000,
-      "market_value_100m": 26.34443,
-      "increase_100m": 0.161,
-      "decrease_100m": 0.0,
-      "net_100m": 0.161
+      "net_shares": 189848,
+      "market_value_100m": 26.989449,
+      "increase_100m": 0.3059,
+      "decrease_100m": 0.000245,
+      "net_100m": 0.305655
     },
     {
       "code": "3293",
       "name": "鈊象",
       "industry": "文化創意",
-      "shares": 805000,
+      "shares": 1014801,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 104,
       "hold_etfs": [
+        "00400A",
+        "00404A",
         "00407A",
         "00980A",
         "00984A",
@@ -3201,6 +3827,8 @@
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00404A",
         "00407A",
         "00980A",
         "00984A",
@@ -3208,37 +3836,43 @@
         "00999A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 818.0,
-      "net_shares": 0,
-      "market_value_100m": 6.5849,
+      "net_shares": -104,
+      "market_value_100m": 8.301072,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.000851,
+      "net_100m": -0.000851
     },
     {
       "code": "3374",
       "name": "精材",
       "industry": "半導體",
-      "shares": 202000,
-      "increase_shares": 0,
+      "shares": 223000,
+      "increase_shares": 11000,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00404A",
         "00984A"
       ],
       "previous_hold_etfs": [
+        "00404A",
         "00984A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 324.5,
-      "net_shares": 0,
-      "market_value_100m": 0.65549,
-      "increase_100m": 0.0,
+      "net_shares": 11000,
+      "market_value_100m": 0.723635,
+      "increase_100m": 0.035695,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.035695
     },
     {
       "code": "3406",
@@ -3271,13 +3905,17 @@
       "code": "3443",
       "name": "創意",
       "industry": "半導體",
-      "shares": 3855274,
-      "increase_shares": 150000,
+      "shares": 4004824,
+      "increase_shares": 151000,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00413A",
         "00415A",
         "00416A",
@@ -3289,13 +3927,18 @@
         "00987A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00413A",
         "00415A",
         "00416A",
@@ -3307,20 +3950,22 @@
         "00987A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [
+        "00404A",
         "00406A"
       ],
       "down_etfs": [],
       "price_source": "official",
       "close": 6570.0,
-      "net_shares": 150000,
-      "market_value_100m": 253.291502,
-      "increase_100m": 9.855,
+      "net_shares": 151000,
+      "market_value_100m": 263.116937,
+      "increase_100m": 9.9207,
       "decrease_100m": 0.0,
-      "net_100m": 9.855
+      "net_100m": 9.9207
     },
     {
       "code": "3455",
@@ -3351,37 +3996,45 @@
       "code": "3491",
       "name": "昇達科",
       "industry": "通信網路",
-      "shares": 2738000,
+      "shares": 2795960,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00416A",
         "00982A",
         "00985A",
         "00987A",
         "00992A",
-        "00993A"
+        "00993A",
+        "00994A"
       ],
       "previous_hold_etfs": [
+        "00401A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00416A",
         "00982A",
         "00985A",
         "00987A",
         "00992A",
-        "00993A"
+        "00993A",
+        "00994A"
       ],
       "up_etfs": [],
       "down_etfs": [],
       "price_source": "official",
       "close": 1555.0,
       "net_shares": 0,
-      "market_value_100m": 42.5759,
+      "market_value_100m": 43.477178,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -3390,10 +4043,11 @@
       "code": "3529",
       "name": "力旺",
       "industry": "半導體",
-      "shares": 729000,
+      "shares": 931771,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 160,
       "hold_etfs": [
+        "00400A",
         "00406A",
         "00407A",
         "00410A",
@@ -3406,6 +4060,7 @@
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00406A",
         "00407A",
         "00410A",
@@ -3418,39 +4073,47 @@
         "00999A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 3220.0,
-      "net_shares": 0,
-      "market_value_100m": 23.4738,
+      "net_shares": -160,
+      "market_value_100m": 30.003026,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.005152,
+      "net_100m": -0.005152
     },
     {
       "code": "3533",
       "name": "嘉澤",
       "industry": "電子零組件",
-      "shares": 479000,
+      "shares": 794018,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 232,
       "hold_etfs": [
+        "00400A",
+        "00405A",
         "00407A",
         "00981A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00405A",
         "00407A",
         "00981A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 1555.0,
-      "net_shares": 0,
-      "market_value_100m": 7.44845,
+      "net_shares": -232,
+      "market_value_100m": 12.34698,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.003608,
+      "net_100m": -0.003608
     },
     {
       "code": "3563",
@@ -3476,16 +4139,46 @@
       "net_100m": 0.0
     },
     {
+      "code": "3596",
+      "name": "智易",
+      "industry": "通信網路",
+      "shares": 876985,
+      "increase_shares": 4381,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00400A"
+      ],
+      "previous_hold_etfs": [
+        "00400A"
+      ],
+      "up_etfs": [
+        "00400A"
+      ],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 144.0,
+      "net_shares": 4381,
+      "market_value_100m": 1.262858,
+      "increase_100m": 0.006309,
+      "decrease_100m": 0.0,
+      "net_100m": 0.006309
+    },
+    {
       "code": "3653",
       "name": "健策",
       "industry": "電子零組件",
-      "shares": 6732000,
-      "increase_shares": 27000,
-      "decrease_shares": 0,
+      "shares": 7210633,
+      "increase_shares": 31000,
+      "decrease_shares": 204,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -3499,13 +4192,19 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -3519,75 +4218,92 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [
+        "00404A",
         "00991A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 5100.0,
-      "net_shares": 27000,
-      "market_value_100m": 343.332,
-      "increase_100m": 1.377,
-      "decrease_100m": 0.0,
-      "net_100m": 1.377
+      "net_shares": 30796,
+      "market_value_100m": 367.742283,
+      "increase_100m": 1.581,
+      "decrease_100m": 0.010404,
+      "net_100m": 1.570596
     },
     {
       "code": "3661",
       "name": "世芯-KY",
       "industry": "半導體",
-      "shares": 1309000,
+      "shares": 1761241,
       "increase_shares": 25000,
-      "decrease_shares": 0,
+      "decrease_shares": 216,
       "hold_etfs": [
+        "00400A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00415A",
         "00416A",
         "00982A",
         "00985A",
         "00992A",
+        "00994A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00415A",
         "00416A",
         "00982A",
         "00985A",
         "00992A",
+        "00994A",
         "00995A"
       ],
       "up_etfs": [
         "00407A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 4160.0,
-      "net_shares": 25000,
-      "market_value_100m": 54.4544,
+      "net_shares": 24784,
+      "market_value_100m": 73.267626,
       "increase_100m": 1.04,
-      "decrease_100m": 0.0,
-      "net_100m": 1.04
+      "decrease_100m": 0.008986,
+      "net_100m": 1.031014
     },
     {
       "code": "3665",
       "name": "貿聯-KY",
       "industry": "其他電子",
-      "shares": 10646984,
+      "shares": 11891605,
       "increase_shares": 87000,
-      "decrease_shares": 280000,
+      "decrease_shares": 280440,
       "hold_etfs": [
+        "00400A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00416A",
         "00980A",
         "00981A",
@@ -3597,13 +4313,17 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00416A",
         "00980A",
         "00981A",
@@ -3613,6 +4333,7 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
@@ -3620,15 +4341,16 @@
         "00985A"
       ],
       "down_etfs": [
+        "00400A",
         "00991A"
       ],
       "price_source": "official",
       "close": 1435.0,
-      "net_shares": -193000,
-      "market_value_100m": 152.78422,
+      "net_shares": -193440,
+      "market_value_100m": 170.644532,
       "increase_100m": 1.24845,
-      "decrease_100m": 4.018,
-      "net_100m": -2.76955
+      "decrease_100m": 4.024314,
+      "net_100m": -2.775864
     },
     {
       "code": "3693",
@@ -3657,10 +4379,11 @@
       "code": "3702",
       "name": "大聯大",
       "industry": "電子通路",
-      "shares": 12993000,
+      "shares": 14691209,
       "increase_shares": 5076000,
-      "decrease_shares": 0,
+      "decrease_shares": 1340,
       "hold_etfs": [
+        "00400A",
         "00415A",
         "00982A",
         "00985A",
@@ -3669,6 +4392,7 @@
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00415A",
         "00982A",
         "00993A",
@@ -3678,14 +4402,16 @@
       "up_etfs": [
         "00985A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 81.2,
-      "net_shares": 5076000,
-      "market_value_100m": 10.550316,
+      "net_shares": 5074660,
+      "market_value_100m": 11.929262,
       "increase_100m": 4.121712,
-      "decrease_100m": 0.0,
-      "net_100m": 4.121712
+      "decrease_100m": 0.001088,
+      "net_100m": 4.120624
     },
     {
       "code": "3706",
@@ -3714,13 +4440,18 @@
       "code": "3711",
       "name": "日月光投控",
       "industry": "半導體",
-      "shares": 60804000,
+      "shares": 63486533,
       "increase_shares": 1383000,
-      "decrease_shares": 0,
+      "decrease_shares": 608,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -3733,12 +4464,18 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -3751,19 +4488,22 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A"
       ],
       "up_etfs": [
         "00406A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 536.0,
-      "net_shares": 1383000,
-      "market_value_100m": 325.90944,
+      "net_shares": 1382392,
+      "market_value_100m": 340.287817,
       "increase_100m": 7.41288,
-      "decrease_100m": 0.0,
-      "net_100m": 7.41288
+      "decrease_100m": 0.003259,
+      "net_100m": 7.409621
     },
     {
       "code": "4441",
@@ -3815,13 +4555,15 @@
       "code": "4576",
       "name": "大銀微系統",
       "industry": "電機機械",
-      "shares": 383000,
+      "shares": 385000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00405A",
         "00984A"
       ],
       "previous_hold_etfs": [
+        "00405A",
         "00984A"
       ],
       "up_etfs": [],
@@ -3829,7 +4571,7 @@
       "price_source": "official",
       "close": 256.0,
       "net_shares": 0,
-      "market_value_100m": 0.98048,
+      "market_value_100m": 0.9856,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -3911,16 +4653,18 @@
       "code": "4904",
       "name": "遠傳",
       "industry": "通信網路",
-      "shares": 1988000,
+      "shares": 2280000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
         "00984A",
         "00985A",
         "00991A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00984A",
         "00985A",
         "00991A",
@@ -3931,7 +4675,7 @@
       "price_source": "official",
       "close": 105.0,
       "net_shares": 0,
-      "market_value_100m": 2.0874,
+      "market_value_100m": 2.394,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -3963,10 +4707,12 @@
       "code": "4958",
       "name": "臻鼎-KY",
       "industry": "電子零組件",
-      "shares": 10407000,
+      "shares": 10770533,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 204,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00406A",
         "00407A",
         "00415A",
@@ -3979,6 +4725,8 @@
         "00993A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00406A",
         "00407A",
         "00415A",
@@ -3991,14 +4739,41 @@
         "00993A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 344.0,
-      "net_shares": 0,
-      "market_value_100m": 35.80008,
+      "net_shares": -204,
+      "market_value_100m": 37.050634,
       "increase_100m": 0.0,
+      "decrease_100m": 0.000702,
+      "net_100m": -0.000702
+    },
+    {
+      "code": "4961",
+      "name": "天鈺",
+      "industry": "半導體",
+      "shares": 232000,
+      "increase_shares": 118000,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00404A"
+      ],
+      "previous_hold_etfs": [
+        "00404A"
+      ],
+      "up_etfs": [
+        "00404A"
+      ],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 183.5,
+      "net_shares": 118000,
+      "market_value_100m": 0.42572,
+      "increase_100m": 0.21653,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.21653
     },
     {
       "code": "4979",
@@ -4027,13 +4802,18 @@
       "code": "5274",
       "name": "信驊",
       "industry": "半導體",
-      "shares": 927250,
-      "increase_shares": 25000,
-      "decrease_shares": 0,
+      "shares": 1121329,
+      "increase_shares": 28000,
+      "decrease_shares": 60,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00413A",
         "00415A",
         "00416A",
@@ -4043,11 +4823,16 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
         "00413A",
@@ -4064,16 +4849,20 @@
       ],
       "up_etfs": [
         "00407A",
-        "00991A"
+        "00408A",
+        "00991A",
+        "00994A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 11915.0,
-      "net_shares": 25000,
-      "market_value_100m": 110.481837,
-      "increase_100m": 2.97875,
-      "decrease_100m": 0.0,
-      "net_100m": 2.97875
+      "net_shares": 27940,
+      "market_value_100m": 133.60635,
+      "increase_100m": 3.3362,
+      "decrease_100m": 0.007149,
+      "net_100m": 3.329051
     },
     {
       "code": "5289",
@@ -4104,51 +4893,68 @@
       "code": "5347",
       "name": "世界",
       "industry": "半導體",
-      "shares": 9000,
-      "increase_shares": 0,
+      "shares": 2017865,
+      "increase_shares": 1160865,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00400A",
+        "00401A",
+        "00405A",
         "00981A",
         "00991A"
       ],
       "previous_hold_etfs": [
+        "00401A",
+        "00405A",
         "00981A",
         "00991A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00400A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 119.0,
-      "net_shares": 0,
-      "market_value_100m": 0.01071,
-      "increase_100m": 0.0,
+      "net_shares": 1160865,
+      "market_value_100m": 2.401259,
+      "increase_100m": 1.381429,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 1.381429
     },
     {
       "code": "5434",
       "name": "崇越",
       "industry": "電子通路",
-      "shares": 251000,
+      "shares": 745702,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 156,
       "hold_etfs": [
+        "00400A",
+        "00404A",
         "00407A",
+        "00408A",
+        "00994A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00404A",
         "00407A",
+        "00408A",
+        "00994A",
         "00999A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 429.0,
-      "net_shares": 0,
-      "market_value_100m": 1.07679,
+      "net_shares": -156,
+      "market_value_100m": 3.199062,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.000669,
+      "net_100m": -0.000669
     },
     {
       "code": "5536",
@@ -4174,6 +4980,29 @@
       "increase_100m": 1.3851,
       "decrease_100m": 0.0,
       "net_100m": 1.3851
+    },
+    {
+      "code": "5871",
+      "name": "中租-KY",
+      "industry": "其他",
+      "shares": 49920,
+      "increase_shares": 0,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00401A"
+      ],
+      "previous_hold_etfs": [
+        "00401A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 95.0,
+      "net_shares": 0,
+      "market_value_100m": 0.047424,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.0,
+      "net_100m": 0.0
     },
     {
       "code": "5876",
@@ -4225,14 +5054,18 @@
       "code": "5904",
       "name": "寶雅*",
       "industry": "居家生活",
-      "shares": 1572500,
+      "shares": 2997500,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
+        "00404A",
         "00980A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00401A",
+        "00404A",
         "00980A",
         "00999A"
       ],
@@ -4241,7 +5074,7 @@
       "price_source": "official",
       "close": 70.5,
       "net_shares": 0,
-      "market_value_100m": 1.108613,
+      "market_value_100m": 2.113237,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -4250,24 +5083,28 @@
       "code": "6121",
       "name": "新普",
       "industry": "電腦及週邊設備",
-      "shares": 463000,
+      "shares": 640425,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 140,
       "hold_etfs": [
+        "00400A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00999A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 280.0,
-      "net_shares": 0,
-      "market_value_100m": 1.2964,
+      "net_shares": -140,
+      "market_value_100m": 1.79319,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.000392,
+      "net_100m": -0.000392
     },
     {
       "code": "6139",
@@ -4298,27 +5135,31 @@
       "code": "6147",
       "name": "頎邦",
       "industry": "半導體",
-      "shares": 275000,
-      "increase_shares": 35000,
+      "shares": 823880,
+      "increase_shares": 318880,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00413A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00413A"
       ],
       "up_etfs": [
+        "00400A",
         "00995A"
       ],
       "down_etfs": [],
       "price_source": "official",
       "close": 140.0,
-      "net_shares": 35000,
-      "market_value_100m": 0.385,
-      "increase_100m": 0.049,
+      "net_shares": 318880,
+      "market_value_100m": 1.153432,
+      "increase_100m": 0.446432,
       "decrease_100m": 0.0,
-      "net_100m": 0.049
+      "net_100m": 0.446432
     },
     {
       "code": "6177",
@@ -4347,11 +5188,14 @@
       "code": "6187",
       "name": "萬潤",
       "industry": "半導體",
-      "shares": 938000,
+      "shares": 1598166,
       "increase_shares": 40000,
-      "decrease_shares": 0,
+      "decrease_shares": 356,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00405A",
         "00407A",
         "00413A",
         "00415A",
@@ -4360,7 +5204,10 @@
         "00981A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00405A",
         "00407A",
         "00413A",
         "00415A",
@@ -4371,14 +5218,16 @@
       "up_etfs": [
         "00416A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 787.0,
-      "net_shares": 40000,
-      "market_value_100m": 7.38206,
+      "net_shares": 39644,
+      "market_value_100m": 12.577566,
       "increase_100m": 0.3148,
-      "decrease_100m": 0.0,
-      "net_100m": 0.3148
+      "decrease_100m": 0.002802,
+      "net_100m": 0.311998
     },
     {
       "code": "6191",
@@ -4407,48 +5256,79 @@
       "code": "6196",
       "name": "帆宣",
       "industry": "其他電子",
-      "shares": 1000,
+      "shares": 178000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
-        "00403A"
+        "00403A",
+        "00404A"
       ],
       "previous_hold_etfs": [
-        "00403A"
+        "00403A",
+        "00404A"
       ],
       "up_etfs": [],
       "down_etfs": [],
       "price_source": "official",
       "close": 345.0,
       "net_shares": 0,
-      "market_value_100m": 0.00345,
+      "market_value_100m": 0.6141,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
     },
     {
+      "code": "6206",
+      "name": "飛捷",
+      "industry": "電腦及週邊設備",
+      "shares": 143000,
+      "increase_shares": 0,
+      "decrease_shares": 78000,
+      "hold_etfs": [
+        "00404A"
+      ],
+      "previous_hold_etfs": [
+        "00404A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [
+        "00404A"
+      ],
+      "price_source": "official",
+      "close": 107.0,
+      "net_shares": -78000,
+      "market_value_100m": 0.15301,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.08346,
+      "net_100m": -0.08346
+    },
+    {
       "code": "6213",
       "name": "聯茂",
       "industry": "電子零組件",
-      "shares": 5636000,
+      "shares": 5710000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
         "00406A",
+        "00408A",
         "00415A",
         "00416A",
         "00980A",
         "00982A",
         "00992A",
+        "00994A",
         "00995A"
       ],
       "previous_hold_etfs": [
         "00406A",
+        "00408A",
         "00415A",
         "00416A",
         "00980A",
         "00982A",
         "00992A",
+        "00994A",
         "00995A"
       ],
       "up_etfs": [],
@@ -4456,7 +5336,7 @@
       "price_source": "official",
       "close": 514.0,
       "net_shares": 0,
-      "market_value_100m": 28.96904,
+      "market_value_100m": 29.3494,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -4488,13 +5368,18 @@
       "code": "6223",
       "name": "旺矽",
       "industry": "半導體",
-      "shares": 7181000,
+      "shares": 7722140,
       "increase_shares": 89000,
-      "decrease_shares": 0,
+      "decrease_shares": 1164,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -4508,13 +5393,19 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00415A",
@@ -4528,20 +5419,24 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [
         "00991A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A",
+        "00404A"
+      ],
       "price_source": "official",
       "close": 4420.0,
-      "net_shares": 89000,
-      "market_value_100m": 317.4002,
+      "net_shares": 87836,
+      "market_value_100m": 341.318588,
       "increase_100m": 3.9338,
-      "decrease_100m": 0.0,
-      "net_100m": 3.9338
+      "decrease_100m": 0.051449,
+      "net_100m": 3.882351
     },
     {
       "code": "6239",
@@ -4572,41 +5467,48 @@
       "code": "6257",
       "name": "矽格",
       "industry": "半導體",
-      "shares": 452000,
-      "increase_shares": 0,
+      "shares": 1513055,
+      "increase_shares": 882055,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00400A",
+        "00404A",
         "00415A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00404A",
         "00415A",
         "00999A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00400A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 151.5,
-      "net_shares": 0,
-      "market_value_100m": 0.68478,
-      "increase_100m": 0.0,
+      "net_shares": 882055,
+      "market_value_100m": 2.292278,
+      "increase_100m": 1.336313,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 1.336313
     },
     {
       "code": "6271",
       "name": "同欣電",
       "industry": "半導體",
-      "shares": 4627000,
+      "shares": 4966642,
       "increase_shares": 29000,
-      "decrease_shares": 0,
+      "decrease_shares": 268,
       "hold_etfs": [
+        "00400A",
         "00403A",
         "00981A",
         "00984A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
         "00981A",
         "00984A",
@@ -4615,33 +5517,39 @@
       "up_etfs": [
         "00995A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 216.5,
-      "net_shares": 29000,
-      "market_value_100m": 10.017455,
+      "net_shares": 28732,
+      "market_value_100m": 10.75278,
       "increase_100m": 0.062785,
-      "decrease_100m": 0.0,
-      "net_100m": 0.062785
+      "decrease_100m": 0.00058,
+      "net_100m": 0.062205
     },
     {
       "code": "6274",
       "name": "台燿",
       "industry": "電子零組件",
-      "shares": 9737000,
+      "shares": 9775000,
       "increase_shares": 0,
-      "decrease_shares": 21000,
+      "decrease_shares": 327000,
       "hold_etfs": [
+        "00408A",
         "00415A",
         "00980A",
         "00981A",
         "00982A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00405A",
+        "00408A",
         "00413A",
         "00415A",
         "00980A",
@@ -4649,53 +5557,62 @@
         "00982A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [],
       "down_etfs": [
+        "00405A",
         "00413A"
       ],
       "price_source": "official",
       "close": 663.0,
-      "net_shares": -21000,
-      "market_value_100m": 64.55631,
+      "net_shares": -327000,
+      "market_value_100m": 64.80825,
       "increase_100m": 0.0,
-      "decrease_100m": 0.13923,
-      "net_100m": -0.13923
+      "decrease_100m": 2.16801,
+      "net_100m": -2.16801
     },
     {
       "code": "6278",
       "name": "台表科",
       "industry": "光電",
-      "shares": 2332000,
+      "shares": 5175866,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 702357,
       "hold_etfs": [
+        "00400A",
         "00981A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00981A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 184.0,
-      "net_shares": 0,
-      "market_value_100m": 4.29088,
+      "net_shares": -702357,
+      "market_value_100m": 9.523593,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 1.292337,
+      "net_100m": -1.292337
     },
     {
       "code": "6285",
       "name": "啟碁",
       "industry": "通信網路",
-      "shares": 6921000,
+      "shares": 8365856,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 800,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00405A",
         "00406A",
         "00415A",
         "00982A",
@@ -4704,7 +5621,10 @@
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00405A",
         "00406A",
         "00415A",
         "00982A",
@@ -4713,14 +5633,41 @@
         "00995A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 211.0,
-      "net_shares": 0,
-      "market_value_100m": 14.60331,
+      "net_shares": -800,
+      "market_value_100m": 17.651956,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.001688,
+      "net_100m": -0.001688
+    },
+    {
+      "code": "6415",
+      "name": "矽力*-KY",
+      "industry": "半導體",
+      "shares": 350000,
+      "increase_shares": 0,
+      "decrease_shares": 700000,
+      "hold_etfs": [
+        "00405A"
+      ],
+      "previous_hold_etfs": [
+        "00405A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [
+        "00405A"
+      ],
+      "price_source": "official",
+      "close": 315.5,
+      "net_shares": -700000,
+      "market_value_100m": 1.10425,
+      "increase_100m": 0.0,
+      "decrease_100m": 2.2085,
+      "net_100m": -2.2085
     },
     {
       "code": "6442",
@@ -4757,10 +5704,11 @@
       "code": "6446",
       "name": "藥華藥",
       "industry": "生技醫療",
-      "shares": 1488424,
-      "increase_shares": 0,
+      "shares": 1560424,
+      "increase_shares": 70000,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00405A",
         "00406A",
         "00407A",
         "00415A",
@@ -4772,6 +5720,7 @@
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00405A",
         "00406A",
         "00407A",
         "00415A",
@@ -4782,15 +5731,17 @@
         "00993A",
         "00995A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00405A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 1325.0,
-      "net_shares": 0,
-      "market_value_100m": 19.721618,
-      "increase_100m": 0.0,
+      "net_shares": 70000,
+      "market_value_100m": 20.675618,
+      "increase_100m": 0.9275,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.9275
     },
     {
       "code": "6472",
@@ -4819,83 +5770,117 @@
       "code": "6488",
       "name": "環球晶",
       "industry": "半導體",
-      "shares": 1012000,
+      "shares": 1655799,
       "increase_shares": 0,
-      "decrease_shares": 363000,
+      "decrease_shares": 363508,
       "hold_etfs": [
+        "00400A",
         "00985A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
         "00985A"
       ],
       "up_etfs": [],
       "down_etfs": [
+        "00400A",
         "00403A",
         "00985A"
       ],
       "price_source": "official",
       "close": 549.0,
-      "net_shares": -363000,
-      "market_value_100m": 5.55588,
+      "net_shares": -363508,
+      "market_value_100m": 9.090337,
       "increase_100m": 0.0,
-      "decrease_100m": 1.99287,
-      "net_100m": -1.99287
+      "decrease_100m": 1.995659,
+      "net_100m": -1.995659
     },
     {
-      "code": "6505",
-      "name": "台塑化",
-      "industry": "油電燃氣",
-      "shares": 4132000,
+      "code": "6491",
+      "name": "晶碩",
+      "industry": "生技醫療",
+      "shares": 86000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
-        "00984A",
-        "00991A",
-        "00993A"
+        "00404A"
       ],
       "previous_hold_etfs": [
-        "00984A",
-        "00991A",
-        "00993A"
+        "00404A"
       ],
       "up_etfs": [],
       "down_etfs": [],
       "price_source": "official",
-      "close": 83.7,
+      "close": 375.5,
       "net_shares": 0,
-      "market_value_100m": 3.458484,
+      "market_value_100m": 0.32293,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
     },
     {
+      "code": "6505",
+      "name": "台塑化",
+      "industry": "油電燃氣",
+      "shares": 4256000,
+      "increase_shares": 0,
+      "decrease_shares": 63000,
+      "hold_etfs": [
+        "00404A",
+        "00984A",
+        "00991A",
+        "00993A"
+      ],
+      "previous_hold_etfs": [
+        "00404A",
+        "00984A",
+        "00991A",
+        "00993A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [
+        "00404A"
+      ],
+      "price_source": "official",
+      "close": 83.7,
+      "net_shares": -63000,
+      "market_value_100m": 3.562272,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.052731,
+      "net_100m": -0.052731
+    },
+    {
       "code": "6510",
       "name": "精測",
       "industry": "半導體",
-      "shares": 1126000,
+      "shares": 1136000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
         "00406A",
         "00407A",
+        "00408A",
         "00415A",
         "00416A",
         "00981A",
         "00982A",
         "00987A",
         "00993A",
+        "00994A",
         "00995A"
       ],
       "previous_hold_etfs": [
         "00406A",
         "00407A",
+        "00408A",
         "00415A",
         "00416A",
         "00981A",
         "00982A",
         "00987A",
         "00993A",
+        "00994A",
         "00995A"
       ],
       "up_etfs": [],
@@ -4903,7 +5888,7 @@
       "price_source": "official",
       "close": 2365.0,
       "net_shares": 0,
-      "market_value_100m": 26.6299,
+      "market_value_100m": 26.8664,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -4912,10 +5897,12 @@
       "code": "6515",
       "name": "穎崴",
       "industry": "半導體",
-      "shares": 793500,
+      "shares": 856862,
       "increase_shares": 105000,
-      "decrease_shares": 0,
+      "decrease_shares": 44,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
         "00406A",
         "00413A",
@@ -4926,6 +5913,8 @@
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
         "00406A",
         "00413A",
@@ -4939,32 +5928,40 @@
         "00406A",
         "00416A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A"
+      ],
       "price_source": "official",
       "close": 3525.0,
-      "net_shares": 105000,
-      "market_value_100m": 27.970875,
+      "net_shares": 104956,
+      "market_value_100m": 30.204386,
       "increase_100m": 3.70125,
-      "decrease_100m": 0.0,
-      "net_100m": 3.70125
+      "decrease_100m": 0.001551,
+      "net_100m": 3.699699
     },
     {
       "code": "6526",
       "name": "達發",
       "industry": "半導體",
-      "shares": 537000,
+      "shares": 595000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00405A",
+        "00408A",
         "00415A",
         "00984A",
         "00985A",
+        "00994A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00405A",
+        "00408A",
         "00415A",
         "00984A",
         "00985A",
+        "00994A",
         "00995A"
       ],
       "up_etfs": [],
@@ -4972,7 +5969,7 @@
       "price_source": "official",
       "close": 730.0,
       "net_shares": 0,
-      "market_value_100m": 3.9201,
+      "market_value_100m": 4.3435,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -4981,10 +5978,11 @@
       "code": "6531",
       "name": "愛普*",
       "industry": "半導體",
-      "shares": 5314000,
-      "increase_shares": 0,
+      "shares": 5334000,
+      "increase_shares": 20000,
       "decrease_shares": 844000,
       "hold_etfs": [
+        "00404A",
         "00407A",
         "00415A",
         "00982A",
@@ -4998,29 +5996,36 @@
         "00984A",
         "00985A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
       "down_etfs": [
         "00982A"
       ],
       "price_source": "official",
       "close": 486.5,
-      "net_shares": -844000,
-      "market_value_100m": 25.85261,
-      "increase_100m": 0.0,
+      "net_shares": -824000,
+      "market_value_100m": 25.94991,
+      "increase_100m": 0.0973,
       "decrease_100m": 4.10606,
-      "net_100m": -4.10606
+      "net_100m": -4.00876
     },
     {
       "code": "6669",
       "name": "緯穎",
       "industry": "電腦及週邊設備",
-      "shares": 6040398,
+      "shares": 6237414,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 17016,
       "hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00415A",
         "00418A",
         "00980A",
@@ -5030,13 +6035,19 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
         "00403A",
+        "00404A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00415A",
         "00418A",
         "00980A",
@@ -5046,18 +6057,22 @@
         "00991A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A",
+        "00404A"
+      ],
       "price_source": "official",
       "close": 1480.0,
-      "net_shares": 0,
-      "market_value_100m": 89.39789,
+      "net_shares": -17016,
+      "market_value_100m": 92.313727,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.251837,
+      "net_100m": -0.251837
     },
     {
       "code": "6670",
@@ -5111,28 +6126,32 @@
       "code": "6691",
       "name": "洋基工程",
       "industry": "其他電子",
-      "shares": 1207000,
+      "shares": 1250000,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 43000,
       "hold_etfs": [
+        "00404A",
         "00982A",
         "00984A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00404A",
         "00982A",
         "00984A",
         "00995A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00404A"
+      ],
       "price_source": "official",
       "close": 568.0,
-      "net_shares": 0,
-      "market_value_100m": 6.85576,
+      "net_shares": -43000,
+      "market_value_100m": 7.1,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.24424,
+      "net_100m": -0.24424
     },
     {
       "code": "6715",
@@ -5209,10 +6228,11 @@
       "code": "6782",
       "name": "視陽",
       "industry": "生技醫療",
-      "shares": 439000,
-      "increase_shares": 0,
+      "shares": 482000,
+      "increase_shares": 43000,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00404A",
         "00984A",
         "00999A"
       ],
@@ -5220,60 +6240,72 @@
         "00984A",
         "00999A"
       ],
-      "up_etfs": [],
+      "up_etfs": [
+        "00404A"
+      ],
       "down_etfs": [],
       "price_source": "official",
       "close": 340.5,
-      "net_shares": 0,
-      "market_value_100m": 1.494795,
-      "increase_100m": 0.0,
+      "net_shares": 43000,
+      "market_value_100m": 1.64121,
+      "increase_100m": 0.146415,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.146415
     },
     {
       "code": "6805",
       "name": "富世達",
       "industry": "電子零組件",
-      "shares": 3787000,
+      "shares": 3950663,
       "increase_shares": 40000,
-      "decrease_shares": 0,
+      "decrease_shares": 71096,
       "hold_etfs": [
+        "00400A",
         "00403A",
         "00406A",
         "00407A",
+        "00408A",
         "00413A",
         "00418A",
         "00980A",
         "00981A",
         "00987A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00413A",
         "00418A",
         "00980A",
         "00981A",
         "00987A",
         "00993A",
+        "00994A",
         "00995A",
         "00999A"
       ],
       "up_etfs": [
         "00403A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A",
+        "00405A"
+      ],
       "price_source": "official",
       "close": 1560.0,
-      "net_shares": 40000,
-      "market_value_100m": 59.0772,
+      "net_shares": -31096,
+      "market_value_100m": 61.630343,
       "increase_100m": 0.624,
-      "decrease_100m": 0.0,
-      "net_100m": 0.624
+      "decrease_100m": 1.109098,
+      "net_100m": -0.485098
     },
     {
       "code": "6944",
@@ -5302,13 +6334,15 @@
       "code": "6957",
       "name": "裕慶-KY",
       "industry": "其他",
-      "shares": 170000,
+      "shares": 176000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00404A",
         "00984A"
       ],
       "previous_hold_etfs": [
+        "00404A",
         "00984A"
       ],
       "up_etfs": [],
@@ -5316,7 +6350,7 @@
       "price_source": "official",
       "close": 537.0,
       "net_shares": 0,
-      "market_value_100m": 0.9129,
+      "market_value_100m": 0.94512,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -5419,10 +6453,13 @@
       "code": "7769",
       "name": "鴻勁",
       "industry": "半導體",
-      "shares": 763000,
+      "shares": 844270,
       "increase_shares": 14000,
-      "decrease_shares": 0,
+      "decrease_shares": 9056,
       "hold_etfs": [
+        "00400A",
+        "00401A",
+        "00404A",
         "00406A",
         "00413A",
         "00418A",
@@ -5433,6 +6470,9 @@
         "00999A"
       ],
       "previous_hold_etfs": [
+        "00400A",
+        "00401A",
+        "00404A",
         "00406A",
         "00413A",
         "00418A",
@@ -5445,14 +6485,17 @@
       "up_etfs": [
         "00406A"
       ],
-      "down_etfs": [],
+      "down_etfs": [
+        "00400A",
+        "00404A"
+      ],
       "price_source": "official",
       "close": 3055.0,
-      "net_shares": 14000,
-      "market_value_100m": 23.30965,
+      "net_shares": 4944,
+      "market_value_100m": 25.792448,
       "increase_100m": 0.4277,
-      "decrease_100m": 0.0,
-      "net_100m": 0.4277
+      "decrease_100m": 0.276661,
+      "net_100m": 0.151039
     },
     {
       "code": "7788",
@@ -5504,13 +6547,15 @@
       "code": "7828",
       "name": "創新服務",
       "industry": "半導體",
-      "shares": 418000,
+      "shares": 457070,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
         "00982A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00982A"
       ],
       "up_etfs": [],
@@ -5518,7 +6563,7 @@
       "price_source": "official",
       "close": 1335.0,
       "net_shares": 0,
-      "market_value_100m": 5.5803,
+      "market_value_100m": 6.101884,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -5550,13 +6595,15 @@
       "code": "8016",
       "name": "矽創",
       "industry": "半導體",
-      "shares": 1972000,
+      "shares": 2230000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00404A",
         "00982A"
       ],
       "previous_hold_etfs": [
+        "00404A",
         "00982A"
       ],
       "up_etfs": [],
@@ -5564,7 +6611,7 @@
       "price_source": "official",
       "close": 249.0,
       "net_shares": 0,
-      "market_value_100m": 4.91028,
+      "market_value_100m": 5.5527,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -5602,11 +6649,12 @@
       "code": "8046",
       "name": "南電",
       "industry": "電子零組件",
-      "shares": 10210000,
+      "shares": 11009000,
       "increase_shares": 0,
-      "decrease_shares": 60000,
+      "decrease_shares": 560000,
       "hold_etfs": [
         "00403A",
+        "00405A",
         "00407A",
         "00413A",
         "00415A",
@@ -5622,6 +6670,7 @@
       ],
       "previous_hold_etfs": [
         "00403A",
+        "00405A",
         "00407A",
         "00413A",
         "00415A",
@@ -5637,15 +6686,16 @@
       ],
       "up_etfs": [],
       "down_etfs": [
+        "00405A",
         "00418A"
       ],
       "price_source": "official",
       "close": 614.0,
-      "net_shares": -60000,
-      "market_value_100m": 62.6894,
+      "net_shares": -560000,
+      "market_value_100m": 67.59526,
       "increase_100m": 0.0,
-      "decrease_100m": 0.3684,
-      "net_100m": -0.3684
+      "decrease_100m": 3.4384,
+      "net_100m": -3.4384
     },
     {
       "code": "8069",
@@ -5669,6 +6719,31 @@
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
+    },
+    {
+      "code": "8081",
+      "name": "致新",
+      "industry": "半導體",
+      "shares": 108000,
+      "increase_shares": 0,
+      "decrease_shares": 11000,
+      "hold_etfs": [
+        "00404A"
+      ],
+      "previous_hold_etfs": [
+        "00404A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [
+        "00404A"
+      ],
+      "price_source": "official",
+      "close": 210.0,
+      "net_shares": -11000,
+      "market_value_100m": 0.2268,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.0231,
+      "net_100m": -0.0231
     },
     {
       "code": "8099",
@@ -5697,14 +6772,16 @@
       "code": "8150",
       "name": "南茂",
       "industry": "半導體",
-      "shares": 1745000,
+      "shares": 1755000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00405A",
         "00406A",
         "00995A"
       ],
       "previous_hold_etfs": [
+        "00405A",
         "00406A",
         "00995A"
       ],
@@ -5713,7 +6790,7 @@
       "price_source": "official",
       "close": 70.1,
       "net_shares": 0,
-      "market_value_100m": 1.223245,
+      "market_value_100m": 1.230255,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -5747,11 +6824,12 @@
       "code": "8299",
       "name": "群聯",
       "industry": "半導體",
-      "shares": 243000,
+      "shares": 252000,
       "increase_shares": 0,
-      "decrease_shares": 0,
+      "decrease_shares": 15000,
       "hold_etfs": [
         "00403A",
+        "00404A",
         "00407A",
         "00415A",
         "00980A",
@@ -5761,6 +6839,7 @@
       ],
       "previous_hold_etfs": [
         "00403A",
+        "00404A",
         "00407A",
         "00415A",
         "00980A",
@@ -5769,14 +6848,16 @@
         "00993A"
       ],
       "up_etfs": [],
-      "down_etfs": [],
+      "down_etfs": [
+        "00404A"
+      ],
       "price_source": "official",
       "close": 1665.0,
-      "net_shares": 0,
-      "market_value_100m": 4.04595,
+      "net_shares": -15000,
+      "market_value_100m": 4.1958,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.24975,
+      "net_100m": -0.24975
     },
     {
       "code": "8358",
@@ -5838,13 +6919,15 @@
       "code": "8464",
       "name": "億豐",
       "industry": "居家生活",
-      "shares": 163000,
+      "shares": 326000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
+        "00401A",
         "00984A"
       ],
       "previous_hold_etfs": [
+        "00401A",
         "00984A"
       ],
       "up_etfs": [],
@@ -5852,7 +6935,7 @@
       "price_source": "official",
       "close": 365.0,
       "net_shares": 0,
-      "market_value_100m": 0.59495,
+      "market_value_100m": 1.1899,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -5861,13 +6944,15 @@
       "code": "8996",
       "name": "高力",
       "industry": "電機機械",
-      "shares": 7022000,
+      "shares": 7502000,
       "increase_shares": 0,
       "decrease_shares": 0,
       "hold_etfs": [
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00416A",
@@ -5880,12 +6965,15 @@
         "00987A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A"
       ],
       "previous_hold_etfs": [
         "00403A",
+        "00405A",
         "00406A",
         "00407A",
+        "00408A",
         "00410A",
         "00413A",
         "00416A",
@@ -5898,6 +6986,7 @@
         "00987A",
         "00992A",
         "00993A",
+        "00994A",
         "00995A"
       ],
       "up_etfs": [],
@@ -5905,7 +6994,30 @@
       "price_source": "official",
       "close": 1290.0,
       "net_shares": 0,
-      "market_value_100m": 90.5838,
+      "market_value_100m": 96.7758,
+      "increase_100m": 0.0,
+      "decrease_100m": 0.0,
+      "net_100m": 0.0
+    },
+    {
+      "code": "9802",
+      "name": "鈺齊-KY",
+      "industry": "運動休閒",
+      "shares": 150000,
+      "increase_shares": 0,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00408A"
+      ],
+      "previous_hold_etfs": [
+        "00408A"
+      ],
+      "up_etfs": [],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 58.9,
+      "net_shares": 0,
+      "market_value_100m": 0.08835,
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
@@ -5955,6 +7067,31 @@
       "increase_100m": 0.0,
       "decrease_100m": 0.0,
       "net_100m": 0.0
+    },
+    {
+      "code": "9939",
+      "name": "宏全",
+      "industry": "其他",
+      "shares": 182494,
+      "increase_shares": 4929,
+      "decrease_shares": 0,
+      "hold_etfs": [
+        "00400A"
+      ],
+      "previous_hold_etfs": [
+        "00400A"
+      ],
+      "up_etfs": [
+        "00400A"
+      ],
+      "down_etfs": [],
+      "price_source": "official",
+      "close": 125.5,
+      "net_shares": 4929,
+      "market_value_100m": 0.22903,
+      "increase_100m": 0.006186,
+      "decrease_100m": 0.0,
+      "net_100m": 0.006186
     },
     {
       "code": "9941",
@@ -6007,29 +7144,29 @@
     {
       "industry": "光電",
       "stocks": 9,
-      "changed_stocks": 2,
+      "changed_stocks": 3,
       "unpriced_changes": 0,
       "increase_100m": 1.49625,
-      "decrease_100m": 1.1133,
-      "net_100m": 0.38295
+      "decrease_100m": 2.40786,
+      "net_100m": -0.91161
     },
     {
       "industry": "其他",
-      "stocks": 4,
-      "changed_stocks": 0,
+      "stocks": 6,
+      "changed_stocks": 1,
       "unpriced_changes": 0,
-      "increase_100m": 0.0,
+      "increase_100m": 0.006186,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 0.006186
     },
     {
       "industry": "其他電子",
       "stocks": 11,
-      "changed_stocks": 3,
+      "changed_stocks": 6,
       "unpriced_changes": 0,
-      "increase_100m": 3.52955,
-      "decrease_100m": 4.018,
-      "net_100m": -0.48845
+      "increase_100m": 4.71905,
+      "decrease_100m": 4.415901,
+      "net_100m": 0.303149
     },
     {
       "industry": "化學",
@@ -6042,21 +7179,21 @@
     },
     {
       "industry": "半導體",
-      "stocks": 43,
-      "changed_stocks": 19,
+      "stocks": 49,
+      "changed_stocks": 29,
       "unpriced_changes": 0,
-      "increase_100m": 31.328205,
-      "decrease_100m": 8.757189,
-      "net_100m": 22.571016
+      "increase_100m": 36.063526,
+      "decrease_100m": 17.417009,
+      "net_100m": 18.646517
     },
     {
       "industry": "塑膠",
       "stocks": 2,
-      "changed_stocks": 1,
+      "changed_stocks": 2,
       "unpriced_changes": 0,
-      "increase_100m": 0.0,
+      "increase_100m": 0.009803,
       "decrease_100m": 0.240591,
-      "net_100m": -0.240591
+      "net_100m": -0.230788
     },
     {
       "industry": "居家生活",
@@ -6069,7 +7206,7 @@
     },
     {
       "industry": "建材營造",
-      "stocks": 2,
+      "stocks": 3,
       "changed_stocks": 0,
       "unpriced_changes": 0,
       "increase_100m": 0.0,
@@ -6088,20 +7225,11 @@
     {
       "industry": "文化創意",
       "stocks": 1,
-      "changed_stocks": 0,
+      "changed_stocks": 1,
       "unpriced_changes": 0,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
-    },
-    {
-      "industry": "未分類",
-      "stocks": 1,
-      "changed_stocks": 0,
-      "unpriced_changes": 0,
-      "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.000851,
+      "net_100m": -0.000851
     },
     {
       "industry": "水泥",
@@ -6124,11 +7252,11 @@
     {
       "industry": "油電燃氣",
       "stocks": 1,
-      "changed_stocks": 0,
+      "changed_stocks": 1,
       "unpriced_changes": 0,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.052731,
+      "net_100m": -0.052731
     },
     {
       "industry": "玻璃陶瓷",
@@ -6141,21 +7269,21 @@
     },
     {
       "industry": "生技醫療",
-      "stocks": 4,
-      "changed_stocks": 0,
+      "stocks": 5,
+      "changed_stocks": 2,
       "unpriced_changes": 0,
-      "increase_100m": 0.0,
+      "increase_100m": 1.073915,
       "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "net_100m": 1.073915
     },
     {
       "industry": "紡織纖維",
       "stocks": 5,
-      "changed_stocks": 0,
+      "changed_stocks": 2,
       "unpriced_changes": 0,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.001469,
+      "net_100m": -0.001469
     },
     {
       "industry": "綠能環保",
@@ -6168,33 +7296,15 @@
     },
     {
       "industry": "航運",
-      "stocks": 6,
-      "changed_stocks": 1,
+      "stocks": 7,
+      "changed_stocks": 5,
       "unpriced_changes": 0,
-      "increase_100m": 0.0,
-      "decrease_100m": 0.878982,
-      "net_100m": -0.878982
+      "increase_100m": 0.642143,
+      "decrease_100m": 0.879965,
+      "net_100m": -0.237822
     },
     {
-      "industry": "資訊服務",
-      "stocks": 2,
-      "changed_stocks": 0,
-      "unpriced_changes": 0,
-      "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
-    },
-    {
-      "industry": "通信網路",
-      "stocks": 10,
-      "changed_stocks": 3,
-      "unpriced_changes": 0,
-      "increase_100m": 2.0226,
-      "decrease_100m": 3.52334,
-      "net_100m": -1.50074
-    },
-    {
-      "industry": "運動休閒",
+      "industry": "貿易百貨",
       "stocks": 1,
       "changed_stocks": 0,
       "unpriced_changes": 0,
@@ -6203,8 +7313,26 @@
       "net_100m": 0.0
     },
     {
-      "industry": "金融保險",
-      "stocks": 13,
+      "industry": "資訊服務",
+      "stocks": 3,
+      "changed_stocks": 1,
+      "unpriced_changes": 0,
+      "increase_100m": 0.156,
+      "decrease_100m": 0.0,
+      "net_100m": 0.156
+    },
+    {
+      "industry": "通信網路",
+      "stocks": 11,
+      "changed_stocks": 5,
+      "unpriced_changes": 0,
+      "increase_100m": 2.400109,
+      "decrease_100m": 3.53238,
+      "net_100m": -1.132271
+    },
+    {
+      "industry": "運動休閒",
+      "stocks": 2,
       "changed_stocks": 0,
       "unpriced_changes": 0,
       "increase_100m": 0.0,
@@ -6212,13 +7340,22 @@
       "net_100m": 0.0
     },
     {
+      "industry": "金融保險",
+      "stocks": 14,
+      "changed_stocks": 7,
+      "unpriced_changes": 0,
+      "increase_100m": 0.373067,
+      "decrease_100m": 1.457279,
+      "net_100m": -1.084212
+    },
+    {
       "industry": "鋼鐵",
       "stocks": 5,
-      "changed_stocks": 0,
+      "changed_stocks": 1,
       "unpriced_changes": 0,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.016218,
+      "net_100m": -0.016218
     },
     {
       "industry": "電器電纜",
@@ -6231,21 +7368,21 @@
     },
     {
       "industry": "電子通路",
-      "stocks": 4,
-      "changed_stocks": 2,
+      "stocks": 5,
+      "changed_stocks": 4,
       "unpriced_changes": 0,
-      "increase_100m": 6.821812,
-      "decrease_100m": 0.0,
-      "net_100m": 6.821812
+      "increase_100m": 6.827388,
+      "decrease_100m": 0.263428,
+      "net_100m": 6.56396
     },
     {
       "industry": "電子零組件",
-      "stocks": 30,
-      "changed_stocks": 12,
+      "stocks": 31,
+      "changed_stocks": 19,
       "unpriced_changes": 0,
-      "increase_100m": 6.97906,
-      "decrease_100m": 5.73643,
-      "net_100m": 1.24263
+      "increase_100m": 7.48737,
+      "decrease_100m": 12.011806,
+      "net_100m": -4.524436
     },
     {
       "industry": "電機機械",
@@ -6253,26 +7390,26 @@
       "changed_stocks": 3,
       "unpriced_changes": 0,
       "increase_100m": 1.11175,
-      "decrease_100m": 1.282253,
-      "net_100m": -0.170503
+      "decrease_100m": 1.282822,
+      "net_100m": -0.171072
     },
     {
       "industry": "電腦及週邊設備",
-      "stocks": 16,
-      "changed_stocks": 1,
+      "stocks": 17,
+      "changed_stocks": 9,
       "unpriced_changes": 0,
       "increase_100m": 0.0,
-      "decrease_100m": 0.907,
-      "net_100m": -0.907
+      "decrease_100m": 1.406187,
+      "net_100m": -1.406187
     },
     {
       "industry": "食品",
-      "stocks": 1,
-      "changed_stocks": 0,
+      "stocks": 2,
+      "changed_stocks": 1,
       "unpriced_changes": 0,
       "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "decrease_100m": 0.000161,
+      "net_100m": -0.000161
     }
   ]
 }

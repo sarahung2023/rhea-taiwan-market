@@ -1,12 +1,12 @@
 {
   "version": "foreign-flow-v1",
-  "state": "partial",
+  "state": "ok",
   "market_date": "2026-12-11",
   "latest_date": "2026-12-11",
-  "checked_at": "2026-12-11T19:35:25+08:00",
+  "checked_at": "2026-12-12T09:39:04+08:00",
   "history_count": 17,
   "errors": [
-    "2026-12-11 OTC overview unavailable"
+    "2026-12-11 OTC_detail: https://www.tpex.org.tw/www/zh-tw/insti/summary?date=2026/12/11&response=json: The read operation timed out"
   ],
   "rows": [
     {
@@ -171,16 +171,16 @@
     },
     {
       "date": "2026-12-11",
-      "observed_at": "2026-12-11T19:34:11+08:00",
+      "observed_at": "2026-12-12T09:39:04+08:00",
       "markets": {
         "TSE": {
-          "buy_yuan": 184500781385,
-          "sell_yuan": 234688700589,
+          "buy_yuan": 190653700081,
+          "sell_yuan": 240841619285,
           "net_yuan": -50187919204,
           "precision_yuan": 1,
           "source": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&type=day&dayDate=20261211",
-          "source_hash": "6667311a041d2278d7b4cf28aad89a7bf153588a402bb08353131e047ed99739",
-          "observed_at": "2026-12-11T19:34:11+08:00"
+          "source_hash": "adde78c13d212fb4c5cdc3560ccc879ed5dfbbff1ed3d3516689f6a624c2982a",
+          "observed_at": "2026-12-12T09:39:04+08:00"
         },
         "OTC_detail": {
           "buy_yuan": 25779783687,
@@ -190,14 +190,24 @@
           "source": "https://www.tpex.org.tw/www/zh-tw/insti/summary?date=2026/12/11&response=json",
           "source_hash": "546be8c5a4d7e50eb94c97cf0777b6e85f16364fb572529822b95ce5eb4b85c1",
           "observed_at": "2026-12-11T19:34:11+08:00"
+        },
+        "OTC": {
+          "buy_yuan": 27089000000,
+          "sell_yuan": 26296000000,
+          "net_yuan": 793000000,
+          "precision_yuan": 1000000,
+          "source": "https://www.tpex.org.tw/data/home/dayChart.json",
+          "source_hash": "0cdd88471a97c13c7793ec9112990a1491a1f45a59e22c2a0dedda29b549a066",
+          "scope": "TPEx overview foreignBSN",
+          "observed_at": "2026-12-12T09:38:38+08:00"
         }
       },
-      "revision_count": 2,
+      "revision_count": 4,
       "tse_net_yuan": -50187919204,
-      "otc_net_yuan": null,
+      "otc_net_yuan": 793000000,
       "otc_detail_net_yuan": -245123746,
-      "difference_yuan": null,
-      "direction": null
+      "difference_yuan": -50980919204,
+      "direction": "TSE賣／OTC買"
     }
   ]
 }

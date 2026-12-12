@@ -111,6 +111,13 @@
 <div class="table-wrap"><table><thead><tr><th>日期</th><th>TSE（億）</th><th>OTC（億）</th><th>差額（億）</th><th>方向</th><th>OTC日彙總表（稽核）</th></tr></thead><tbody id="foreignRows"><tr><td colspan="6">等待資料</td></tr></tbody></table></div>
 <p class="footnote">TSE：<a href="https://www.twse.com.tw/zh/trading/foreign/bfi82u.html" target="_blank" rel="noopener">證交所三大法人買賣金額</a>，外資及陸資不含外資自營商。OTC：<a href="https://www.tpex.org.tw/zh-tw/mainboard/trading/statistics/month.html" target="_blank" rel="noopener">櫃買市場概況</a>外資統計（官方精度0.01億）；法人日彙總表另列，不混用。差額非資金跨市場轉移證據。只作研究觀察，無交易權。</p></section>
 
+<section class="panel full aep-panel" id="otcInstPanel">
+<div class="heading"><div><h2>上櫃｜逐檔法人資金結構</h2><p>僅上櫃普通股有效行情母體 · 外資不含外資自營商 vs 投信 · 上市逐檔 LICENSE HOLD</p></div><span class="pill muted" id="otcInstStatus">WAIT DATA</span></div>
+<label for="otcInstPeriod">統計期間</label> <select id="otcInstPeriod"><option value="1">單日</option><option value="3">近3交易日</option><option value="5">近5交易日</option></select>
+<p class="small-status" id="otcInstNote">等待官方資料</p>
+<div class="table-wrap"><table><thead><tr><th>母體</th><th>有效／應有</th><th>同步買</th><th>同步賣</th><th>方向分歧</th><th>僅外資</th><th>僅投信</th><th>雙零</th><th>外資估值(億)</th><th>投信估值(億)</th></tr></thead><tbody id="otcInstRows"><tr><td colspan="10">等待資料</td></tr></tbody></table></div>
+<p class="small-status" id="otcInstExcluded"></p><p class="notice">主動ETF持股／外資同步背離：LICENSE HOLD，待逐來源授權確認，不以持股異動冒充實際交易。</p>
+<p class="footnote">金管會證券期貨局／櫃買中心：<a href="https://data.gov.tw/dataset/11856">三大法人明細11856</a>、<a href="https://data.gov.tw/dataset/11371">收盤行情11371</a>、<a href="https://data.gov.tw/dataset/25036">上櫃公司基本資料25036</a>；依<a href="https://data.gov.tw/license">政府資料開放授權條款第1版</a>，RHEA加工。估值為每日淨股數×當日收盤價累加，非實際成交金額。3/5日按共同母體累計淨股數後分類，缺日不跳、缺列不補零。排除前10以窗口之前一日市值排序，僅描述；50元以窗口期末收盤篩選，不是盤前選股或全台股判讀。研究權限0。</p></section>
 <details class="panel full overnight-panel" id="overnightPanel">
   <summary class="heading"><div><h2>高週轉股｜近5日短線活躍與隔日路徑</h2>
   <p>以官方成交股數／已發行普通股數篩選週轉率≥5%股票；T+1配對開盤及收盤。非真正隔日沖成交占比。</p></div>
@@ -147,4 +154,5 @@
 <script src="credit_views.js"></script>
 <script src="margin_split_views.js"></script>
 <script src="foreign_views.js"></script>
+<script src="otc_inst_views.js?v=261210"></script>
 </body></html>

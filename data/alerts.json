@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-12-14T17:58:03+08:00",
+  "as_of_fetch": "2026-12-14T18:43:42+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -51,8 +51,155 @@
     },
     "TPEx_notice": {
       "source": "https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information",
-      "count_parsed": 24,
+      "count_parsed": 45,
       "rows": [
+        {
+          "code": "1569",
+          "name": "濱川",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "1591",
+          "name": "駿吉-KY",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "1799",
+          "name": "易威",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "2221",
+          "name": "大甲",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "3363",
+          "name": "上詮",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "3529",
+          "name": "力旺",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "3564",
+          "name": "其陽",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "4174",
+          "name": "浩鼎",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "4198",
+          "name": "欣大健康",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "5475",
+          "name": "德宏",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6150",
+          "name": "撼訊",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6274",
+          "name": "台燿",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6423",
+          "name": "億而得",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6425",
+          "name": "易發",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6590",
+          "name": "普鴻",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6865",
+          "name": "偉康科技",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "7717",
+          "name": "萊德光電-KY",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "7767",
+          "name": "仁大資訊",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "7856",
+          "name": "漢測",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "8088",
+          "name": "品安",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "8272",
+          "name": "全景軟體",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "notice"
+        },
         {
           "code": "1591",
           "name": "駿吉-KY",
@@ -223,84 +370,9 @@
         }
       ],
       "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
-    },
-    "TPEx_disposal": {
-      "source": "https://www.tpex.org.tw/openapi/v1/tpex_disposal_information",
-      "count_parsed": 10,
-      "rows": [
-        {
-          "code": "3529",
-          "name": "力旺",
-          "raw_date": "1151211",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "8155",
-          "name": "博智",
-          "raw_date": "1151210",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "5490",
-          "name": "同亨",
-          "raw_date": "1151209",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "6245",
-          "name": "立端",
-          "raw_date": "1151209",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "6590",
-          "name": "普鴻",
-          "raw_date": "1151209",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "6865",
-          "name": "偉康科技",
-          "raw_date": "1151209",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "3529",
-          "name": "力旺",
-          "raw_date": "1151208",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "4577",
-          "name": "達航科技",
-          "raw_date": "1151208",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "6690",
-          "name": "安碁資訊",
-          "raw_date": "1151208",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "3441",
-          "name": "聯一光",
-          "raw_date": "1151204",
-          "market": "TPEx",
-          "type": "disposal"
-        }
-      ],
-      "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
     }
   },
-  "errors": {}
+  "errors": {
+    "TPEx_disposal": "official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_disposal_information: HTTP Error 525: <none>"
+  }
 }

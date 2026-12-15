@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-12-14T18:43:42+08:00",
+  "as_of_fetch": "2026-12-15T13:19:17+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -9,15 +9,8 @@
     },
     "TWSE_disposal": {
       "source": "https://openapi.twse.com.tw/v1/announcement/punish",
-      "count_parsed": 5,
+      "count_parsed": 2,
       "rows": [
-        {
-          "code": "2485",
-          "name": "兆赫",
-          "raw_date": "1151203",
-          "market": "TWSE",
-          "type": "disposal"
-        },
         {
           "code": "3051",
           "name": "力特",
@@ -28,20 +21,6 @@
         {
           "code": "6213",
           "name": "聯茂",
-          "raw_date": "1151207",
-          "market": "TWSE",
-          "type": "disposal"
-        },
-        {
-          "code": "6272",
-          "name": "驊陞",
-          "raw_date": "1151207",
-          "market": "TWSE",
-          "type": "disposal"
-        },
-        {
-          "code": "8466",
-          "name": "美吉吉-KY",
           "raw_date": "1151207",
           "market": "TWSE",
           "type": "disposal"
@@ -370,9 +349,112 @@
         }
       ],
       "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
+    },
+    "TPEx_disposal": {
+      "source": "https://www.tpex.org.tw/openapi/v1/tpex_disposal_information",
+      "count_parsed": 14,
+      "rows": [
+        {
+          "code": "1799",
+          "name": "易威",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "4174",
+          "name": "浩鼎",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6590",
+          "name": "普鴻",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6865",
+          "name": "偉康科技",
+          "raw_date": "1151214",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "3529",
+          "name": "力旺",
+          "raw_date": "1151211",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "8155",
+          "name": "博智",
+          "raw_date": "1151210",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "5490",
+          "name": "同亨",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6245",
+          "name": "立端",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6590",
+          "name": "普鴻",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6865",
+          "name": "偉康科技",
+          "raw_date": "1151209",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "3529",
+          "name": "力旺",
+          "raw_date": "1151208",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "4577",
+          "name": "達航科技",
+          "raw_date": "1151208",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6690",
+          "name": "安碁資訊",
+          "raw_date": "1151208",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "3441",
+          "name": "聯一光",
+          "raw_date": "1151204",
+          "market": "TPEx",
+          "type": "disposal"
+        }
+      ],
+      "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
     }
   },
-  "errors": {
-    "TPEx_disposal": "official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_disposal_information: HTTP Error 525: <none>"
-  }
+  "errors": {}
 }

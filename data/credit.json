@@ -1,10 +1,12 @@
 {
   "version": "TWSE-credit-all-v1",
-  "checked_at": "2026-12-16T11:48:08+08:00",
-  "market_date": "2026-12-15",
+  "checked_at": "2026-12-16T17:49:48+08:00",
+  "market_date": "2026-12-16",
   "latest_date": "2026-12-15",
-  "state": "ok",
-  "errors": [],
+  "state": "error",
+  "errors": [
+    "2026-12-16: https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261216: unexpected response date, status or window | https://wwwc.twse.com.tw/rwd/zh/marginTra"
+  ],
   "history_count": 19,
   "rows": [
     {

@@ -1,8 +1,8 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-12-16T17:50:30+08:00",
+  "checked_at": "2026-12-17T03:00:46+08:00",
   "market_date": "2026-12-16",
-  "latest_date": "2026-12-15",
+  "latest_date": "2026-12-16",
   "state": "partial",
   "errors": [
     "2026-12-10 TSE: unpriced lots",
@@ -12,193 +12,11 @@
     "2026-12-14 TSE: unpriced lots",
     "2026-12-14 OTC: OTC margin lots not available for date",
     "2026-12-15 TSE: unpriced lots",
-    "2026-12-15 OTC: OTC quotes not available for date",
-    "2026-12-16 TSE: https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261216&selectType=ALL: source date/status mismatch | https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MAR",
-    "2026-12-16 OTC: '2026-12-16'"
+    "2026-12-15 OTC: OTC margin lots not available for date",
+    "2026-12-16 TSE: unpriced lots"
   ],
-  "history_count": 19,
+  "history_count": 20,
   "rows": [
-    {
-      "date": "2026-12-09",
-      "observed_at": "2026-12-10T07:32:11+08:00",
-      "revision_count": 2,
-      "markets": {
-        "TSE": {
-          "balance_yuan": 429200307000.0,
-          "previous_balance_yuan": 429094813000.0,
-          "change_yuan": 105494000.0,
-          "sources": {
-            "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261209&selectType=ALL": "3782c08f4868fd2cd2900f706ff44219bed5a66c6525d04a5465f04e7c782575",
-            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261209&type=ALLBUT0999": "e216203670120e49497efb4d917a2453fbf2e0933dc641c5f3f47a173157f720"
-          },
-          "official_precision_yuan": 1000,
-          "financing_lots": 8506405,
-          "valued_market_yuan": 680977593400.0,
-          "missing_lots": 1181,
-          "priced_lot_coverage_pct": 99.986116344096,
-          "priced_value_ratio_lower_bound_pct": 158.6619539393759,
-          "maintenance_pct": null,
-          "reference_prices": [],
-          "missing_prices": [
-            {
-              "code": "00682U",
-              "lots": 2
-            },
-            {
-              "code": "2024",
-              "lots": 66
-            },
-            {
-              "code": "2431",
-              "lots": 691
-            },
-            {
-              "code": "4572",
-              "lots": 124
-            },
-            {
-              "code": "6807",
-              "lots": 298
-            }
-          ],
-          "valuation_status": "partial",
-          "same_day_price_recoveries": [],
-          "same_day_price_errors": {
-            "00682U": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261209&stockNo=00682U: invalid number",
-            "2024": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261209&stockNo=2024: invalid number",
-            "2431": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261209&stockNo=2431: no unique same-day close",
-            "4572": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261209&stockNo=4572: invalid number",
-            "6807": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261209&stockNo=6807: invalid number"
-          },
-          "maintenance_change_pp": null,
-          "balance_change_pct": 0.02458524242286751
-        },
-        "OTC": {
-          "balance_yuan": 133567000000.0,
-          "change_yuan": 1287000000.0,
-          "previous_balance_yuan": 132280000000.0,
-          "official_precision_yuan": 1000000,
-          "official_lots_rounded": 1903330,
-          "sources": {
-            "https://www.tpex.org.tw/data/home/dayChart.json": "2195c409c1a8616413d50769aa1db214a09a2ec695e2f808d87ef28871fc447e",
-            "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance": "fc20020ac9f3287ec8b1a85f94076cd0baa9852db52db3f3abb8862fad10fdcb",
-            "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes": "78bf20f409efb675cb8610663353eda0237d3436be727c02ccbf2f24eab6c9d2"
-          },
-          "financing_lots": 1903331,
-          "valued_market_yuan": 210344190040.0,
-          "missing_lots": 0,
-          "priced_lot_coverage_pct": 100.0,
-          "priced_value_ratio_lower_bound_pct": null,
-          "maintenance_pct": 157.48215505326914,
-          "reference_prices": [
-            {
-              "code": "00734B",
-              "lots": 1,
-              "next_reference_price": 15.4
-            },
-            {
-              "code": "1268",
-              "lots": 8,
-              "next_reference_price": 166.5
-            },
-            {
-              "code": "2064",
-              "lots": 45,
-              "next_reference_price": 10.6
-            },
-            {
-              "code": "2235",
-              "lots": 4,
-              "next_reference_price": 30.4
-            },
-            {
-              "code": "2751",
-              "lots": 4,
-              "next_reference_price": 51.7
-            },
-            {
-              "code": "3118",
-              "lots": 28,
-              "next_reference_price": 29.1
-            },
-            {
-              "code": "4413",
-              "lots": 562,
-              "next_reference_price": 16.0
-            },
-            {
-              "code": "4558",
-              "lots": 219,
-              "next_reference_price": 16.9
-            },
-            {
-              "code": "5223",
-              "lots": 306,
-              "next_reference_price": 23.0
-            },
-            {
-              "code": "5520",
-              "lots": 1,
-              "next_reference_price": 81.6
-            },
-            {
-              "code": "5601",
-              "lots": 2,
-              "next_reference_price": 34.5
-            },
-            {
-              "code": "6210",
-              "lots": 6,
-              "next_reference_price": 19.1
-            },
-            {
-              "code": "6222",
-              "lots": 20,
-              "next_reference_price": 19.15
-            },
-            {
-              "code": "6615",
-              "lots": 5,
-              "next_reference_price": 30.9
-            },
-            {
-              "code": "6649",
-              "lots": 855,
-              "next_reference_price": 31.0
-            },
-            {
-              "code": "6730",
-              "lots": 1,
-              "next_reference_price": 30.1
-            },
-            {
-              "code": "8066",
-              "lots": 559,
-              "next_reference_price": 13.15
-            },
-            {
-              "code": "8284",
-              "lots": 6,
-              "next_reference_price": 63.0
-            },
-            {
-              "code": "8923",
-              "lots": 453,
-              "next_reference_price": 18.0
-            },
-            {
-              "code": "9960",
-              "lots": 1600,
-              "next_reference_price": 37.55
-            }
-          ],
-          "missing_prices": [],
-          "valuation_status": "reference_estimate",
-          "maintenance_change_pp": -1.4773136268034364,
-          "balance_change_pct": 0.9729361959479891
-        }
-      }
-    },
     {
       "date": "2026-12-10",
       "observed_at": "2026-12-11T09:40:04+08:00",
@@ -795,6 +613,122 @@
           "valuation_status": "reference_estimate",
           "maintenance_change_pp": -2.1182693394282808,
           "balance_change_pct": -0.9688176266278523
+        }
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "observed_at": "2026-12-17T03:00:07+08:00",
+      "revision_count": 2,
+      "markets": {
+        "TSE": {
+          "balance_yuan": 419647247000.0,
+          "previous_balance_yuan": 418046497000.0,
+          "change_yuan": 1600750000.0,
+          "sources": {
+            "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261216&selectType=ALL": "ca1bd06e07ef05a89f9147c89a3f9430509f39c402fec4f2577751a965de0472",
+            "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261216&type=ALLBUT0999": "a5f3bb22061e4461a0c4d74a4c4fb5b5deb65586e845edc405d7dab15751065a"
+          },
+          "official_precision_yuan": 1000,
+          "financing_lots": 8496831,
+          "valued_market_yuan": 641061040490.0,
+          "missing_lots": 7287,
+          "priced_lot_coverage_pct": 99.91423861437282,
+          "priced_value_ratio_lower_bound_pct": 152.76188395678906,
+          "maintenance_pct": null,
+          "reference_prices": [],
+          "missing_prices": [
+            {
+              "code": "6108",
+              "lots": 3328
+            },
+            {
+              "code": "6141",
+              "lots": 27
+            },
+            {
+              "code": "6957",
+              "lots": 3932
+            }
+          ],
+          "valuation_status": "partial",
+          "same_day_price_recoveries": [],
+          "same_day_price_errors": {
+            "6108": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261216&stockNo=6108: no unique same-day close",
+            "6141": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261216&stockNo=6141: no unique same-day close",
+            "6957": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261216&stockNo=6957: invalid number"
+          },
+          "maintenance_change_pp": null,
+          "balance_change_pct": 0.38291195153825197
+        },
+        "OTC": {
+          "balance_yuan": 127910000000.0,
+          "change_yuan": -681000000.0,
+          "previous_balance_yuan": 128591000000.0,
+          "official_precision_yuan": 1000000,
+          "official_lots_rounded": 1880820,
+          "sources": {
+            "https://www.tpex.org.tw/data/home/dayChart.json": "d8f305a3eb47f6513d52e6d75866bc5bc368116a6fbe6ff69a611ef03060fe90",
+            "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance": "ce8ae30198b240f478740fcd924d9783bb70ceb56561e4708c73ecd27fda5c5c",
+            "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes": "cf17e45ed57563dd8c19c317a370f76a59301e1fc4ab4801759694a721b9ffaf"
+          },
+          "financing_lots": 1880820,
+          "valued_market_yuan": 192126402990.0,
+          "missing_lots": 0,
+          "priced_lot_coverage_pct": 100.0,
+          "priced_value_ratio_lower_bound_pct": null,
+          "maintenance_pct": 150.2043647799234,
+          "reference_prices": [
+            {
+              "code": "2235",
+              "lots": 4,
+              "next_reference_price": 30.1
+            },
+            {
+              "code": "3095",
+              "lots": 323,
+              "next_reference_price": 21.6
+            },
+            {
+              "code": "4160",
+              "lots": 234,
+              "next_reference_price": 31.15
+            },
+            {
+              "code": "4413",
+              "lots": 553,
+              "next_reference_price": 15.5
+            },
+            {
+              "code": "4550",
+              "lots": 369,
+              "next_reference_price": 23.4
+            },
+            {
+              "code": "6222",
+              "lots": 19,
+              "next_reference_price": 19.0
+            },
+            {
+              "code": "6692",
+              "lots": 309,
+              "next_reference_price": 19.0
+            },
+            {
+              "code": "7757",
+              "lots": 8,
+              "next_reference_price": 76.8
+            },
+            {
+              "code": "8917",
+              "lots": 4,
+              "next_reference_price": 51.0
+            }
+          ],
+          "missing_prices": [],
+          "valuation_status": "reference_estimate",
+          "maintenance_change_pp": 6.429144951164005,
+          "balance_change_pct": -0.5295860519009884
         }
       }
     }

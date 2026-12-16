@@ -1,13 +1,11 @@
 {
   "version": "foreign-flow-v1",
-  "state": "partial",
+  "state": "ok",
   "market_date": "2026-12-16",
   "latest_date": "2026-12-16",
-  "checked_at": "2026-12-16T17:50:31+08:00",
+  "checked_at": "2026-12-17T03:00:10+08:00",
   "history_count": 20,
-  "errors": [
-    "2026-12-16 OTC overview unavailable"
-  ],
+  "errors": [],
   "rows": [
     {
       "date": "2026-12-10",
@@ -171,16 +169,16 @@
     },
     {
       "date": "2026-12-16",
-      "observed_at": "2026-12-16T17:49:48+08:00",
+      "observed_at": "2026-12-17T03:00:10+08:00",
       "markets": {
         "TSE": {
-          "buy_yuan": 355460156798,
-          "sell_yuan": 355404492747,
+          "buy_yuan": 359428404347,
+          "sell_yuan": 359372740296,
           "net_yuan": 55664051,
           "precision_yuan": 1,
           "source": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&type=day&dayDate=20261216",
-          "source_hash": "f7469e8a65854ebdc17a7e5753a1c320660b80837df0b4ccbc2ce9d3ed65ed85",
-          "observed_at": "2026-12-16T17:49:48+08:00"
+          "source_hash": "b374af778fb3f554512be1930a23ae2bbdb924be84de4763967f861d2c74e295",
+          "observed_at": "2026-12-17T03:00:10+08:00"
         },
         "OTC_detail": {
           "buy_yuan": 61911459010,
@@ -190,14 +188,24 @@
           "source": "https://www.tpex.org.tw/www/zh-tw/insti/summary?date=2026/12/16&response=json",
           "source_hash": "3884318e5a17c16522fdf79ec20fb4c4db14ab6bd2de36081d94e4ab3ed4d9f7",
           "observed_at": "2026-12-16T17:49:48+08:00"
+        },
+        "OTC": {
+          "buy_yuan": 62404000000,
+          "sell_yuan": 58914000000,
+          "net_yuan": 3490000000,
+          "precision_yuan": 1000000,
+          "source": "https://www.tpex.org.tw/data/home/dayChart.json",
+          "source_hash": "d8f305a3eb47f6513d52e6d75866bc5bc368116a6fbe6ff69a611ef03060fe90",
+          "scope": "TPEx overview foreignBSN",
+          "observed_at": "2026-12-17T03:00:09+08:00"
         }
       },
-      "revision_count": 2,
+      "revision_count": 4,
       "tse_net_yuan": 55664051,
-      "otc_net_yuan": null,
+      "otc_net_yuan": 3490000000,
       "otc_detail_net_yuan": 3237715482,
-      "difference_yuan": null,
-      "direction": null
+      "difference_yuan": -3434335949,
+      "direction": "雙買"
     }
   ]
 }

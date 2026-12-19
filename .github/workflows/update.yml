@@ -10,6 +10,8 @@ on:
       - 'overnight_views.js'
       - 'aep_views.js'
       - 'etf_secondary_views.js'
+      - 'otc_inst_views.js'
+      - 'scripts/otc_institutional_open.py'
       - 'scripts/etf_secondary_open.py'
       - 'credit_views.js'
       - 'margin_split_views.js'
@@ -67,6 +69,9 @@ jobs:
       - name: Collect licensed ETF secondary market observations (independent)
         continue-on-error: true
         run: python scripts/etf_secondary_open.py
+      - name: Collect licensed OTC institutional observations (independent)
+        continue-on-error: true
+        run: python scripts/otc_institutional_open.py
       - name: Save verified history and audit status
         run: |
           git config user.name "github-actions[bot]"

@@ -153,5 +153,116 @@
         "valuation_status": "reference_estimate"
       }
     }
+  },
+  {
+    "date": "2026-12-16",
+    "observed_at": "2026-12-22T01:59:56+08:00",
+    "markets": {
+      "TSE": {
+        "balance_yuan": 419647247000.0,
+        "previous_balance_yuan": 418046497000.0,
+        "change_yuan": 1600750000.0,
+        "sources": {
+          "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261216&selectType=ALL": "68b247f8842f0bb14d9478c329e67ae74a452cdf57f7f6e10ea5d52627255d1a",
+          "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261216&type=ALLBUT0999": "94a9e6a83ee86cc87082b86500efa652b384c27bd5648ecc4c9f76e359368bde"
+        },
+        "official_precision_yuan": 1000,
+        "financing_lots": 8496831,
+        "valued_market_yuan": 641061040490.0,
+        "missing_lots": 7287,
+        "priced_lot_coverage_pct": 99.91423861437282,
+        "priced_value_ratio_lower_bound_pct": 152.76188395678906,
+        "maintenance_pct": null,
+        "reference_prices": [],
+        "missing_prices": [
+          {
+            "code": "6108",
+            "lots": 3328
+          },
+          {
+            "code": "6141",
+            "lots": 27
+          },
+          {
+            "code": "6957",
+            "lots": 3932
+          }
+        ],
+        "valuation_status": "partial",
+        "same_day_price_recoveries": [],
+        "same_day_price_errors": {
+          "6108": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261216&stockNo=6108: no unique same-day close",
+          "6141": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261216&stockNo=6141: no unique same-day close",
+          "6957": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261216&stockNo=6957: invalid number"
+        }
+      },
+      "OTC": {
+        "balance_yuan": 127910000000.0,
+        "change_yuan": -681000000.0,
+        "previous_balance_yuan": 128591000000.0,
+        "official_precision_yuan": 1000000,
+        "official_lots_rounded": 1880820,
+        "sources": {
+          "https://www.tpex.org.tw/data/home/dayChart.json": "d8f305a3eb47f6513d52e6d75866bc5bc368116a6fbe6ff69a611ef03060fe90",
+          "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance": "ce8ae30198b240f478740fcd924d9783bb70ceb56561e4708c73ecd27fda5c5c",
+          "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes": "cf17e45ed57563dd8c19c317a370f76a59301e1fc4ab4801759694a721b9ffaf"
+        },
+        "financing_lots": 1880820,
+        "valued_market_yuan": 192126402990.0,
+        "missing_lots": 0,
+        "priced_lot_coverage_pct": 100.0,
+        "priced_value_ratio_lower_bound_pct": null,
+        "maintenance_pct": 150.2043647799234,
+        "reference_prices": [
+          {
+            "code": "2235",
+            "lots": 4,
+            "next_reference_price": 30.1
+          },
+          {
+            "code": "3095",
+            "lots": 323,
+            "next_reference_price": 21.6
+          },
+          {
+            "code": "4160",
+            "lots": 234,
+            "next_reference_price": 31.15
+          },
+          {
+            "code": "4413",
+            "lots": 553,
+            "next_reference_price": 15.5
+          },
+          {
+            "code": "4550",
+            "lots": 369,
+            "next_reference_price": 23.4
+          },
+          {
+            "code": "6222",
+            "lots": 19,
+            "next_reference_price": 19.0
+          },
+          {
+            "code": "6692",
+            "lots": 309,
+            "next_reference_price": 19.0
+          },
+          {
+            "code": "7757",
+            "lots": 8,
+            "next_reference_price": 76.8
+          },
+          {
+            "code": "8917",
+            "lots": 4,
+            "next_reference_price": 51.0
+          }
+        ],
+        "missing_prices": [],
+        "valuation_status": "reference_estimate"
+      }
+    }
   }
 ]

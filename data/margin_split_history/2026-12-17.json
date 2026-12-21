@@ -332,5 +332,149 @@
         "valuation_error": "OTC margin lots not available for date"
       }
     }
+  },
+  {
+    "date": "2026-12-17",
+    "observed_at": "2026-12-22T02:00:08+08:00",
+    "markets": {
+      "TSE": {
+        "balance_yuan": 424526530000.0,
+        "previous_balance_yuan": 419647247000.0,
+        "change_yuan": 4879283000.0,
+        "sources": {
+          "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261217&selectType=ALL": "33bb86759057eb81fbad98a9d1a337605c264fb4b1d47ed428d4c3da47d944b7",
+          "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261217&type=ALLBUT0999": "df7ce473923d03418e163fde41a4e09cfb4695076666addb4fb9746c401bbacf"
+        },
+        "official_precision_yuan": 1000,
+        "financing_lots": 8531870,
+        "valued_market_yuan": 681749888360.0,
+        "missing_lots": 4116,
+        "priced_lot_coverage_pct": 99.95175735213968,
+        "priced_value_ratio_lower_bound_pct": 160.59064397223892,
+        "maintenance_pct": null,
+        "reference_prices": [],
+        "missing_prices": [
+          {
+            "code": "00656R",
+            "lots": 249
+          },
+          {
+            "code": "1521",
+            "lots": 470
+          },
+          {
+            "code": "4581",
+            "lots": 20
+          },
+          {
+            "code": "6108",
+            "lots": 3328
+          },
+          {
+            "code": "6141",
+            "lots": 27
+          },
+          {
+            "code": "8488",
+            "lots": 22
+          }
+        ],
+        "valuation_status": "partial",
+        "same_day_price_recoveries": [],
+        "same_day_price_errors": {
+          "00656R": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=00656R: invalid number",
+          "1521": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=1521: invalid number",
+          "4581": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=4581: invalid number",
+          "6108": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=6108: no unique same-day close",
+          "6141": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=6141: no unique same-day close",
+          "8488": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=8488: invalid number"
+        }
+      },
+      "OTC": {
+        "balance_yuan": 129188000000.0,
+        "change_yuan": 1278000000.0,
+        "previous_balance_yuan": 127910000000.0,
+        "official_precision_yuan": 1000000,
+        "official_lots_rounded": 1889090,
+        "sources": {
+          "https://www.tpex.org.tw/data/home/dayChart.json": "9a562f9d3406525eeb9945c03dad286e7b695230aa1d8167c64050ad5e54b7d3"
+        },
+        "maintenance_pct": null,
+        "valuation_status": "partial",
+        "valuation_error": "OTC margin lots not available for date"
+      }
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "observed_at": "2026-12-22T02:00:08+08:00",
+    "markets": {
+      "TSE": {
+        "balance_yuan": 424526530000.0,
+        "previous_balance_yuan": 419647247000.0,
+        "change_yuan": 4879283000.0,
+        "sources": {
+          "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261217&selectType=ALL": "33bb86759057eb81fbad98a9d1a337605c264fb4b1d47ed428d4c3da47d944b7",
+          "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261217&type=ALLBUT0999": "df7ce473923d03418e163fde41a4e09cfb4695076666addb4fb9746c401bbacf"
+        },
+        "official_precision_yuan": 1000,
+        "financing_lots": 8531870,
+        "valued_market_yuan": 681749888360.0,
+        "missing_lots": 4116,
+        "priced_lot_coverage_pct": 99.95175735213968,
+        "priced_value_ratio_lower_bound_pct": 160.59064397223892,
+        "maintenance_pct": null,
+        "reference_prices": [],
+        "missing_prices": [
+          {
+            "code": "00656R",
+            "lots": 249
+          },
+          {
+            "code": "1521",
+            "lots": 470
+          },
+          {
+            "code": "4581",
+            "lots": 20
+          },
+          {
+            "code": "6108",
+            "lots": 3328
+          },
+          {
+            "code": "6141",
+            "lots": 27
+          },
+          {
+            "code": "8488",
+            "lots": 22
+          }
+        ],
+        "valuation_status": "partial",
+        "same_day_price_recoveries": [],
+        "same_day_price_errors": {
+          "00656R": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=00656R: invalid number",
+          "1521": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=1521: invalid number",
+          "4581": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=4581: invalid number",
+          "6108": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=6108: no unique same-day close",
+          "6141": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=6141: no unique same-day close",
+          "8488": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261217&stockNo=8488: invalid number"
+        }
+      },
+      "OTC": {
+        "balance_yuan": 129188000000.0,
+        "change_yuan": 1278000000.0,
+        "previous_balance_yuan": 127910000000.0,
+        "official_precision_yuan": 1000000,
+        "official_lots_rounded": 1889090,
+        "sources": {
+          "https://www.tpex.org.tw/data/home/dayChart.json": "29e57250115a19f81f91ed9938ea3eed4785c86d6bab21c0580a3822eb1c2209"
+        },
+        "maintenance_pct": null,
+        "valuation_status": "partial",
+        "valuation_error": "OTC margin lots not available for date"
+      }
+    }
   }
 ]

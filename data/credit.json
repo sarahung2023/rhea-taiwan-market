@@ -1,32 +1,12 @@
 {
   "version": "TWSE-credit-all-v1",
-  "checked_at": "2026-12-21T10:02:07+08:00",
-  "market_date": "2026-12-18",
-  "latest_date": "2026-12-18",
+  "checked_at": "2026-12-22T01:58:54+08:00",
+  "market_date": "2026-12-21",
+  "latest_date": "2026-12-21",
   "state": "ok",
   "errors": [],
-  "history_count": 22,
+  "history_count": 23,
   "rows": [
-    {
-      "date": "2026-12-14",
-      "observed_at": "2026-12-15T13:19:28+08:00",
-      "source": "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261214",
-      "revision_count": 1,
-      "crdAmt": 46856971250,
-      "keepRate": 161.67,
-      "belowAccNum": 346,
-      "callAccNum": 172,
-      "callAmt": 142120000,
-      "exeAccNum": 15,
-      "exeAmt": 6425100,
-      "marginAccNum": 46320,
-      "marginAccRate": 0.16,
-      "previous_date": "2026-12-11",
-      "marginAccChangePct": -14.55451023796348,
-      "belowAccChangePct": 43.56846473029046,
-      "callAccChangePct": 16.216216216216207,
-      "threshold_pct": 120
-    },
     {
       "date": "2026-12-15",
       "observed_at": "2026-12-16T00:01:37+08:00",
@@ -105,6 +85,26 @@
       "marginAccChangePct": 12.922164958184656,
       "belowAccChangePct": -15.671641791044777,
       "callAccChangePct": 133.33333333333334,
+      "threshold_pct": 120
+    },
+    {
+      "date": "2026-12-21",
+      "observed_at": "2026-12-22T01:58:55+08:00",
+      "source": "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261221",
+      "revision_count": 1,
+      "crdAmt": 66514776940,
+      "keepRate": 174.29,
+      "belowAccNum": 102,
+      "callAccNum": 4,
+      "callAmt": 1892000,
+      "exeAccNum": 11,
+      "exeAmt": 3722600,
+      "marginAccNum": 51171,
+      "marginAccRate": 0.18,
+      "previous_date": "2026-12-18",
+      "marginAccChangePct": -14.452654808078103,
+      "belowAccChangePct": -9.734513274336287,
+      "callAccChangePct": -71.42857142857143,
       "threshold_pct": 120
     }
   ]

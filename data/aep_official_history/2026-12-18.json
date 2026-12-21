@@ -159,5 +159,58 @@
     "aep1": null,
     "research_only": true,
     "source_hash": "8f85559b08b4de4991cb3e3bc6a4869c2d233e2310a46f79acc14d7543791f17"
+  },
+  {
+    "date": "2026-12-18",
+    "observed_at": "2026-12-21T09:10:47+08:00",
+    "source": "https://mis.twse.com.tw/stock/data/all_etf.txt",
+    "state": "partial",
+    "n": 1,
+    "expected": 25,
+    "plus": 0,
+    "minus": 0,
+    "flat": 1,
+    "flow_100m": null,
+    "partial_flow_100m": 0.0,
+    "missing": {
+      "00400A": "missing or duplicate code",
+      "00403A": "stale data date",
+      "00404A": "stale data date",
+      "00405A": "stale data date",
+      "00406A": "stale data date",
+      "00407A": "stale data date",
+      "00408A": "stale data date",
+      "00410A": "missing or duplicate code",
+      "00413A": "stale data date",
+      "00415A": "missing or duplicate code",
+      "00416A": "stale data date",
+      "00418A": "stale data date",
+      "00980A": "stale data date",
+      "00981A": "stale data date",
+      "00982A": "missing or duplicate code",
+      "00984A": "stale data date",
+      "00985A": "stale data date",
+      "00987A": "stale data date",
+      "00991A": "stale data date",
+      "00992A": "missing or duplicate code",
+      "00993A": "stale data date",
+      "00994A": "stale data date",
+      "00995A": "stale data date",
+      "00999A": "stale data date"
+    },
+    "details": {
+      "00401A": {
+        "units": 389895000,
+        "unit_delta": 0,
+        "prior_nav": 10.96,
+        "estimate": 0.0,
+        "source_time": "15:40:45"
+      }
+    },
+    "redeem_100m": 0.0,
+    "subscribe_100m": 0.0,
+    "aep1": null,
+    "research_only": true,
+    "source_hash": "3efe86baff4c52e00444a084dd5916e6c1d4a582b33a8371dd4746927521d48e"
   }
 ]

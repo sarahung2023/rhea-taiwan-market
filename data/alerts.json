@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-12-22T11:58:30+08:00",
+  "as_of_fetch": "2026-12-22T23:56:54+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -37,8 +37,127 @@
     },
     "TPEx_notice": {
       "source": "https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information",
-      "count_parsed": 43,
+      "count_parsed": 38,
       "rows": [
+        {
+          "code": "3259",
+          "name": "鑫創",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "3491",
+          "name": "昇達科",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "3529",
+          "name": "力旺",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "3558",
+          "name": "神準",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "4198",
+          "name": "欣大健康",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "4534",
+          "name": "慶騰",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "4561",
+          "name": "健椿",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "5212",
+          "name": "凌網",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "5490",
+          "name": "同亨",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6163",
+          "name": "華電網",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6241",
+          "name": "鑫永洋",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "6697",
+          "name": "東捷資訊",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "7767",
+          "name": "仁大資訊",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "7819",
+          "name": "精誠金融",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "8050",
+          "name": "廣積",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "8234",
+          "name": "新漢",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
+        {
+          "code": "8272",
+          "name": "全景軟體",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "notice"
+        },
         {
           "code": "1815",
           "name": "富喬",
@@ -185,168 +304,28 @@
           "raw_date": "1151221",
           "market": "TPEx",
           "type": "notice"
-        },
-        {
-          "code": "3081",
-          "name": "聯亞",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3105",
-          "name": "穩懋",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3147",
-          "name": "大綜",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3259",
-          "name": "鑫創",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3441",
-          "name": "聯一光",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3491",
-          "name": "昇達科",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "3594",
-          "name": "磐儀",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "4198",
-          "name": "欣大健康",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "5212",
-          "name": "凌網",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6199",
-          "name": "天品",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6231",
-          "name": "系微",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6241",
-          "name": "鑫永洋",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6590",
-          "name": "普鴻",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6690",
-          "name": "安碁資訊",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "6874",
-          "name": "倍力",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "7714",
-          "name": "創泓科技",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "7717",
-          "name": "萊德光電-KY",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "7767",
-          "name": "仁大資訊",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "8088",
-          "name": "品安",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "8272",
-          "name": "全景軟體",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "8358",
-          "name": "金居",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
-        },
-        {
-          "code": "8932",
-          "name": "智通*",
-          "raw_date": "1151218",
-          "market": "TPEx",
-          "type": "notice"
         }
       ],
       "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
     },
     "TPEx_disposal": {
       "source": "https://www.tpex.org.tw/openapi/v1/tpex_disposal_information",
-      "count_parsed": 12,
+      "count_parsed": 10,
       "rows": [
+        {
+          "code": "4198",
+          "name": "欣大健康",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6241",
+          "name": "鑫永洋",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "disposal"
+        },
         {
           "code": "6590",
           "name": "普鴻",
@@ -400,34 +379,6 @@
           "code": "6274",
           "name": "台燿",
           "raw_date": "1151215",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "1799",
-          "name": "易威",
-          "raw_date": "1151214",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "4174",
-          "name": "浩鼎",
-          "raw_date": "1151214",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "6590",
-          "name": "普鴻",
-          "raw_date": "1151214",
-          "market": "TPEx",
-          "type": "disposal"
-        },
-        {
-          "code": "6865",
-          "name": "偉康科技",
-          "raw_date": "1151214",
           "market": "TPEx",
           "type": "disposal"
         }

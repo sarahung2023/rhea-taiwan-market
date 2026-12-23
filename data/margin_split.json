@@ -1,11 +1,10 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-12-22T23:59:45+08:00",
+  "checked_at": "2026-12-23T10:13:42+08:00",
   "market_date": "2026-12-22",
   "latest_date": "2026-12-22",
   "state": "partial",
   "errors": [
-    "OTC quotes: The read operation timed out",
     "2026-12-16 TSE: unpriced lots",
     "2026-12-16 OTC: OTC margin lots not available for date",
     "2026-12-17 TSE: unpriced lots",
@@ -15,7 +14,7 @@
     "2026-12-21 TSE: unpriced lots",
     "2026-12-21 OTC: OTC margin lots not available for date",
     "2026-12-22 TSE: unpriced lots",
-    "2026-12-22 OTC: OTC quotes not available for date"
+    "2026-12-22 OTC: unpriced lots"
   ],
   "history_count": 24,
   "rows": [
@@ -343,8 +342,8 @@
     },
     {
       "date": "2026-12-22",
-      "observed_at": "2026-12-22T23:59:45+08:00",
-      "revision_count": 3,
+      "observed_at": "2026-12-23T10:12:39+08:00",
+      "revision_count": 4,
       "markets": {
         "TSE": {
           "balance_yuan": 424333126000.0,
@@ -418,11 +417,155 @@
           "official_precision_yuan": 1000000,
           "official_lots_rounded": 1915590,
           "sources": {
-            "https://www.tpex.org.tw/data/home/dayChart.json": "3be6c54d51f7ecfb2587f9a95aabf2479299e24babfda4e2a61865715d84beaa"
+            "https://www.tpex.org.tw/data/home/dayChart.json": "3be6c54d51f7ecfb2587f9a95aabf2479299e24babfda4e2a61865715d84beaa",
+            "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance": "0eafed27a2b2c9ff60726503c0539084e062496e84a5566454a61765d8e36e00",
+            "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes": "cc91797521c240f23d763e0ea67c43c739a0e6228e37f234920ae5527ec5a835"
           },
+          "financing_lots": 1915593,
+          "valued_market_yuan": 207176310680.0,
+          "missing_lots": 1258,
+          "priced_lot_coverage_pct": 99.9343284298909,
+          "priced_value_ratio_lower_bound_pct": 156.6432108574021,
           "maintenance_pct": null,
+          "reference_prices": [
+            {
+              "code": "00982B",
+              "lots": 51,
+              "next_reference_price": 9.45
+            },
+            {
+              "code": "1813",
+              "lots": 9,
+              "next_reference_price": 9.81
+            },
+            {
+              "code": "2235",
+              "lots": 4,
+              "next_reference_price": 30.8
+            },
+            {
+              "code": "3095",
+              "lots": 324,
+              "next_reference_price": 22.2
+            },
+            {
+              "code": "3666",
+              "lots": 2544,
+              "next_reference_price": 22.5
+            },
+            {
+              "code": "4175",
+              "lots": 17,
+              "next_reference_price": 48.5
+            },
+            {
+              "code": "4406",
+              "lots": 328,
+              "next_reference_price": 9.14
+            },
+            {
+              "code": "4413",
+              "lots": 554,
+              "next_reference_price": 15.5
+            },
+            {
+              "code": "4530",
+              "lots": 47,
+              "next_reference_price": 22.15
+            },
+            {
+              "code": "4535",
+              "lots": 204,
+              "next_reference_price": 23.5
+            },
+            {
+              "code": "4550",
+              "lots": 369,
+              "next_reference_price": 23.45
+            },
+            {
+              "code": "4728",
+              "lots": 1418,
+              "next_reference_price": 392.0
+            },
+            {
+              "code": "5487",
+              "lots": 1777,
+              "next_reference_price": 28.95
+            },
+            {
+              "code": "5520",
+              "lots": 1,
+              "next_reference_price": 80.0
+            },
+            {
+              "code": "5704",
+              "lots": 35,
+              "next_reference_price": 20.9
+            },
+            {
+              "code": "6212",
+              "lots": 7,
+              "next_reference_price": 35.9
+            },
+            {
+              "code": "6542",
+              "lots": 198,
+              "next_reference_price": 23.95
+            },
+            {
+              "code": "6730",
+              "lots": 1,
+              "next_reference_price": 31.4
+            },
+            {
+              "code": "6961",
+              "lots": 2,
+              "next_reference_price": 39.35
+            },
+            {
+              "code": "6971",
+              "lots": 76,
+              "next_reference_price": 20.9
+            },
+            {
+              "code": "7718",
+              "lots": 46,
+              "next_reference_price": 44.7
+            },
+            {
+              "code": "7842",
+              "lots": 10,
+              "next_reference_price": 83.5
+            },
+            {
+              "code": "8284",
+              "lots": 6,
+              "next_reference_price": 64.0
+            },
+            {
+              "code": "8423",
+              "lots": 445,
+              "next_reference_price": 17.2
+            },
+            {
+              "code": "8917",
+              "lots": 4,
+              "next_reference_price": 52.4
+            },
+            {
+              "code": "9960",
+              "lots": 1604,
+              "next_reference_price": 37.6
+            }
+          ],
+          "missing_prices": [
+            {
+              "code": "6870",
+              "lots": 1258
+            }
+          ],
           "valuation_status": "partial",
-          "valuation_error": "OTC quotes not available for date",
           "maintenance_change_pp": null,
           "balance_change_pct": 0.5748874558948778
         }

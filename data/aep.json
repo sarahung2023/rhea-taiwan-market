@@ -1,7 +1,7 @@
 {
   "version": "AEP-B25-v0.1-20261125",
   "state": "ok",
-  "checked_at": "2026-12-23T10:13:44+08:00",
+  "checked_at": "2026-12-23T11:26:09+08:00",
   "source": "https://github.com/nctuwanglin/active-etf",
   "cohort": [
     "00400A",
@@ -351,7 +351,7 @@
     "aep1": null,
     "research_only": true,
     "source_hash": "e2d1b050f3f0d21586719e0fdbee448da2ba3df954fd00683b64a45da97c0b1f",
-    "checked_at": "2026-12-23T10:13:43+08:00",
+    "checked_at": "2026-12-23T11:26:09+08:00",
     "latest_attempt_n": 0,
     "latest_attempt_state": "partial",
     "date_audit": {
@@ -381,7 +381,7 @@
   },
   "descriptive": {
     "date": "2026-12-22",
-    "observed_at": "2026-12-23T10:13:44+08:00",
+    "observed_at": "2026-12-23T11:26:09+08:00",
     "n": 24,
     "expected": 25,
     "state": "partial",
@@ -846,7 +846,7 @@
     "version": "AEP-STOCK-v2",
     "date": "2026-12-22",
     "previous_date": "2026-12-21",
-    "observed_at": "2026-12-23T10:13:44+08:00",
+    "observed_at": "2026-12-23T11:26:09+08:00",
     "n": 24,
     "expected": 25,
     "state": "partial",
@@ -854,8 +854,7 @@
       "00400A"
     ],
     "price_sources": {
-      "official": 207,
-      "upstream_same_day": 1
+      "official": 208
     },
     "research_only": true,
     "stocks": [
@@ -1296,8 +1295,8 @@
       },
       {
         "code": "1727",
-        "name": "臺灣中華化學工業",
-        "industry": "未分類",
+        "name": "中華化",
+        "industry": "化學",
         "shares": 1930000,
         "increase_shares": 0,
         "decrease_shares": 0,
@@ -1311,7 +1310,7 @@
         ],
         "up_etfs": [],
         "down_etfs": [],
-        "price_source": "upstream_same_day",
+        "price_source": "official",
         "close": 60.1,
         "net_shares": 0,
         "market_value_100m": 1.15993,
@@ -7573,7 +7572,7 @@
       },
       {
         "industry": "化學",
-        "stocks": 3,
+        "stocks": 4,
         "changed_stocks": 0,
         "unpriced_changes": 0,
         "increase_100m": 0.0,
@@ -7627,15 +7626,6 @@
       },
       {
         "industry": "文化創意",
-        "stocks": 1,
-        "changed_stocks": 0,
-        "unpriced_changes": 0,
-        "increase_100m": 0.0,
-        "decrease_100m": 0.0,
-        "net_100m": 0.0
-      },
-      {
-        "industry": "未分類",
         "stocks": 1,
         "changed_stocks": 0,
         "unpriced_changes": 0,

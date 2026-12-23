@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-12-22T23:56:54+08:00",
+  "as_of_fetch": "2026-12-23T11:23:49+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -9,7 +9,7 @@
     },
     "TWSE_disposal": {
       "source": "https://openapi.twse.com.tw/v1/announcement/punish",
-      "count_parsed": 3,
+      "count_parsed": 2,
       "rows": [
         {
           "code": "1795",
@@ -22,13 +22,6 @@
           "code": "6614",
           "name": "資拓宏宇",
           "raw_date": "1151218",
-          "market": "TWSE",
-          "type": "disposal"
-        },
-        {
-          "code": "8046",
-          "name": "南電",
-          "raw_date": "1151215",
           "market": "TWSE",
           "type": "disposal"
         }

@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-12-23T23:51:00+08:00",
+  "as_of_fetch": "2026-12-24T11:26:08+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -338,6 +338,6 @@
     }
   },
   "errors": {
-    "TPEx_disposal": "official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_disposal_information: HTTP Error 525: <none>"
+    "TPEx_disposal": "official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_disposal_information: The read operation timed out"
   }
 }

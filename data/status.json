@@ -1,7 +1,13 @@
 {
-  "ok": false,
-  "state": "error",
-  "at": "2026-12-24T10:29:26+08:00",
-  "error": "official feed unavailable: https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O: The read operation timed out",
-  "message": "不更新輪動排行榜，保留上次通過檢查的資料。"
+  "ok": true,
+  "state": "stale",
+  "at": "2026-12-24T11:26:38+08:00",
+  "date": "2026-12-23",
+  "messages": [
+    "TWSE/TPEx同日報價、公司名冊及覆蓋率驗證通過",
+    "API仍停留於2026-12-23，網頁顯示實際資料日"
+  ],
+  "alert_errors": [
+    "TPEx_disposal"
+  ]
 }

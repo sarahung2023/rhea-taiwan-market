@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-12-24T23:45:30+08:00",
+  "as_of_fetch": "2026-12-25T10:26:53+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -9,15 +9,8 @@
     },
     "TWSE_disposal": {
       "source": "https://openapi.twse.com.tw/v1/announcement/punish",
-      "count_parsed": 2,
+      "count_parsed": 1,
       "rows": [
-        {
-          "code": "1795",
-          "name": "美時",
-          "raw_date": "1151217",
-          "market": "TWSE",
-          "type": "disposal"
-        },
         {
           "code": "6614",
           "name": "資拓宏宇",

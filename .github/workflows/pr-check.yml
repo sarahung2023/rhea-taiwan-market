@@ -15,7 +15,7 @@ jobs:
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: AEP bubble UI checks
-        run: node --check aep_views.js && node --check etf_secondary_views.js && node --test tests/test_aep_bubbles.js
+        run: node --check otc_inst_views.js && node --check aep_views.js && node --check etf_secondary_views.js && node --test tests/test_aep_bubbles.js
       - name: Verify static historical publication
         run: |
           python scripts/publish.py
@@ -43,4 +43,16 @@ jobs:
           assert any(r['nav_n']>0 for r in x['daily']), 'NAV endpoint failed'
           assert any(r['quote_n']>0 for r in x['daily']), 'quote endpoint failed'
           assert any(r['n']>0 for r in x['weekly']), 'holder endpoint failed'
+          PY
+
+      - name: OTC licensed CSV live validation (isolated)
+        if: github.head_ref == 'feat/otc-institutional-open-261208'
+        run: |
+          python scripts/otc_institutional_open.py
+          python - <<'PY'
+          import json
+          x=json.load(open('data/otc_institutional.json'))
+          assert x['eligible_for_weather'] is False
+          assert x['listed']=='LICENSE_HOLD'
+          assert x['windows'].get('1',{}).get('all',{}).get('matched',0)>=500, x['errors']
           PY

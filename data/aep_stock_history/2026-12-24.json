@@ -2,19 +2,21 @@
   "version": "AEP-STOCK-v2",
   "date": "2026-12-24",
   "previous_date": "2026-12-23",
-  "observed_at": "2026-12-28T10:56:24+08:00",
+  "observed_at": "2026-12-29T15:13:27+08:00",
   "n": 21,
-  "expected": 25,
+  "expected": 27,
   "state": "partial",
   "missing": [
     "00400A",
     "00401A",
     "00404A",
-    "00405A"
+    "00405A",
+    "00419A",
+    "00996A"
   ],
   "price_sources": {
     "official": 199,
-    "upstream_same_day": 1
+    "missing": 1
   },
   "research_only": true,
   "stocks": [
@@ -4729,13 +4731,13 @@
         "00416A"
       ],
       "down_etfs": [],
-      "price_source": "upstream_same_day",
-      "close": 281.0,
+      "price_source": null,
+      "close": null,
       "net_shares": 121000,
-      "market_value_100m": 0.843,
-      "increase_100m": 0.34001,
-      "decrease_100m": 0.0,
-      "net_100m": 0.34001
+      "market_value_100m": null,
+      "increase_100m": null,
+      "decrease_100m": null,
+      "net_100m": null
     },
     {
       "code": "6239",
@@ -6317,10 +6319,10 @@
       "industry": "未分類",
       "stocks": 1,
       "changed_stocks": 1,
-      "unpriced_changes": 0,
-      "increase_100m": 0.34001,
-      "decrease_100m": 0.0,
-      "net_100m": 0.34001
+      "unpriced_changes": 1,
+      "increase_100m": null,
+      "decrease_100m": null,
+      "net_100m": null
     },
     {
       "industry": "水泥",
@@ -6502,5 +6504,35 @@
       "decrease_100m": 0.0,
       "net_100m": 0.3157
     }
+  ],
+  "scope": "official_dynamic",
+  "roster": [
+    "00400A",
+    "00401A",
+    "00403A",
+    "00404A",
+    "00405A",
+    "00406A",
+    "00407A",
+    "00408A",
+    "00410A",
+    "00413A",
+    "00415A",
+    "00416A",
+    "00418A",
+    "00419A",
+    "00980A",
+    "00981A",
+    "00982A",
+    "00984A",
+    "00985A",
+    "00987A",
+    "00991A",
+    "00992A",
+    "00993A",
+    "00994A",
+    "00995A",
+    "00996A",
+    "00999A"
   ]
 }

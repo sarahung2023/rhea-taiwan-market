@@ -2,16 +2,18 @@
   "version": "AEP-STOCK-v2",
   "date": "2026-12-23",
   "previous_date": "2026-12-22",
-  "observed_at": "2026-12-24T11:29:44+08:00",
+  "observed_at": "2026-12-29T15:13:27+08:00",
   "n": 24,
-  "expected": 25,
+  "expected": 27,
   "state": "partial",
   "missing": [
-    "00400A"
+    "00400A",
+    "00419A",
+    "00996A"
   ],
   "price_sources": {
     "official": 209,
-    "upstream_same_day": 1
+    "missing": 1
   },
   "research_only": true,
   "stocks": [
@@ -4824,13 +4826,13 @@
       ],
       "up_etfs": [],
       "down_etfs": [],
-      "price_source": "upstream_same_day",
-      "close": 295.0,
+      "price_source": null,
+      "close": null,
       "net_shares": 0,
-      "market_value_100m": 1.36585,
-      "increase_100m": 0.0,
-      "decrease_100m": 0.0,
-      "net_100m": 0.0
+      "market_value_100m": null,
+      "increase_100m": null,
+      "decrease_100m": null,
+      "net_100m": null
     },
     {
       "code": "6139",
@@ -7008,5 +7010,35 @@
       "decrease_100m": 0.0,
       "net_100m": 0.0
     }
+  ],
+  "scope": "official_dynamic",
+  "roster": [
+    "00400A",
+    "00401A",
+    "00403A",
+    "00404A",
+    "00405A",
+    "00406A",
+    "00407A",
+    "00408A",
+    "00410A",
+    "00413A",
+    "00415A",
+    "00416A",
+    "00418A",
+    "00419A",
+    "00980A",
+    "00981A",
+    "00982A",
+    "00984A",
+    "00985A",
+    "00987A",
+    "00991A",
+    "00992A",
+    "00993A",
+    "00994A",
+    "00995A",
+    "00996A",
+    "00999A"
   ]
 }

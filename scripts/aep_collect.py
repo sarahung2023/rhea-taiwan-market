@@ -789,7 +789,7 @@ def stock_window(days, records, period, cohort=COHORT):
     return result
 
 
-def revision_review(day, data_dir=None, *, ref="main", load=None, archive=None, receipts=None):
+def revision_review(day, data_dir=None, *, ref="main", load=None, archive=None, receipts=None, official=()):
     """Private, read-only description of one pair. Never pass to append_version/run."""
     from itertools import product
     from http.client import HTTPException
@@ -841,6 +841,11 @@ def revision_review(day, data_dir=None, *, ref="main", load=None, archive=None, 
     if cal.get('schema_version')!=1 or live.get('schema_version')!=3:
         raise ValueError('來源格式改變')
     dynamic=source_cohort(live)
+    if official and live.get('updated')!=day:
+        errors['active.json']='來源批次日期不符，暫停異動判定'
+    if official:
+        # A restored public feed may include names excluded from the research series.
+        dynamic=tuple(sorted(set(dynamic)|{c for c in official if isinstance(live['etfs'].get(c),dict)}))
     prev=adjacent(day,-1,cal)
     nxt=adjacent(day,1,cal)
     candidates={prev:[],day:[]}
@@ -863,7 +868,7 @@ def revision_review(day, data_dir=None, *, ref="main", load=None, archive=None, 
         missing={}
         ordered={d:sorted(rows,key=lambda row:sources[row[0]].get('revision',-1),reverse=True)
                  for d,rows in candidates.items()}
-        for code in sorted(set(COHORT)|set(dynamic)):
+        for code in sorted(set(COHORT)|set(dynamic)|set(official)):
             missing[code]='缺少可配對快照'
             for (b,after),(a,before) in product(ordered[day],ordered[prev]):
                 try:
@@ -890,7 +895,10 @@ def revision_review(day, data_dir=None, *, ref="main", load=None, archive=None, 
                     'missing':{c:missing[c] for c in codes if c in missing},
                     'estimate_twd':sum(r['estimate'] for r in rows.values()) if rows else None,
                     'partial_flow_100m':round(sum(r['estimate'] for r in rows.values())/1e8,6) if rows else None}
-        return {'fixed':scope(COHORT),'dynamic':scope(dynamic)}
+        result={'fixed':scope(COHORT),'dynamic':scope(dynamic)}
+        if official:
+            result['official']=scope(official)
+        return result
 
     for d in candidates:
         collect(d,'data/history/'+d+'.json',0)

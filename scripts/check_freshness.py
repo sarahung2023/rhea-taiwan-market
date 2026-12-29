@@ -94,4 +94,19 @@ def recover(data=ROOT):
             for k,v in after.items():f.write('- '+k+': '+('complete' if v['complete'] else ', '.join(v['missing']))+'\n')
     return result
 
-if __name__=='__main__':recover()
+def directory_check(result):
+    # Public Actions sees only operational health. Companion events stay off-site.
+    if not result.get('calendar_verified'):
+        return False
+    try:
+        from etf_roster import directory
+        book=directory(result['calendar_target'])
+        return book['verified']
+    except Exception:
+        return False
+
+
+if __name__=='__main__':
+    result=recover()
+    if os.environ.get('GITHUB_ACTIONS')=='true' and not directory_check(result):
+        print('::warning::ETF directory verification incomplete. Run the companion check.')

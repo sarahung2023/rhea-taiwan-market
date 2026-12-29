@@ -1,6 +1,6 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-12-29T03:14:13+08:00",
+  "checked_at": "2026-12-29T12:16:26+08:00",
   "market_date": "2026-12-28",
   "latest_date": "2026-12-28",
   "state": "partial",
@@ -19,15 +19,15 @@
   "rows": [
     {
       "date": "2026-12-21",
-      "observed_at": "2026-12-29T03:13:09+08:00",
-      "revision_count": 10,
+      "observed_at": "2026-12-29T12:15:56+08:00",
+      "revision_count": 11,
       "markets": {
         "TSE": {
           "balance_yuan": 424005710000.0,
           "previous_balance_yuan": 421972224000.0,
           "change_yuan": 2033486000.0,
           "sources": {
-            "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261221&selectType=ALL": "375f5459c5c203ac2415f68ade8c9f8b3737e233036905a91d9fa444f1a3643d",
+            "https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261221&selectType=ALL": "375f5459c5c203ac2415f68ade8c9f8b3737e233036905a91d9fa444f1a3643d",
             "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261221&type=ALLBUT0999": "c46f82b090375beb302d9b1e813b86debe95221a3f9955e367aa709fe920f7aa"
           },
           "official_precision_yuan": 1000,
@@ -255,8 +255,8 @@
     },
     {
       "date": "2026-12-24",
-      "observed_at": "2026-12-29T03:13:32+08:00",
-      "revision_count": 10,
+      "observed_at": "2026-12-29T12:16:24+08:00",
+      "revision_count": 12,
       "markets": {
         "TSE": {
           "balance_yuan": 420395390000.0,
@@ -322,7 +322,7 @@
             "3557": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=3557: invalid number",
             "7760": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=7760: invalid number",
             "8443": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=8443: invalid number",
-            "8482": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=8482: invalid number",
+            "8482": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=8482: <urlopen error [Errno -2] Name or service not known>",
             "9926": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=9926: invalid number"
           },
           "maintenance_change_pp": null,

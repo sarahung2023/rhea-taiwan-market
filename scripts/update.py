@@ -393,6 +393,24 @@ def daily():
             collect_aep(DATA)
     except Exception as exc:
         print('AEP optional collector error: '+str(exc)[:200], file=sys.stderr)
+    # Public descriptive official ETF universe, separate from locked B25 history.
+    try:
+        import premarket as pm
+        import check_freshness as fresh
+        base=json.loads((DATA/'aep.json').read_text(encoding='utf-8'))
+        day=base.get('market_date') or base.get('date')
+        if not day:
+            raise ValueError('missing AEP market date')
+        book=fresh.daily_directory(day,DATA,None)
+        intel=pm.intelligence(day,DATA,book)
+        base['official_observation']={
+            'date':day,'observed_at':intel['observed_at'],
+            'verified':intel['scope_verified'],'scope':intel['scopes']['official'],
+            'roster':book['roster'],'pairs':intel['official_pairs'],
+            'forward_eligible':False}
+        save_json(DATA/'aep.json',base)
+    except Exception as exc:
+        print('Official ETF observation unavailable: '+str(exc)[:200],file=sys.stderr)
     # Independent official credit feed; never block or overwrite other verified data.
     try:
         from credit_collect import run as collect_credit

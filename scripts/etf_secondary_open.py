@@ -41,11 +41,11 @@ def records(raw):
         return x
     if s.lstrip().startswith('<'):raise ValueError('HTML instead of data')
     return list(csv.DictReader(io.StringIO(s)))
-def parse_nav(rows):
+def parse_nav(rows,cohort=COHORT):
     out={}
     for r in rows:
         code=field(r,'受益憑證代號','StockCode','StockID','StockNo','CertificateCode','CertificateNo','證券代號','ETFCode','BenefitCertificateCode')
-        if code not in COHORT:continue
+        if code not in cohort:continue
         currency=field(r,'幣別','Currency','CurrencyCode','Ccy')
         if currency.upper() not in ('TWD','NTD','新臺幣','新台幣','台幣','臺幣'):raise ValueError('unexpected ETF currency')
         d=day(field(r,'日期','Date','NavDate','資料日期'))
@@ -56,11 +56,11 @@ def parse_nav(rows):
         out[key]={'nav':v}
     if not out:raise ValueError('no B25 NAV')
     return out
-def parse_quotes(rows):
+def parse_quotes(rows,cohort=COHORT):
     out={}
     for r in rows:
         code=field(r,'證券代號','Code','StockCode')
-        if code not in COHORT:continue
+        if code not in cohort:continue
         d=day(field(r,'日期','Date','資料日期'))
         price=number(field(r,'收盤價','ClosingPrice','Close'))
         if price<=0:raise ValueError('nonpositive close')
@@ -69,11 +69,11 @@ def parse_quotes(rows):
         out[key]={'close':price,'volume_units':number(field(r,'成交股數','TradeVolume'),True),'value_ntd':number(field(r,'成交金額','TradeValue'),True)}
     if not out:raise ValueError('no B25 quotes')
     return out
-def parse_holders(rows):
+def parse_holders(rows,cohort=COHORT):
     groups={}
     for r in rows:
         code=field(r,'證券代號','StockCode','Code')
-        if code not in COHORT:continue
+        if code not in cohort:continue
         d=day(field(r,'資料日期','Date'))
         tier=number(field(r,'持股分級','Tier'),True)
         if not 1<=tier<=17:raise ValueError('tier')
@@ -90,7 +90,7 @@ def parse_holders(rows):
     if not out:raise ValueError('no valid B25 holder distributions')
     return out
 PARSERS={'nav':parse_nav,'quotes':parse_quotes,'holders':parse_holders}
-def get_source(name):
+def get_source(name,cohort=COHORT):
     meta=SOURCES[name];errors=[]
     for url in (meta['url'],meta.get('backup')):
         if not url:continue
@@ -99,11 +99,14 @@ def get_source(name):
             with urllib.request.urlopen(req,timeout=18) as res:raw=res.read(20_000_001)
             if len(raw)>20_000_000:raise ValueError('payload limit')
             rr=records(raw)
-            vals=PARSERS[name](rr)
+            vals=PARSERS[name](rr,cohort)
             return vals,{'state':'ok','url':url,'observed_at':stamp(),'hash':hashlib.sha256(raw).hexdigest(),'dates':sorted({d for d,c in vals}),'n':len(vals),'errors':errors}
         except Exception as exc:errors.append(url+': '+str(exc)[:450])
     return {},{'state':'error','observed_at':stamp(),'errors':errors}
-def assemble(previous,results,target,observed_at):
+def assemble(previous,results,target,observed_at,roster=None):
+    cohort=tuple(sorted(roster)) if roster is not None else COHORT
+    def members(d):
+        return tuple(c for c in cohort if roster is None or roster[c]['listed']<=d)
     # Each feed is independent; only exact as-of dates are joined. No substitute dates.
     archive={k:dict(previous.get('archive',{}).get(k,{})) for k in SOURCES}
     status={}
@@ -120,22 +123,29 @@ def assemble(previous,results,target,observed_at):
     for d in sorted(set(archive['nav'])|set(archive['quotes']),reverse=True):
         nav=archive['nav'].get(d,{});quotes=archive['quotes'].get(d,{})
         rows=[]
-        for c in COHORT:
+        for c in members(d):
             n=nav.get(c);q=quotes.get(c)
             rows.append({'code':c,'nav':n,'quote':q,'premium_pct':round((q['close']/n['nav']-1)*100,4) if n and q else None})
-        daily.append({'date':d,'nav_n':len(nav),'quote_n':len(quotes),'paired_n':sum(r['premium_pct'] is not None for r in rows),'rows':rows})
+        daily.append({'date':d,'expected':len(members(d)),'nav_n':sum(c in nav for c in members(d)),'quote_n':sum(c in quotes for c in members(d)),'paired_n':sum(r['premium_pct'] is not None for r in rows),'rows':rows})
     weekly=[]
     for d in sorted(archive['holders'],reverse=True):
         h=archive['holders'][d]
-        weekly.append({'date':d,'n':len(h),'rows':[{'code':c,**h[c]} for c in COHORT if c in h]})
-    return {'version':VERSION,'market_date':target,'checked_at':observed_at,'cohort':list(COHORT),'expected':len(COHORT),'sources':SOURCES,'license':LICENSE,'status':status,'institutional':{'state':'LICENSE_HOLD','reason':'上市逐檔T86公開再發布及自動採集授權未取得；不採集、不存入、不以其他市場替代。','official':'https://www.twse.com.tw/zh/trading/foreign/t86.html'},'daily':daily,'weekly':weekly,'archive':archive,'research_only':True,'eligible_for_weather':False}
+        weekly.append({'date':d,'expected':len(members(d)),'n':sum(c in h for c in members(d)),'rows':[{'code':c,**h[c]} for c in members(d) if c in h]})
+    return {'version':VERSION,'market_date':target,'checked_at':observed_at,'cohort':list(cohort),'expected':len(cohort),'roster':roster or {},'scope':'official_dynamic' if roster is not None else 'legacy_fixed','sources':SOURCES,'license':LICENSE,'status':status,'institutional':{'state':'LICENSE_HOLD','reason':'上市逐檔T86公開再發布及自動採集授權未取得；不採集、不存入、不以其他市場替代。','official':'https://www.twse.com.tw/zh/trading/foreign/t86.html'},'daily':daily,'weekly':weekly,'archive':archive,'research_only':True,'eligible_for_weather':False}
 def run(data):
     data=Path(data);target=latest_market(data)
     path=data/'etf_secondary_open.json'
     previous=read(path,{}) or {}
+    from etf_roster import directory
+    book=directory(target,prior={'roster':previous.get('roster',{})})
+    if not book['verified'] or book.get('pending') or not book['roster']:
+        previous.update(checked_at=stamp(),roster_status='unverified')
+        save(path,previous)
+        return previous
+    roster=book['roster']
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results=dict(zip(SOURCES,pool.map(get_source,SOURCES)))
-    obj=assemble(previous,results,target,stamp());save(path,obj)
+        results=dict(zip(SOURCES,pool.map(lambda name:get_source(name,tuple(roster)),SOURCES)))
+    obj=assemble(previous,results,target,stamp(),roster);obj['roster_status']='verified';save(path,obj)
     print('ETF OPEN',json.dumps({'target':target,'status':obj['status'],'daily':[{k:v for k,v in x.items() if k!='rows'} for x in obj['daily'][:3]],'weekly':[{k:v for k,v in x.items() if k!='rows'} for x in obj['weekly'][:2]]},ensure_ascii=False))
     return obj
 if __name__=='__main__':run(Path(__file__).resolve().parents[1]/'data')

@@ -1,93 +1,83 @@
 {
   "version": "freshness-v1",
-  "checked_at": "2026-12-29T15:43:20+08:00",
-  "market_date": "2026-12-28",
+  "checked_at": "2026-12-30T00:38:52+08:00",
+  "market_date": "2026-12-29",
   "calendar_target": "2026-12-29",
   "calendar_verified": true,
-  "date_match": false,
+  "date_match": true,
   "retried": [
-    "credit",
-    "margin_split",
-    "foreign"
+    "aep"
   ],
   "before": {
     "aep": {
-      "date": null,
-      "source_market_date": "2026-12-28",
+      "date": "2026-12-29",
+      "source_market_date": "2026-12-29",
       "complete": false,
       "missing": [
-        "same-day data unavailable"
+        "B25 PCF incomplete",
+        "stock coverage",
+        "3d stock window",
+        "5d stock window"
       ],
       "state": "ok"
     },
     "credit": {
-      "date": null,
-      "source_market_date": "2026-12-28",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
+      "date": "2026-12-29",
+      "source_market_date": "2026-12-29",
+      "complete": true,
+      "missing": [],
       "state": "ok"
     },
     "margin_split": {
-      "date": null,
-      "source_market_date": "2026-12-28",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
+      "date": "2026-12-29",
+      "source_market_date": "2026-12-29",
+      "complete": true,
+      "missing": [],
       "state": "partial"
     },
     "foreign": {
       "date": "2026-12-29",
-      "source_market_date": "2026-12-28",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
-      "state": "partial"
+      "source_market_date": "2026-12-29",
+      "complete": true,
+      "missing": [],
+      "state": "ok"
     }
   },
   "feeds": {
     "aep": {
-      "date": null,
-      "source_market_date": "2026-12-28",
+      "date": "2026-12-29",
+      "source_market_date": "2026-12-29",
       "complete": false,
       "missing": [
-        "same-day data unavailable"
+        "B25 PCF incomplete",
+        "stock coverage",
+        "3d stock window",
+        "5d stock window"
       ],
       "state": "ok"
     },
     "credit": {
-      "date": null,
+      "date": "2026-12-29",
       "source_market_date": "2026-12-29",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
-      "state": "error"
+      "complete": true,
+      "missing": [],
+      "state": "ok"
     },
     "margin_split": {
-      "date": null,
+      "date": "2026-12-29",
       "source_market_date": "2026-12-29",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
+      "complete": true,
+      "missing": [],
       "state": "partial"
     },
     "foreign": {
       "date": "2026-12-29",
       "source_market_date": "2026-12-29",
-      "complete": false,
-      "missing": [
-        "OTC overview"
-      ],
-      "state": "partial"
+      "complete": true,
+      "missing": [],
+      "state": "ok"
     }
   },
-  "notes": [
-    "market date differs from calendar target; AEP still requires verified quotes"
-  ],
+  "notes": [],
   "complete": false
 }

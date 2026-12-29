@@ -1,7 +1,14 @@
 {
-  "ok": false,
-  "state": "error",
-  "at": "2026-12-29T15:40:44+08:00",
-  "error": "TPEx primary and backup both failed; TPEx_daily: official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes: The read operation timed out | TPEx_daily_backup: official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes: HTTP Error 525: <none>",
-  "message": "不更新輪動排行榜，保留上次通過檢查的資料。"
+  "ok": true,
+  "state": "stale",
+  "at": "2026-12-30T00:38:02+08:00",
+  "date": "2026-12-29",
+  "messages": [
+    "TWSE/TPEx同日報價、公司名冊及覆蓋率驗證通過",
+    "上市主要端點日期延遲；使用證交所指定日期收盤行情並通過完整驗證",
+    "API仍停留於2026-12-29，網頁顯示實際資料日"
+  ],
+  "alert_errors": [
+    "TPEx_notice"
+  ]
 }

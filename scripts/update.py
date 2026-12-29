@@ -407,7 +407,7 @@ def daily():
             'date':day,'observed_at':intel['observed_at'],
             'verified':intel['scope_verified'],'scope':intel['scopes']['official'],
             'roster':book['roster'],'pairs':intel['official_pairs'],
-            'forward_eligible':False}
+            'research_eligible':False}
         save_json(DATA/'aep.json',base)
     except Exception as exc:
         print('Official ETF observation unavailable: '+str(exc)[:200],file=sys.stderr)

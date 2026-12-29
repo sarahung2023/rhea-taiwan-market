@@ -245,3 +245,15 @@
  });
  load();setInterval(load,120000);
 })();
+
+/* Official descriptive universe, independent of B25 research. */
+(()=>{'use strict';
+const panel=document.getElementById('aepPanel')||document.getElementById('aepBubbles')?.closest('section');if(!panel)return;
+const box=document.createElement('div');box.className='notice';box.style.margin='12px 0';panel.prepend(box);
+const heading=document.createElement('h3');heading.textContent='官方台股型主動ETF｜全市場每日觀察';box.append(heading);
+const status=document.createElement('p');status.textContent='等待官方觀察資料';box.append(status);
+const detail=document.createElement('p');box.append(detail);
+const note=document.createElement('p');note.className='footnote';note.textContent='獨立描述性估值，非實際成交資金流；不回填固定B25研究及鎖定紀錄。';box.append(note);
+async function refresh(){try{const res=await fetch('./data/aep.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('feed');const x=await res.json(),o=x.official_observation,s=o?.scope;if(!s){status.textContent='官方全市場觀察尚未取得';detail.textContent='';return;}const n=Object.keys(o.roster||{}).length;const fmt=v=>Number.isFinite(v)?v.toFixed(2):'待核';status.textContent='資料日 '+o.date+'｜'+(o.verified?'官方名單已核':'名單或來源待核')+'｜掛牌 '+n+' 檔｜有效 '+(s.n??'待核')+' 檔｜'+(s.state==='complete'?'完整':'部分資料')+'｜估計淨額 '+fmt(s.partial_flow_100m)+' 億';detail.textContent='增加 '+(s.plus??'—')+'／減少 '+(s.minus??'—')+'／不變 '+(s.flat??'—')+'｜缺漏 '+(Object.keys(s.missing||{}).join('、')||'無')+'｜取得 '+(o.observed_at||'—');}catch(e){status.textContent='官方觀察讀取失敗';detail.textContent='';}}
+refresh();setInterval(refresh,120000);
+})();

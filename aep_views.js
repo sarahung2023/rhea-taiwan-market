@@ -51,6 +51,7 @@
   const el=$('aepOfficial');
   if(!el)return;
   const r=dataset?.official_flow;
+  el.hidden=true;return;
   if(!r){el.textContent='MIS快報｜日期口徑待核，暫停用於當日申贖判讀。';return;}
   const audit=r.date_audit,counts=audit?.counts;
   el.innerHTML='<strong>證交所MIS｜報送日期 '+esc(r.date)+'｜'+esc(r.n||0)+'/'+esc(r.expected)+'檔｜日期口徑待核（HOLD）</strong><br>'+
@@ -62,6 +63,7 @@
   const el=$('aepHoldingsExtra');
   if(!el)return;
   const s=dataset?.descriptive;
+  el.hidden=true;return;
   if(!s){el.textContent='持股減碼排行：等待首次更新。';return;}
   const funds=(s.funds||[]).filter(x=>x.flow_100m<0).slice(0,5);
   const unknown=(s.funds||[]).reduce((n,x)=>n+(x.unpriced_changes||0),0);
@@ -125,7 +127,7 @@
  }
  function chooseStockDate(index,period,requested){
   if(requested)return index.some(x=>x.date===requested)?requested:null;
-  return index.filter(x=>x.scope==='official_dynamic'&&x.complete?.[String(period)]===true).map(x=>x.date).sort().at(-1)||null;
+  return index.filter(x=>x.scope==='official_dynamic'&&(period===1?x.n>0:x.complete?.[String(period)]===true)).map(x=>x.date).sort().at(-1)||null;
  }
  async function fetchStockDay(day){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day||''))return null;
@@ -141,21 +143,21 @@
   const day=chooseStockDate(stockIndex,period,requested);
   stockLoaded=false;stockSelected=null;stockLatest=null;
   paintStockMonitor();
-  $('aepBubbleTitle').textContent=requested?'歷史選定':'最新完整';
+  $('aepBubbleTitle').textContent=requested?'歷史選定':'最新有效（部分資料明示）';
   const latest=dataset?.market_date;
   // Each fetch is isolated; a failed latest fetch cannot erase the selected historical record.
   const [a,b]=await Promise.allSettled([day?fetchStockDay(day):Promise.resolve(null),latest&&stockIndex.some(x=>x.date===latest)?(day===latest?Promise.resolve(null):fetchStockDay(latest)):Promise.resolve(null)]);
   if(seq!==stockSequence)return;
   const selectedDay=a.status==='fulfilled'?a.value:null;
   const latestDay=day===latest?selectedDay:b.status==='fulfilled'?b.value:null;
-  const candidate=period===1?selectedDay?.daily:selectedDay?.windows?.[String(period)];
-  stockSelected=candidate?.date===day?candidate:null;
+  const candidate=period===1?(selectedDay?.daily||(!requested&&dataset?.stock_monitor?.scope==='official_dynamic'?dataset.stock_monitor:null)):selectedDay?.windows?.[String(period)];
+  stockSelected=candidate?.date===(day||(!requested&&period===1?latest:null))?candidate:null;
   // Latest daily monitor is already public; only use it for its exact date.
   stockLatest=latestDay?.daily||(dataset?.stock_monitor?.date===latest?dataset.stock_monitor:null);
   stockLoaded=true;
   paintStockMonitor();
   if(a.status==='rejected')$('aepBubbleNote').textContent='WAIT DATA｜選定歷史資料讀取失敗，不使用其他日期替代';
-  else if(!day)$('aepBubbleNote').textContent='WAIT DATA｜沒有符合完整性要求的'+(period===1?'單日':period+'日')+'歷史';
+  else if(!day&&!stockSelected)$('aepBubbleNote').textContent='WAIT DATA｜沒有符合完整性要求的'+(period===1?'單日':period+'日')+'歷史';
  }
  function paintStockMonitor(){
   if(!$('aepStockPanel'))return;
@@ -200,6 +202,7 @@
   const el=$('aepScope');
   if(!el)return;
   const s=dataset?.current_scope;
+  el.hidden=true;return;
   if(!s){el.textContent='當期來源母體：等待首次自動取得；固定25檔歷史不受影響。';return;}
   const a=(s.added_vs_fixed||[]).join('、')||'無',b=(s.absent_vs_fixed||[]).join('、')||'無';
   const changed=a!=='無'||b!=='無';

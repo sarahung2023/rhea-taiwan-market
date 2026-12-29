@@ -86,7 +86,7 @@
   const missing=stocks.filter(r=>!Number.isFinite(r.net_100m)||r.missing_price_days>0).length;
   const partial=s.state!=='complete'||s.n!==s.expected;
   const stale=(!historical&&s.date!==dataset?.market_date)||!!s.error;
-  const scope=s.date+'｜'+(period===1?'單日':'近'+period+'交易日')+'｜固定母體 '+s.n+'/'+s.expected+' 檔';
+  const scope=s.date+'｜'+(period===1?'單日':'近'+period+'交易日')+'｜'+(s.scope==='official_dynamic'?'官方動態母體':'歷史對照母體')+' '+s.n+'/'+s.expected+' 檔';
   note.textContent=scope+(partial?'｜部分配對，非完整母體':'｜完整配對')+(stale?'｜保留舊日／來源異常，非最新完整資料':'')+
    '｜取得 '+(s.observed_at||'—')+'｜有估值的非零異動 '+candidates.length+' 檔；展示前 '+items.length+' 檔｜無有效估值 '+missing+' 檔不入圖';
   if(!items.length){el.textContent='沒有可展示的非零淨增減估值。';return;}
@@ -125,7 +125,7 @@
  }
  function chooseStockDate(index,period,requested){
   if(requested)return index.some(x=>x.date===requested)?requested:null;
-  return index.filter(x=>x.complete?.[String(period)]===true).map(x=>x.date).sort().at(-1)||null;
+  return index.filter(x=>x.scope==='official_dynamic'&&x.complete?.[String(period)]===true).map(x=>x.date).sort().at(-1)||null;
  }
  async function fetchStockDay(day){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day||''))return null;
@@ -184,7 +184,7 @@
   const persistence=r=>num(period===1?Number(r.net_shares>0):r.up_days)+' / '+num(period===1?Number(r.net_shares<0):r.down_days);
   $('aepStockWindowNote').textContent=period===1?'單日變化｜期末持股':(s?.valid_days||0)+'/'+period+' 個完整交易日｜'+(s?.dates||[]).join('、')+(ready?'｜累計':'｜資料不足，不混入其他日期');
   $('aepStockStatus').textContent=!ready?'WAIT DATA':s.error?'來源失敗 · 保留舊日':complete?'完整配對':'部分配對 · WAIT DATA';
-  $('aepStockClock').textContent=!s?.date?'等待同日配對資料':s.date+'｜期初 '+(s.previous_date||'—')+'｜固定母體 '+s.n+'/'+s.expected+' 檔｜'+(period===1?'股數':'股票日數')+'估值覆蓋：官方 '+(s.price_sources?.official||0)+'／同日上游 '+(s.price_sources?.upstream_same_day||0)+'／缺價 '+(s.price_sources?.missing||0)+'｜取得 '+(s.observed_at||'—')+'｜缺ETF '+(s.missing||[]).join('、')+(s.latest_attempt_n!=null?'｜本次有效 '+s.latest_attempt_n+'，保留較完整版本':'')+(s.error?'｜'+s.error:'');
+  $('aepStockClock').textContent=!s?.date?'等待同日配對資料':s.date+'｜期初 '+(s.previous_date||'—')+'｜'+(s.scope==='official_dynamic'?'官方動態母體':'歷史對照母體')+' '+s.n+'/'+s.expected+' 檔｜'+(period===1?'股數':'股票日數')+'估值覆蓋：官方 '+(s.price_sources?.official||0)+'／同日上游 '+(s.price_sources?.upstream_same_day||0)+'／缺價 '+(s.price_sources?.missing||0)+'｜取得 '+(s.observed_at||'—')+'｜缺ETF '+(s.missing||[]).join('、')+(s.latest_attempt_n!=null?'｜本次有效 '+s.latest_attempt_n+'，保留較完整版本':'')+(s.error?'｜'+s.error:'');
   const common=stocks.filter(r=>r.hold_etfs?.length).sort((a,b)=>b.hold_etfs.length-a.hold_etfs.length||(b.market_value_100m??-1)-(a.market_value_100m??-1)||a.code.localeCompare(b.code));
   table('aepCommonRows',common.slice(0,15).map(r=>[name(r),esc(r.industry),num(r.hold_etfs.length),transition(r),num(r.shares),fmt(r.market_value_100m),num(r.up_etfs.length)+' / '+num(r.down_etfs.length)]),7);
   for(const [id,field,etfs] of [['aepUpRows','increase_100m','up_etfs'],['aepDownRows','decrease_100m','down_etfs']]){
@@ -254,7 +254,7 @@ const box=document.createElement('div');box.className='notice';box.style.margin=
 const heading=document.createElement('h3');heading.textContent='主E主要情報｜官方動態全市場';box.append(heading);
 const status=document.createElement('p');status.textContent='等待官方觀察資料';box.append(status);
 const detail=document.createElement('p');box.append(detail);
-const note=document.createElement('p');note.className='footnote';note.textContent='盤前氣象優先採用本區；新掛牌立即列名，須有兩日有效配對才計算增減。下方B25及持股歷史為舊口徑對照，不代表全市場。';box.append(note);
+const note=document.createElement('p');note.className='footnote';note.textContent='盤前氣象優先採用本區；新掛牌立即列名，須有兩日有效配對才計算增減。B25為舊口徑對照；持股圖表依各日標示母體。';box.append(note);
 async function refresh(){try{const res=await fetch('./data/aep.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('feed');const x=await res.json(),o=x.official_observation,s=o?.scope;if(!s){status.textContent='官方全市場觀察尚未取得';detail.textContent='';return;}const n=s.expected??Object.keys(o.roster||{}).length;const fmt=v=>Number.isFinite(v)?v.toFixed(2):'待核';status.textContent='資料日 '+o.date+'｜'+(o.verified?'官方名單已核':'名單或來源待核')+'｜掛牌 '+n+' 檔｜有效 '+(s.n??'待核')+' 檔｜'+(s.state==='complete'?'完整':'部分資料')+'｜估計淨額 '+fmt(s.partial_flow_100m??s.flow_100m)+' 億';detail.textContent='官方名單 '+Object.keys(o.roster||{}).join('、')+'｜增加 '+(s.plus??'—')+'／減少 '+(s.minus??'—')+'／不變 '+(s.flat??'—')+'｜缺漏 '+(Object.keys(s.missing||{}).join('、')||'無')+'｜取得 '+(o.observed_at||'—');}catch(e){status.textContent='官方觀察讀取失敗';detail.textContent='';}}
 refresh();setInterval(refresh,120000);
 })();

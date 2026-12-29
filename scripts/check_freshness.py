@@ -40,7 +40,7 @@ def inspect(data,day):
         elif k=='aep':
             if r.get('state')!='complete' or r.get('n')!=25 or r.get('flow_100m') is None:missing.append('B25 PCF incomplete')
             s=x.get('stock_monitor',{})
-            if s.get('date')!=day or s.get('state')!='complete' or s.get('n')!=25 or s.get('price_sources',{}).get('missing',0):missing.append('stock coverage')
+            if s.get('date')!=day or s.get('state')!='complete' or s.get('scope')!='official_dynamic' or s.get('n')!=s.get('expected') or s.get('price_sources',{}).get('missing',0):missing.append('stock coverage')
             for period in ('3','5'):
                 w=x.get('stock_windows',{}).get(period,{})
                 if w.get('date')!=day or w.get('state')!='complete' or w.get('valid_days')!=int(period) or w.get('price_sources',{}).get('missing',0):missing.append(period+'d stock window')

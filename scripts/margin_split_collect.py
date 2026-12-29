@@ -68,6 +68,11 @@ def valuation(bal,quotes,amount):
                 continue
         total+=q*1000*p
     missing_lots=sum(m['lots'] for m in missing)
+    if shares==missing_lots:
+        return {'financing_lots':int(shares),'valued_market_yuan':None,'missing_lots':missing_lots,
+                'priced_lot_coverage_pct':0 if shares else None,'priced_value_ratio_lower_bound_pct':None,
+                'maintenance_pct':None,'reference_prices':refs,'missing_prices':missing,
+                'valuation_status':'missing'}
     return {'financing_lots':int(shares),'valued_market_yuan':float(total),
             'missing_lots':missing_lots,
             'priced_lot_coverage_pct':float((shares-missing_lots)/shares*100) if shares else None,
@@ -93,7 +98,7 @@ def same_day_stock_close(obj,day,code):
     if p<=0:raise ValueError('no positive same-day close')
     return p
 
-def tse(day):
+def tse(day,budget=None):
     y=day.replace('-','')
     mu=TW+'marginTrading/MI_MARGN?response=json&date='+y+'&selectType=ALL'
     qu=TW+'afterTrading/MI_INDEX?response=json&date='+y+'&type=ALLBUT0999'
@@ -120,23 +125,25 @@ def tse(day):
         # An exact-date individual official quote can recover a missing aggregate row.
         # A suspended or zero-trade security stays missing; never use a different date.
         recovered=[];fallback_errors={}
-        if 0<len(v['missing_prices'])<=10:
-            for item in v['missing_prices']:
-                code=item['code']
-                if not re.fullmatch(r'[0-9A-Z]{4,6}',code):continue
-                u=TW+'afterTrading/STOCK_DAY?response=json&date='+y+'&stockNo='+code
-                try:
-                    px,h,src=verified(u,get,lambda x:same_day_stock_close(x,day,code))
-                    prices[code]=(px,None)
-                    recovered.append({'code':code,'lots':item['lots'],'close':float(px),'date':day,'source':src})
-                    result['sources'][src]=h
-                except Exception as e:fallback_errors[code]=str(e)[:160]
-            v=valuation(bal,prices,amount)
+        if budget is None:
+            budget=iter(range(10))
+        for item in sorted(v['missing_prices'],key=lambda r:(-r['lots'],r['code'])):
+            code=item['code']
+            if not re.fullmatch(r'[0-9A-Z]{4,6}',code):continue
+            if next(budget,None) is None:break
+            u=TW+'afterTrading/STOCK_DAY?response=json&date='+y+'&stockNo='+code
+            try:
+                px,h,src=verified(u,get,lambda x:same_day_stock_close(x,day,code))
+                prices[code]=(px,None)
+                recovered.append({'code':code,'lots':item['lots'],'close':float(px),'date':day,'source':src})
+                result['sources'][src]=h
+            except Exception as e:fallback_errors[code]=str(e)[:160]
+        v=valuation(bal,prices,amount)
         if v['financing_lots']!=lots:raise ValueError('listed lot total mismatch')
         result.update(v);result['sources'][qu]=qh
         result['same_day_price_recoveries']=recovered
         result['same_day_price_errors']=fallback_errors
-    except Exception as e:result.update(maintenance_pct=None,valuation_status='partial',valuation_error=str(e)[:180])
+    except Exception as e:result.update(maintenance_pct=None,valuation_status='missing',valuation_error=str(e)[:180])
     return result
 
 def otc_amounts(obj):
@@ -179,7 +186,7 @@ def otc(day,amount,amount_hash,quotes,quote_hash,balances,balance_hash):
         if 'official_lots_rounded' in amount and abs(v['financing_lots']-amount['official_lots_rounded'])>5:
             raise ValueError('OTC lot aggregate mismatch')
         result.update(v);result['sources'].update({OT_BAL:balance_hash,OT_QUOTES:quote_hash})
-    except Exception as e:result.update(maintenance_pct=None,valuation_status='partial',valuation_error=str(e)[:180])
+    except Exception as e:result.update(maintenance_pct=None,valuation_status='missing',valuation_error=str(e)[:180])
     return result
 
 def history(folder,day,market,raw):
@@ -236,8 +243,9 @@ def run(data, target=None, previous=None):
     except Exception as e:q=[];qh=None;errors.append('OTC quotes: '+str(e)[:180])
     try:b,bh=get(OT_BAL)
     except Exception as e:b=[];bh=None;errors.append('OTC lots: '+str(e)[:180])
-    for day in targets:
-        for market,collect in [('TSE',lambda:tse(day)),('OTC',lambda:otc(day,amounts[day],ah,q,qh,b,bh))]:
+    budget=iter(range(10))
+    for day in reversed(targets):
+        for market,collect in [('TSE',lambda:tse(day,budget)),('OTC',lambda:otc(day,amounts[day],ah,q,qh,b,bh))]:
             try:
                 raw=collect();history(folder,day,market,raw)
                 if raw.get('maintenance_pct') is None:errors.append(day+' '+market+': '+raw.get('valuation_error','unpriced lots'))

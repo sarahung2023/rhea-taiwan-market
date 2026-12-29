@@ -45,12 +45,12 @@ def inspect(data,day):
                 w=x.get('stock_windows',{}).get(period,{})
                 if w.get('date')!=day or w.get('state')!='complete' or w.get('valid_days')!=int(period) or w.get('price_sources',{}).get('missing',0):missing.append(period+'d stock window')
         elif k=='credit':
-            if any(r.get(f) is None for f in ('keepRate','belowAccNum','callAccNum','marginAccNum')):missing.append('credit fields')
+            if any(r.get(f) is None for f in ('keepRate','belowAccNum','callAmt','exeAccNum','exeAmt','marginAccNum')):missing.append('credit fields')
         elif k=='margin_split':
             for m in ('TSE','OTC'):
                 z=r.get('markets',{}).get(m,{})
                 if z.get('balance_yuan') is None:missing.append(m+' balance')
-                if z.get('maintenance_pct') is None:missing.append(m+' maintenance')
+                if z.get('change_yuan') is None:missing.append(m+' daily change')
         elif k=='foreign':
             if r.get('tse_net_yuan') is None:missing.append('TSE')
             if r.get('otc_net_yuan') is None:missing.append('OTC overview')
@@ -94,4 +94,55 @@ def recover(data=ROOT):
             for k,v in after.items():f.write('- '+k+': '+('complete' if v['complete'] else ', '.join(v['missing']))+'\n')
     return result
 
-if __name__=='__main__':recover()
+def daily_directory(day,data,prior=None):
+    """Public health counts use existing public tracking history, never private pairs."""
+    from etf_roster import directory
+    book=directory(day,prior=prior)
+    rows=[]
+    for path in sorted((data/'aep_scope_history').glob('????-??-??.json'),reverse=True):
+        if path.stem>day:
+            continue
+        versions=read(path)
+        if (isinstance(versions,list) and versions and versions[-1].get('date')==path.stem
+                and versions[-1].get('source_batch',path.stem)==path.stem):
+            rows.append(versions[-1])
+        if len(rows)==3:
+            break
+    if rows and rows[0]['date']==day and book['verified']:
+        names=set(book['roster'])
+        tracked=set(rows[0]['cohort'])
+        old=set(rows[1]['cohort']) if len(rows)>1 else None
+        gaps=None
+        if len(rows)==3 and all(isinstance(r.get('details'),dict) for r in rows):
+            gaps=sorted(c for c in names if book['roster'][c]['listed']<=rows[-1]['date']
+                        and all(c not in r['details'] for r in rows))
+        book['public_comparison']=dict(
+            unpaired_in_three_public_observations=gaps,
+            listed_after_target=sorted(book.get('newer_listings',{})),
+            official=len(names),tracked=len(tracked),tracked_official=len(tracked & names),
+            newly_listed=sorted(c for c in names if book['roster'][c]['listed']==day),
+            previous_observation=rows[1]['date'] if old is not None else None,
+            dropped=sorted((old-tracked)&names) if old is not None else None,
+            added_or_resumed=sorted((tracked-old)&names) if old is not None else None)
+    return book
+
+
+def directory_check(result):
+    if not result.get('calendar_verified'):
+        return False
+    try:
+        book=daily_directory(result['calendar_target'],ROOT)
+        delta=book.get('public_comparison')
+        if delta:
+            # Only aggregate operational counts in public logs. A-area owns delivery.
+            print('ETF directory check', {k:len(v) if isinstance(v,list) else v
+                                          for k,v in delta.items()})
+        return book['verified'] and not book['pending'] and delta is not None
+    except Exception:
+        return False
+
+
+if __name__=='__main__':
+    result=recover()
+    if os.environ.get('GITHUB_ACTIONS')=='true' and not directory_check(result):
+        print('::warning::ETF directory verification incomplete. Run the companion check.')

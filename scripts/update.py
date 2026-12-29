@@ -379,12 +379,18 @@ def update():
         return 1
     return 0
 
-if __name__=='__main__':
+def daily():
+    import os
     result=update()
+    private=os.environ.get('RHEA_AEP_PRIVATE_DIR')
+    receipts={} if private else None
     # Independent optional public ETF feed; a feed failure cannot alter verified market rankings.
     try:
         from aep_collect import run as collect_aep
-        collect_aep(DATA)
+        if private:
+            collect_aep(DATA,receipts=receipts)
+        else:
+            collect_aep(DATA)
     except Exception as exc:
         print('AEP optional collector error: '+str(exc)[:200], file=sys.stderr)
     # Independent official credit feed; never block or overwrite other verified data.
@@ -403,4 +409,14 @@ if __name__=='__main__':
         collect_foreign(DATA)
     except Exception as exc:
         print('Foreign optional collector error: '+str(exc)[:200], file=sys.stderr)
-    sys.exit(result)
+    if private:
+        try:
+            from aep_intel import run as review
+            review(DATA,private,receipts)
+        except Exception:
+            print('Private AEP review unavailable',file=sys.stderr)
+    return result
+
+
+if __name__=='__main__':
+    sys.exit(daily())

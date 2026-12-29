@@ -1,7 +1,7 @@
 {
   "version": "ETF-SECONDARY-OPEN-v1",
   "market_date": "2026-12-28",
-  "checked_at": "2026-12-29T15:16:56+08:00",
+  "checked_at": "2026-12-29T15:28:11+08:00",
   "cohort": [
     "00400A",
     "00401A",
@@ -16,6 +16,7 @@
     "00415A",
     "00416A",
     "00418A",
+    "00419A",
     "00980A",
     "00981A",
     "00982A",
@@ -27,9 +28,148 @@
     "00993A",
     "00994A",
     "00995A",
+    "00996A",
     "00999A"
   ],
-  "expected": 25,
+  "expected": 27,
+  "roster": {
+    "00400A": {
+      "name": "主動國泰動能高息",
+      "listed": "2026-04-09",
+      "market": "TWSE"
+    },
+    "00401A": {
+      "name": "主動摩根台灣鑫收",
+      "listed": "2026-04-10",
+      "market": "TWSE"
+    },
+    "00403A": {
+      "name": "主動統一升級50",
+      "listed": "2026-05-12",
+      "market": "TWSE"
+    },
+    "00404A": {
+      "name": "主動聯博動能50",
+      "listed": "2026-06-09",
+      "market": "TWSE"
+    },
+    "00405A": {
+      "name": "主動富邦台灣龍耀",
+      "listed": "2026-06-09",
+      "market": "TWSE"
+    },
+    "00406A": {
+      "name": "主動中信台灣收益",
+      "listed": "2026-06-11",
+      "market": "TWSE"
+    },
+    "00407A": {
+      "name": "主動凱基台灣",
+      "listed": "2026-06-24",
+      "market": "TWSE"
+    },
+    "00408A": {
+      "name": "主動第一金優股息",
+      "listed": "2026-07-15",
+      "market": "TWSE"
+    },
+    "00410A": {
+      "name": "主動永豐科技趨勢",
+      "listed": "2026-08-03",
+      "market": "TWSE"
+    },
+    "00413A": {
+      "name": "主動玉山關鍵科技",
+      "listed": "2026-11-11",
+      "market": "TWSE"
+    },
+    "00415A": {
+      "name": "主動群益核心50",
+      "listed": "2026-10-20",
+      "market": "TWSE"
+    },
+    "00416A": {
+      "name": "主動台新臺灣中小",
+      "listed": "2026-11-03",
+      "market": "TWSE"
+    },
+    "00418A": {
+      "name": "主動復華台灣新星",
+      "listed": "2026-11-11",
+      "market": "TWSE"
+    },
+    "00419A": {
+      "name": "主動施羅德AI台股",
+      "listed": "2026-11-26",
+      "market": "TWSE"
+    },
+    "00980A": {
+      "name": "主動野村臺灣優選",
+      "listed": "2025-05-05",
+      "market": "TWSE"
+    },
+    "00981A": {
+      "name": "主動統一台股增長",
+      "listed": "2025-05-27",
+      "market": "TWSE"
+    },
+    "00982A": {
+      "name": "主動群益台灣強棒",
+      "listed": "2025-05-22",
+      "market": "TWSE"
+    },
+    "00984A": {
+      "name": "主動安聯台灣高息",
+      "listed": "2025-07-14",
+      "market": "TWSE"
+    },
+    "00985A": {
+      "name": "主動野村台灣50",
+      "listed": "2025-07-21",
+      "market": "TWSE"
+    },
+    "00987A": {
+      "name": "主動台新優勢成長",
+      "listed": "2025-12-30",
+      "market": "TWSE"
+    },
+    "00991A": {
+      "name": "主動復華未來50",
+      "listed": "2025-12-18",
+      "market": "TWSE"
+    },
+    "00992A": {
+      "name": "主動群益科技創新",
+      "listed": "2025-12-30",
+      "market": "TWSE"
+    },
+    "00993A": {
+      "name": "主動安聯台灣",
+      "listed": "2026-02-03",
+      "market": "TWSE"
+    },
+    "00994A": {
+      "name": "主動第一金台股優",
+      "listed": "2026-01-07",
+      "market": "TWSE"
+    },
+    "00995A": {
+      "name": "主動中信台灣卓越",
+      "listed": "2026-01-22",
+      "market": "TWSE"
+    },
+    "00996A": {
+      "name": "主動兆豐台灣豐收",
+      "listed": "2026-03-25",
+      "market": "TWSE"
+    },
+    "00999A": {
+      "name": "主動野村臺灣高息",
+      "listed": "2026-05-05",
+      "market": "TWSE"
+    }
+  },
+  "scope": "official_dynamic",
   "sources": {
     "nav": {
       "dataset": "11109",
@@ -52,32 +192,36 @@
   "license": "https://data.gov.tw/license",
   "status": {
     "nav": {
-      "state": "error",
-      "observed_at": "2026-12-29T15:16:56+08:00",
-      "errors": [
-        "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv: <urlopen error _ssl.c:1001: The handshake operation timed out>"
-      ]
+      "state": "ok",
+      "url": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+      "observed_at": "2026-12-29T15:28:11+08:00",
+      "hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c",
+      "dates": [
+        "2026-12-28"
+      ],
+      "n": 27,
+      "errors": []
     },
     "quotes": {
       "state": "ok",
       "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
-      "observed_at": "2026-12-29T15:16:40+08:00",
+      "observed_at": "2026-12-29T15:28:04+08:00",
       "hash": "13616065fa19eaca534c7281f87d150f18ee56b413983671c49b12cb3601c46e",
       "dates": [
         "2026-12-29"
       ],
-      "n": 25,
+      "n": 27,
       "errors": []
     },
     "holders": {
       "state": "ok",
       "url": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-      "observed_at": "2026-12-29T15:16:41+08:00",
+      "observed_at": "2026-12-29T15:28:06+08:00",
       "hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693",
       "dates": [
         "2026-12-24"
       ],
-      "n": 25,
+      "n": 27,
       "errors": []
     }
   },
@@ -89,7 +233,8 @@
   "daily": [
     {
       "date": "2026-12-28",
-      "nav_n": 25,
+      "expected": 27,
+      "nav_n": 27,
       "quote_n": 25,
       "paired_n": 25,
       "rows": [
@@ -98,7 +243,7 @@
           "nav": {
             "nav": 10.3,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -116,7 +261,7 @@
           "nav": {
             "nav": 10.72,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -134,7 +279,7 @@
           "nav": {
             "nav": 7.33,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -152,7 +297,7 @@
           "nav": {
             "nav": 7.36,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -170,7 +315,7 @@
           "nav": {
             "nav": 5.92,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -188,7 +333,7 @@
           "nav": {
             "nav": 5.98,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -206,7 +351,7 @@
           "nav": {
             "nav": 6.58,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -224,7 +369,7 @@
           "nav": {
             "nav": 6.79,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -242,7 +387,7 @@
           "nav": {
             "nav": 9.14,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -260,7 +405,7 @@
           "nav": {
             "nav": 8.36,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -278,7 +423,7 @@
           "nav": {
             "nav": 6.24,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -296,7 +441,7 @@
           "nav": {
             "nav": 7.03,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -314,7 +459,7 @@
           "nav": {
             "nav": 7.43,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -328,11 +473,22 @@
           "premium_pct": -0.6729
         },
         {
+          "code": "00419A",
+          "nav": {
+            "nav": 9.1,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-29T15:28:11+08:00",
+            "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
+          },
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 16.22,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -350,7 +506,7 @@
           "nav": {
             "nav": 19.44,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -368,7 +524,7 @@
           "nav": {
             "nav": 15.26,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -386,7 +542,7 @@
           "nav": {
             "nav": 11.44,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -404,7 +560,7 @@
           "nav": {
             "nav": 16.39,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -422,7 +578,7 @@
           "nav": {
             "nav": 10.45,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -440,7 +596,7 @@
           "nav": {
             "nav": 10.81,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -458,7 +614,7 @@
           "nav": {
             "nav": 11.02,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -476,7 +632,7 @@
           "nav": {
             "nav": 8.52,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -494,7 +650,7 @@
           "nav": {
             "nav": 10.86,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -512,7 +668,7 @@
           "nav": {
             "nav": 11.07,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -526,11 +682,22 @@
           "premium_pct": -0.1807
         },
         {
+          "code": "00996A",
+          "nav": {
+            "nav": 8.53,
+            "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+            "observed_at": "2026-12-29T15:28:11+08:00",
+            "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
+          },
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 7.89,
             "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-            "observed_at": "2026-12-29T14:56:55+08:00",
+            "observed_at": "2026-12-29T15:28:11+08:00",
             "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
           },
           "quote": {
@@ -547,6 +714,7 @@
     },
     {
       "date": "2026-12-24",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -786,6 +954,12 @@
           "premium_pct": 0.2692
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 16.23,
@@ -984,6 +1158,12 @@
           "premium_pct": -0.3591
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 7.9,
@@ -1005,6 +1185,7 @@
     },
     {
       "date": "2026-12-23",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -1244,6 +1425,12 @@
           "premium_pct": -0.4167
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 15.83,
@@ -1442,6 +1629,12 @@
           "premium_pct": -0.2755
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 7.74,
@@ -1463,6 +1656,7 @@
     },
     {
       "date": "2026-12-22",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -1702,6 +1896,12 @@
           "premium_pct": -0.3876
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 16.82,
@@ -1900,6 +2100,12 @@
           "premium_pct": -0.4299
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 8.08,
@@ -1921,6 +2127,7 @@
     },
     {
       "date": "2026-12-21",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -2160,6 +2367,12 @@
           "premium_pct": 0.3699
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 17.45,
@@ -2358,6 +2571,12 @@
           "premium_pct": 0.0832
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 8.31,
@@ -2379,6 +2598,7 @@
     },
     {
       "date": "2026-12-18",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -2618,6 +2838,12 @@
           "premium_pct": -0.1241
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 17.19,
@@ -2816,6 +3042,12 @@
           "premium_pct": -0.0842
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 8.16,
@@ -2837,6 +3069,7 @@
     },
     {
       "date": "2026-12-17",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -3076,6 +3309,12 @@
           "premium_pct": 0.6061
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 17.57,
@@ -3274,6 +3513,12 @@
           "premium_pct": 0.4963
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 8.25,
@@ -3295,6 +3540,7 @@
     },
     {
       "date": "2026-12-16",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -3534,6 +3780,12 @@
           "premium_pct": 0.3881
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 16.63,
@@ -3732,6 +3984,12 @@
           "premium_pct": 0.4363
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 7.9,
@@ -3753,6 +4011,7 @@
     },
     {
       "date": "2026-12-15",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -3992,6 +4251,12 @@
           "premium_pct": 0.0
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 15.94,
@@ -4190,6 +4455,12 @@
           "premium_pct": -0.1823
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 7.78,
@@ -4211,6 +4482,7 @@
     },
     {
       "date": "2026-12-14",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -4450,6 +4722,12 @@
           "premium_pct": -0.1294
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 16.46,
@@ -4648,6 +4926,12 @@
           "premium_pct": 0.0
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 8.02,
@@ -4669,6 +4953,7 @@
     },
     {
       "date": "2026-12-11",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -4908,6 +5193,12 @@
           "premium_pct": -0.6418
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 16.57,
@@ -5106,6 +5397,12 @@
           "premium_pct": -0.3543
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 8.01,
@@ -5127,6 +5424,7 @@
     },
     {
       "date": "2026-12-10",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -5366,6 +5664,12 @@
           "premium_pct": 0.0
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 17.89,
@@ -5564,6 +5868,12 @@
           "premium_pct": 0.1633
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 8.51,
@@ -5585,6 +5895,7 @@
     },
     {
       "date": "2026-12-09",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -5824,6 +6135,12 @@
           "premium_pct": 0.0
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 17.69,
@@ -6022,6 +6339,12 @@
           "premium_pct": -0.2498
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 8.39,
@@ -6043,6 +6366,7 @@
     },
     {
       "date": "2026-12-08",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -6282,6 +6606,12 @@
           "premium_pct": -0.5882
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 17.85,
@@ -6480,6 +6810,12 @@
           "premium_pct": -0.4112
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 8.45,
@@ -6501,6 +6837,7 @@
     },
     {
       "date": "2026-12-07",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -6740,6 +7077,12 @@
           "premium_pct": -0.7051
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 17.86,
@@ -6938,6 +7281,12 @@
           "premium_pct": -0.5776
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 8.38,
@@ -6959,6 +7308,7 @@
     },
     {
       "date": "2026-12-04",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -7198,6 +7548,12 @@
           "premium_pct": -0.4306
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 19.19,
@@ -7396,6 +7752,12 @@
           "premium_pct": 0.0
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 8.9,
@@ -7417,6 +7779,7 @@
     },
     {
       "date": "2026-12-03",
+      "expected": 27,
       "nav_n": 25,
       "quote_n": 25,
       "paired_n": 25,
@@ -7656,6 +8019,12 @@
           "premium_pct": 0.3102
         },
         {
+          "code": "00419A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00980A",
           "nav": {
             "nav": 19.82,
@@ -7854,6 +8223,12 @@
           "premium_pct": 0.2219
         },
         {
+          "code": "00996A",
+          "nav": null,
+          "quote": null,
+          "premium_pct": null
+        },
+        {
           "code": "00999A",
           "nav": {
             "nav": 9.16,
@@ -7877,7 +8252,8 @@
   "weekly": [
     {
       "date": "2026-12-24",
-      "n": 25,
+      "expected": 27,
+      "n": 27,
       "rows": [
         {
           "code": "00400A",
@@ -7974,7 +8350,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -8072,7 +8448,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -8170,7 +8546,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -8268,7 +8644,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -8366,7 +8742,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -8464,7 +8840,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -8562,7 +8938,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -8660,7 +9036,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -8758,7 +9134,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -8856,7 +9232,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -8954,7 +9330,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -9052,7 +9428,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -9150,7 +9526,105 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
+          "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
+        },
+        {
+          "code": "00419A",
+          "total": {
+            "people": 1621,
+            "units": 24509000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 236,
+            "units": 37163,
+            "pct": 0.15
+          },
+          "large": {
+            "people": 2,
+            "units": 9188393,
+            "pct": 37.48
+          },
+          "tiers": {
+            "1": {
+              "people": 236,
+              "units": 37163,
+              "pct": 0.15
+            },
+            "2": {
+              "people": 958,
+              "units": 2223989,
+              "pct": 9.07
+            },
+            "3": {
+              "people": 218,
+              "units": 1933495,
+              "pct": 7.88
+            },
+            "4": {
+              "people": 45,
+              "units": 589334,
+              "pct": 2.4
+            },
+            "5": {
+              "people": 49,
+              "units": 942000,
+              "pct": 3.84
+            },
+            "6": {
+              "people": 40,
+              "units": 1122468,
+              "pct": 4.57
+            },
+            "7": {
+              "people": 14,
+              "units": 517000,
+              "pct": 2.1
+            },
+            "8": {
+              "people": 24,
+              "units": 1191000,
+              "pct": 4.85
+            },
+            "9": {
+              "people": 18,
+              "units": 1533000,
+              "pct": 6.25
+            },
+            "10": {
+              "people": 8,
+              "units": 1113000,
+              "pct": 4.54
+            },
+            "11": {
+              "people": 3,
+              "units": 862000,
+              "pct": 3.51
+            },
+            "12": {
+              "people": 5,
+              "units": 2602158,
+              "pct": 10.61
+            },
+            "13": {
+              "people": 1,
+              "units": 654000,
+              "pct": 2.66
+            },
+            "14": {
+              "people": 0,
+              "units": 0,
+              "pct": 0.0
+            },
+            "15": {
+              "people": 2,
+              "units": 9188393,
+              "pct": 37.48
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -9248,7 +9722,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -9346,7 +9820,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -9444,7 +9918,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -9542,7 +10016,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -9640,7 +10114,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -9738,7 +10212,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -9836,7 +10310,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -9934,7 +10408,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -10032,7 +10506,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -10130,7 +10604,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -10228,7 +10702,105 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
+          "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
+        },
+        {
+          "code": "00996A",
+          "total": {
+            "people": 32706,
+            "units": 487399000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1928,
+            "units": 582134,
+            "pct": 0.11
+          },
+          "large": {
+            "people": 10,
+            "units": 28993112,
+            "pct": 5.94
+          },
+          "tiers": {
+            "1": {
+              "people": 1928,
+              "units": 582134,
+              "pct": 0.11
+            },
+            "2": {
+              "people": 15395,
+              "units": 40011905,
+              "pct": 8.2
+            },
+            "3": {
+              "people": 6181,
+              "units": 52403261,
+              "pct": 10.75
+            },
+            "4": {
+              "people": 2229,
+              "units": 29232244,
+              "pct": 5.99
+            },
+            "5": {
+              "people": 2102,
+              "units": 39885276,
+              "pct": 8.18
+            },
+            "6": {
+              "people": 1811,
+              "units": 47792250,
+              "pct": 9.8
+            },
+            "7": {
+              "people": 884,
+              "units": 32439316,
+              "pct": 6.65
+            },
+            "8": {
+              "people": 678,
+              "units": 32298557,
+              "pct": 6.62
+            },
+            "9": {
+              "people": 965,
+              "units": 72368622,
+              "pct": 14.84
+            },
+            "10": {
+              "people": 367,
+              "units": 51952487,
+              "pct": 10.65
+            },
+            "11": {
+              "people": 112,
+              "units": 31543836,
+              "pct": 6.47
+            },
+            "12": {
+              "people": 27,
+              "units": 13888000,
+              "pct": 2.84
+            },
+            "13": {
+              "people": 8,
+              "units": 5567000,
+              "pct": 1.14
+            },
+            "14": {
+              "people": 9,
+              "units": 8441000,
+              "pct": 1.73
+            },
+            "15": {
+              "people": 10,
+              "units": 28993112,
+              "pct": 5.94
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         {
@@ -10326,13 +10898,14 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         }
       ]
     },
     {
       "date": "2026-12-18",
+      "expected": 27,
       "n": 25,
       "rows": [
         {
@@ -12789,6 +13362,7 @@
     },
     {
       "date": "2026-12-11",
+      "expected": 27,
       "n": 25,
       "rows": [
         {
@@ -15245,6 +15819,7 @@
     },
     {
       "date": "2026-12-04",
+      "expected": 27,
       "n": 25,
       "rows": [
         {
@@ -17701,6 +18276,7 @@
     },
     {
       "date": "2026-11-27",
+      "expected": 27,
       "n": 25,
       "rows": [
         {
@@ -22594,151 +23170,163 @@
         "00994A": {
           "nav": 10.86,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00408A": {
           "nav": 6.79,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00413A": {
           "nav": 8.36,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00981A": {
           "nav": 19.44,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00403A": {
           "nav": 7.33,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00405A": {
           "nav": 5.92,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00401A": {
           "nav": 10.72,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00982A": {
           "nav": 15.26,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00992A": {
           "nav": 11.02,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00415A": {
           "nav": 6.24,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00404A": {
           "nav": 7.36,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00991A": {
           "nav": 10.81,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00418A": {
           "nav": 7.43,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00410A": {
           "nav": 9.14,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00995A": {
           "nav": 11.07,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00406A": {
           "nav": 5.98,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00980A": {
           "nav": 16.22,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00985A": {
           "nav": 16.39,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00999A": {
           "nav": 7.89,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00984A": {
           "nav": 11.44,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00993A": {
           "nav": 8.52,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00400A": {
           "nav": 10.3,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00407A": {
           "nav": 6.58,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00987A": {
           "nav": 10.45,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         },
         "00416A": {
           "nav": 7.03,
           "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
-          "observed_at": "2026-12-29T14:56:55+08:00",
+          "observed_at": "2026-12-29T15:28:11+08:00",
+          "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
+        },
+        "00996A": {
+          "nav": 8.53,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-29T15:28:11+08:00",
+          "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
+        },
+        "00419A": {
+          "nav": 9.1,
+          "source": "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv",
+          "observed_at": "2026-12-29T15:28:11+08:00",
           "source_hash": "4011aa210425ef45edf55cd39d8a93e3939b643832f45aa498695033ee47ff0c"
         }
       }
@@ -35983,7 +36571,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00401A": {
@@ -36080,7 +36668,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00403A": {
@@ -36177,7 +36765,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00404A": {
@@ -36274,7 +36862,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00405A": {
@@ -36371,7 +36959,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00406A": {
@@ -36468,7 +37056,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00407A": {
@@ -36565,7 +37153,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00408A": {
@@ -36662,7 +37250,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00410A": {
@@ -36759,7 +37347,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00413A": {
@@ -36856,7 +37444,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00415A": {
@@ -36953,7 +37541,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00416A": {
@@ -37050,7 +37638,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00418A": {
@@ -37147,7 +37735,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00980A": {
@@ -37244,7 +37832,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00981A": {
@@ -37341,7 +37929,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00982A": {
@@ -37438,7 +38026,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00984A": {
@@ -37535,7 +38123,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00985A": {
@@ -37632,7 +38220,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00987A": {
@@ -37729,7 +38317,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00991A": {
@@ -37826,7 +38414,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00992A": {
@@ -37923,7 +38511,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00993A": {
@@ -38020,7 +38608,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00994A": {
@@ -38117,7 +38705,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00995A": {
@@ -38214,7 +38802,7 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         },
         "00999A": {
@@ -38311,12 +38899,207 @@
             }
           },
           "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
-          "observed_at": "2026-12-29T15:16:41+08:00",
+          "observed_at": "2026-12-29T15:28:06+08:00",
+          "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
+        },
+        "00419A": {
+          "total": {
+            "people": 1621,
+            "units": 24509000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 236,
+            "units": 37163,
+            "pct": 0.15
+          },
+          "large": {
+            "people": 2,
+            "units": 9188393,
+            "pct": 37.48
+          },
+          "tiers": {
+            "1": {
+              "people": 236,
+              "units": 37163,
+              "pct": 0.15
+            },
+            "2": {
+              "people": 958,
+              "units": 2223989,
+              "pct": 9.07
+            },
+            "3": {
+              "people": 218,
+              "units": 1933495,
+              "pct": 7.88
+            },
+            "4": {
+              "people": 45,
+              "units": 589334,
+              "pct": 2.4
+            },
+            "5": {
+              "people": 49,
+              "units": 942000,
+              "pct": 3.84
+            },
+            "6": {
+              "people": 40,
+              "units": 1122468,
+              "pct": 4.57
+            },
+            "7": {
+              "people": 14,
+              "units": 517000,
+              "pct": 2.1
+            },
+            "8": {
+              "people": 24,
+              "units": 1191000,
+              "pct": 4.85
+            },
+            "9": {
+              "people": 18,
+              "units": 1533000,
+              "pct": 6.25
+            },
+            "10": {
+              "people": 8,
+              "units": 1113000,
+              "pct": 4.54
+            },
+            "11": {
+              "people": 3,
+              "units": 862000,
+              "pct": 3.51
+            },
+            "12": {
+              "people": 5,
+              "units": 2602158,
+              "pct": 10.61
+            },
+            "13": {
+              "people": 1,
+              "units": 654000,
+              "pct": 2.66
+            },
+            "14": {
+              "people": 0,
+              "units": 0,
+              "pct": 0.0
+            },
+            "15": {
+              "people": 2,
+              "units": 9188393,
+              "pct": 37.48
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-29T15:28:06+08:00",
+          "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
+        },
+        "00996A": {
+          "total": {
+            "people": 32706,
+            "units": 487399000,
+            "pct": 100.0
+          },
+          "small": {
+            "people": 1928,
+            "units": 582134,
+            "pct": 0.11
+          },
+          "large": {
+            "people": 10,
+            "units": 28993112,
+            "pct": 5.94
+          },
+          "tiers": {
+            "1": {
+              "people": 1928,
+              "units": 582134,
+              "pct": 0.11
+            },
+            "2": {
+              "people": 15395,
+              "units": 40011905,
+              "pct": 8.2
+            },
+            "3": {
+              "people": 6181,
+              "units": 52403261,
+              "pct": 10.75
+            },
+            "4": {
+              "people": 2229,
+              "units": 29232244,
+              "pct": 5.99
+            },
+            "5": {
+              "people": 2102,
+              "units": 39885276,
+              "pct": 8.18
+            },
+            "6": {
+              "people": 1811,
+              "units": 47792250,
+              "pct": 9.8
+            },
+            "7": {
+              "people": 884,
+              "units": 32439316,
+              "pct": 6.65
+            },
+            "8": {
+              "people": 678,
+              "units": 32298557,
+              "pct": 6.62
+            },
+            "9": {
+              "people": 965,
+              "units": 72368622,
+              "pct": 14.84
+            },
+            "10": {
+              "people": 367,
+              "units": 51952487,
+              "pct": 10.65
+            },
+            "11": {
+              "people": 112,
+              "units": 31543836,
+              "pct": 6.47
+            },
+            "12": {
+              "people": 27,
+              "units": 13888000,
+              "pct": 2.84
+            },
+            "13": {
+              "people": 8,
+              "units": 5567000,
+              "pct": 1.14
+            },
+            "14": {
+              "people": 9,
+              "units": 8441000,
+              "pct": 1.73
+            },
+            "15": {
+              "people": 10,
+              "units": 28993112,
+              "pct": 5.94
+            }
+          },
+          "source": "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+          "observed_at": "2026-12-29T15:28:06+08:00",
           "source_hash": "f44d01b4c103b659d731f546c4e6073ae3f9c7a84c4005a4239c84998399e693"
         }
       }
     }
   },
   "research_only": true,
-  "eligible_for_weather": false
+  "eligible_for_weather": false,
+  "roster_status": "verified"
 }

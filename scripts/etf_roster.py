@@ -36,7 +36,8 @@ def csv_rows(raw):
 def classify(rows,market,day):
     names={}
     issues={}
-    if not rows or {iso_date(r['出表日期']) for r in rows}!={day}:
+    dates={iso_date(r['出表日期']) for r in rows}
+    if len(dates)!=1 or not day<=next(iter(dates))<=a.now()[:10]:
         raise ValueError('stale or mixed directory')
     for r in rows:
         kind=r['基金類型'].strip()
@@ -93,12 +94,19 @@ def directory(day,fetch=read_url,prior=None):
             cache[url]=raw
         return cache[url]
     markets={}
+    published={}
+    upcoming={}
     for market,urls in [('TWSE',[LISTED,CSV.format('L')]),('TPEx',[CSV.format('O')])]:
         for url in urls+[None]:
             try:
                 if url:
                     rows=json.loads(get(url)) if url==LISTED else csv_rows(get(url))
                     names,flags=classify(rows,market,day)
+                    issued=iso_date(rows[0]['出表日期'])
+                    if issued>day:
+                        current,_=classify(rows,market,issued)
+                        upcoming.update({c:v for c,v in current.items() if v['listed']>day})
+                    published[market]=issued
                 else:
                     names,flags=backup(market,day,get)
                 if roster.keys() & names.keys():
@@ -109,26 +117,16 @@ def directory(day,fetch=read_url,prior=None):
                 break
             except Exception as exc:
                 errors[url or market]=str(exc)[:120]
-    # A disappeared row is not proof of delisting. Check the separate ISIN register.
-    removed=[]
+    # Only explicit confirmation can retire a previously verified member.
+    pending={}
     for code,item in (prior or {}).get('roster',{}).items():
-        market=item['market']
-        if code in roster or code in issues or market not in markets:
-            continue
-        try:
-            page=get(ISIN+('2' if market=='TWSE' else '4')).decode('cp950',errors='replace')
-            updated=re.search(r'最近更新日期:\s*([0-9/]+)',page)
-            if not updated or iso_date(updated[1])<day or 'ETF' not in page or '</table>' not in page.lower():
-                raise ValueError('unverified ISIN register')
-            if code+'　' not in page:
-                removed.append(code)
-                continue
-            raise ValueError('still listed on ISIN')
-        except Exception as exc:
-            errors[code]=str(exc)[:120]
+        if code not in roster and item['listed']<=day:
             roster[code]=item
-    return dict(date=day,roster=roster,issues=issues,removed=removed,markets=markets,sources=sources,
-                errors=errors,verified=not (errors.keys() & roster.keys()) and len(markets)==2 and all(v.startswith('https:') for v in markets.values()))
+            pending[code]='official absence or classification change; confirmation required'
+    verified=len(markets)==2 and all(v.startswith('https:') for v in markets.values())
+    return dict(date=day,roster=roster,issues=issues,removed=[],markets=markets,sources=sources,
+                published=published,checked_at=a.now(),newer_listings=upcoming,pending=pending,
+                errors=errors,verified=verified)
 
 
 def mega_entry(page,day,effective):
@@ -179,12 +177,23 @@ def events(current,upstream,valid,prior=None):
     missing={}
     changes=[]
     def emit(code,kind):
-        item=names.get(code) or current['issues'].get(code) or old.get(code,{})
+        item=(names.get(code) or current['issues'].get(code) or
+              current.get('newer_listings',{}).get(code) or old.get(code,{}))
         changes.append(dict(code=code,name=item.get('name'),listed=item.get('listed'),
             discovered=a.now()[:10],type=kind,included=code in names,paired=code in valid,
             upstream=code in upstream,manual=code not in valid
             or kind in ('classification','removed_pending_confirmation','upstream_only')))
+    for c,item in sorted(current.get('newer_listings',{}).items()):
+        if item!=prior.get('newer_listings',{}).get(c):
+            emit(c,'listed_after_target')
+    for c in sorted(current.get('pending',{})):
+        if c not in prior.get('pending',{}):
+            emit(c,'removed_pending_confirmation')
     for c in sorted(names.keys()|old.keys()|set(upstream)|current['issues'].keys()):
+        if c in current.get('pending',{}):
+            if c in prior.get('missing_days',{}):
+                missing[c]=prior['missing_days'][c]
+            continue
         if c in current['issues']:
             if current['issues'][c]!=prior.get('issues',{}).get(c):
                 emit(c,'classification')
@@ -212,4 +221,5 @@ def events(current,upstream,valid,prior=None):
         elif count:
             emit(c,'restored')
     return dict(date=day,roster=names,issues=current['issues'],upstream=sorted(upstream),
-                missing_days=missing),changes
+                newer_listings=current.get('newer_listings',{}),
+                pending=current.get('pending',{}),missing_days=missing),changes

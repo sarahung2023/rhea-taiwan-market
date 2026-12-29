@@ -1,26 +1,28 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-12-29T12:44:27+08:00",
+  "checked_at": "2026-12-29T13:55:40+08:00",
   "market_date": "2026-12-28",
   "latest_date": "2026-12-28",
   "state": "partial",
   "errors": [
-    "2026-12-21 TSE: unpriced lots",
-    "2026-12-21 OTC: OTC margin lots not available for date",
-    "2026-12-22 TSE: unpriced lots",
-    "2026-12-22 OTC: OTC margin lots not available for date",
-    "2026-12-23 TSE: unpriced lots",
-    "2026-12-23 OTC: OTC margin lots not available for date",
+    "OTC quotes: The read operation timed out",
+    "2026-12-28 TSE: unpriced lots",
+    "2026-12-28 OTC: OTC quotes not available for date",
     "2026-12-24 TSE: unpriced lots",
     "2026-12-24 OTC: OTC margin lots not available for date",
-    "2026-12-28 TSE: unpriced lots"
+    "2026-12-23 TSE: unpriced lots",
+    "2026-12-23 OTC: OTC margin lots not available for date",
+    "2026-12-22 TSE: unpriced lots",
+    "2026-12-22 OTC: OTC margin lots not available for date",
+    "2026-12-21 TSE: unpriced lots",
+    "2026-12-21 OTC: OTC margin lots not available for date"
   ],
   "history_count": 27,
   "rows": [
     {
       "date": "2026-12-21",
-      "observed_at": "2026-12-29T12:42:51+08:00",
-      "revision_count": 12,
+      "observed_at": "2026-12-29T13:55:40+08:00",
+      "revision_count": 14,
       "markets": {
         "TSE": {
           "balance_yuan": 424005710000.0,
@@ -58,12 +60,7 @@
           ],
           "valuation_status": "partial",
           "same_day_price_recoveries": [],
-          "same_day_price_errors": {
-            "00666R": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261221&stockNo=00666R: invalid number",
-            "00681R": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261221&stockNo=00681R: invalid number",
-            "1418": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261221&stockNo=1418: invalid number",
-            "5906": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261221&stockNo=5906: invalid number"
-          },
+          "same_day_price_errors": {},
           "maintenance_change_pp": null,
           "balance_change_pct": 0.4819004390203655
         },
@@ -77,7 +74,7 @@
             "https://www.tpex.org.tw/data/home/dayChart.json": "dd041ac2b166f4f7921ca6c225637b5aee581458a355c157f4ad33e746cf8792"
           },
           "maintenance_pct": null,
-          "valuation_status": "partial",
+          "valuation_status": "missing",
           "valuation_error": "OTC margin lots not available for date",
           "maintenance_change_pp": null,
           "balance_change_pct": 1.7391842545026923
@@ -86,8 +83,8 @@
     },
     {
       "date": "2026-12-22",
-      "observed_at": "2026-12-29T03:13:17+08:00",
-      "revision_count": 9,
+      "observed_at": "2026-12-29T13:55:37+08:00",
+      "revision_count": 11,
       "markets": {
         "TSE": {
           "balance_yuan": 424333126000.0,
@@ -141,16 +138,7 @@
           ],
           "valuation_status": "partial",
           "same_day_price_recoveries": [],
-          "same_day_price_errors": {
-            "00651R": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261222&stockNo=00651R: invalid number",
-            "00656R": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261222&stockNo=00656R: invalid number",
-            "00682U": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261222&stockNo=00682U: invalid number",
-            "1423": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261222&stockNo=1423: invalid number",
-            "1525": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261222&stockNo=1525: invalid number",
-            "1583": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261222&stockNo=1583: invalid number",
-            "7760": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261222&stockNo=7760: invalid number",
-            "8467": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261222&stockNo=8467: invalid number"
-          },
+          "same_day_price_errors": {},
           "maintenance_change_pp": null,
           "balance_change_pct": 0.0772197148005389
         },
@@ -164,7 +152,7 @@
             "https://www.tpex.org.tw/data/home/dayChart.json": "dd041ac2b166f4f7921ca6c225637b5aee581458a355c157f4ad33e746cf8792"
           },
           "maintenance_pct": null,
-          "valuation_status": "partial",
+          "valuation_status": "missing",
           "valuation_error": "OTC margin lots not available for date",
           "maintenance_change_pp": null,
           "balance_change_pct": 0.5748874558948778
@@ -173,8 +161,8 @@
     },
     {
       "date": "2026-12-23",
-      "observed_at": "2026-12-29T03:13:23+08:00",
-      "revision_count": 8,
+      "observed_at": "2026-12-29T13:55:33+08:00",
+      "revision_count": 10,
       "markets": {
         "TSE": {
           "balance_yuan": 420230102000.0,
@@ -224,15 +212,7 @@
           ],
           "valuation_status": "partial",
           "same_day_price_recoveries": [],
-          "same_day_price_errors": {
-            "1439": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261223&stockNo=1439: invalid number",
-            "2024": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261223&stockNo=2024: invalid number",
-            "5533": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261223&stockNo=5533: invalid number",
-            "6722": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261223&stockNo=6722: invalid number",
-            "7760": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261223&stockNo=7760: invalid number",
-            "8482": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261223&stockNo=8482: invalid number",
-            "8499": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261223&stockNo=8499: invalid number"
-          },
+          "same_day_price_errors": {},
           "maintenance_change_pp": null,
           "balance_change_pct": -0.9669346437025518
         },
@@ -246,7 +226,7 @@
             "https://www.tpex.org.tw/data/home/dayChart.json": "dd041ac2b166f4f7921ca6c225637b5aee581458a355c157f4ad33e746cf8792"
           },
           "maintenance_pct": null,
-          "valuation_status": "partial",
+          "valuation_status": "missing",
           "valuation_error": "OTC margin lots not available for date",
           "maintenance_change_pp": null,
           "balance_change_pct": -0.28126417662180553
@@ -255,8 +235,8 @@
     },
     {
       "date": "2026-12-24",
-      "observed_at": "2026-12-29T12:43:24+08:00",
-      "revision_count": 13,
+      "observed_at": "2026-12-29T13:55:30+08:00",
+      "revision_count": 15,
       "markets": {
         "TSE": {
           "balance_yuan": 420395390000.0,
@@ -314,17 +294,7 @@
           ],
           "valuation_status": "partial",
           "same_day_price_recoveries": [],
-          "same_day_price_errors": {
-            "00666R": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=00666R: invalid number",
-            "00682U": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=00682U: invalid number",
-            "00683L": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=00683L: invalid number",
-            "1521": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=1521: invalid number",
-            "3557": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=3557: invalid number",
-            "7760": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=7760: invalid number",
-            "8443": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=8443: invalid number",
-            "8482": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=8482: invalid number",
-            "9926": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261224&stockNo=9926: invalid number"
-          },
+          "same_day_price_errors": {},
           "maintenance_change_pp": null,
           "balance_change_pct": 0.03933273680617958
         },
@@ -338,7 +308,7 @@
             "https://www.tpex.org.tw/data/home/dayChart.json": "dd041ac2b166f4f7921ca6c225637b5aee581458a355c157f4ad33e746cf8792"
           },
           "maintenance_pct": null,
-          "valuation_status": "partial",
+          "valuation_status": "missing",
           "valuation_error": "OTC margin lots not available for date",
           "maintenance_change_pp": null,
           "balance_change_pct": 0.018197258279752517
@@ -347,8 +317,8 @@
     },
     {
       "date": "2026-12-28",
-      "observed_at": "2026-12-29T03:13:34+08:00",
-      "revision_count": 2,
+      "observed_at": "2026-12-29T13:55:27+08:00",
+      "revision_count": 3,
       "markets": {
         "TSE": {
           "balance_yuan": 417733738000.0,
@@ -414,7 +384,18 @@
           ],
           "valuation_status": "partial",
           "same_day_price_recoveries": [],
-          "same_day_price_errors": {},
+          "same_day_price_errors": {
+            "4930": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261228&stockNo=4930: invalid number",
+            "6230": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261228&stockNo=6230: invalid number",
+            "6936": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261228&stockNo=6936: invalid number",
+            "00656R": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261228&stockNo=00656R: invalid number",
+            "1525": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261228&stockNo=1525: invalid number",
+            "6641": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261228&stockNo=6641: invalid number",
+            "1423": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261228&stockNo=1423: invalid number",
+            "4581": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261228&stockNo=4581: invalid number",
+            "5906": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261228&stockNo=5906: invalid number",
+            "00681R": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261228&stockNo=00681R: invalid number"
+          },
           "maintenance_change_pp": null,
           "balance_change_pct": -0.6331306344724665
         },

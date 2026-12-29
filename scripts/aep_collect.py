@@ -32,11 +32,16 @@ def save(p, obj):
     tmp.replace(p)
 
 def fetch(path):
-    req=urllib.request.Request(BASE+path,headers={'User-Agent':'RHEA-public-observation/1.0','Accept':'application/json','Cache-Control':'no-cache'})
+    return _fetch_url(BASE+path)
+
+def _fetch_url(url, archive=None):
+    req=urllib.request.Request(url,headers={'User-Agent':'RHEA-public-observation/1.0','Accept':'application/json','Cache-Control':'no-cache'})
     with urllib.request.urlopen(req,timeout=18) as res:
         raw=res.read(8_000_001)
     if len(raw)>8_000_000:
         raise ValueError('source payload too large')
+    if archive is not None:
+        archive[url]=raw
     obj=json.loads(raw.decode('utf-8-sig'))
     if not isinstance(obj,dict):
         raise ValueError('source is not a JSON object')
@@ -782,6 +787,116 @@ def stock_window(days, records, period, cohort=COHORT):
     result.update({'price_sources':dict(source_counts),'stocks':sorted(allrows.values(),key=lambda a:a['code']),
                    'sectors':sorted(groups.values(),key=lambda a:a['industry'])})
     return result
+
+
+def revision_review(day, data_dir=None, *, ref="main", load=None, archive=None):
+    """Private, read-only description of one pair. Never pass to append_version/run."""
+    from itertools import product
+    from http.client import HTTPException
+
+    api='https://api.github.com/repos/nctuwanglin/active-etf/'
+    load=load or (lambda url: _fetch_url(url,archive))
+    sources={}
+    errors={}
+    def get(url):
+        obj,digest=load(url)
+        sources[url]={'sha256':digest,'received_at':now(),'published_at':obj.get('published_at')}
+        return obj
+
+    # Upstream indexes by directory, not by a revision manifest. Pin all raw reads.
+    if ref!='main' and not re.fullmatch('[a-f0-9]{40}',ref):
+        raise ValueError('invalid upstream commit')
+    try:
+        if ref=='main':
+            head=get(api+'commits/main')['sha']
+            if not re.fullmatch('[a-f0-9]{40}',head):
+                raise ValueError('invalid upstream head')
+            ref=head
+        tree=get(api+'git/trees/'+ref+'?recursive=1')
+        if tree.get('truncated') is not False or not re.fullmatch('[a-f0-9]{40}',tree['sha']):
+            raise ValueError('incomplete tree')
+        paths={x['path'] for x in tree['tree'] if x.get('type')=='blob'}
+    except (OSError,HTTPException,ValueError,KeyError,TypeError,AttributeError) as exc:
+        errors['index']=str(exc)
+        paths=set()
+    root=BASE.removesuffix('main/')+ref+'/'
+    cal=get(root+'data/trading_calendar.json')
+    live=get(root+'active.json')
+    if cal.get('schema_version')!=1 or live.get('schema_version')!=3:
+        raise ValueError('來源格式改變')
+    dynamic=source_cohort(live)
+    prev=adjacent(day,-1,cal)
+    nxt=adjacent(day,1,cal)
+    candidates={prev:[],day:[]}
+    def collect(d,path,v):
+        url=root+path
+        try:
+            obj=get(url)
+            rev=obj.get('revision',0)
+            if (obj.get('date')!=d or type(rev)!=int or rev!=v
+                    or not isinstance(obj.get('etfs'),dict)):
+                raise ValueError('批次、版本或格式不符')
+            sources[url]['revision']=v
+            candidates[d].append((url,obj['etfs']))
+        except (OSError,HTTPException,ValueError,TypeError) as exc:
+            errors[url]=str(exc)[:150]
+
+    def evaluate():
+        # Highest valid current revision, then highest valid prior revision per ETF.
+        valid={}
+        missing={}
+        for code in sorted(set(COHORT)|set(dynamic)):
+            missing[code]='缺少可配對快照'
+            for (b,after),(a,before) in product(reversed(candidates[day]),reversed(candidates[prev])):
+                try:
+                    if code not in before or code not in after:
+                        continue
+                    x,y=before[code],after[code]
+                    result=pair(x,y,prev,day)
+                    current=live['etfs'].get(code) or {}
+                    if current.get('status')=='ok' and current.get('data_date')==day and holdings(current)!=holdings(y):
+                        raise ValueError('同源清單不符')
+                    valid[code]={'before':a,'after':b,'unit_delta':result['unit_delta'],
+                                 'estimate':result['estimate']}
+                    del missing[code]
+                    break
+                except (ValueError,TypeError,KeyError,ArithmeticError,AttributeError) as exc:
+                    missing[code]=str(exc)[:120]
+        def scope(codes):
+            rows={c:valid[c] for c in codes if c in valid}
+            return {'n':len(rows),'expected':len(codes),'details':rows,
+                    'missing':{c:missing[c] for c in codes if c in missing},
+                    'partial_flow_100m':round(sum(r['estimate'] for r in rows.values())/1e8,6) if rows else None}
+        return {'fixed':scope(COHORT),'dynamic':scope(dynamic)}
+
+    for d in candidates:
+        collect(d,'data/history/'+d+'.json',0)
+    # Match run's first observed issuer fallback. Keep immutable records read-only.
+    if data_dir is not None:
+        for d in candidates:
+            seen=set()
+            for record in read(data_dir/'aep_issuer_snapshots'/(d+'.json'),[]) or []:
+                for code,item in record['snapshots'].items():
+                    if (code in ISSUER_CODES and code not in seen and item.get('hash')
+                            and item['data'].get('data_date')==d):
+                        key=f"issuer/{d}/{code}"
+                        sources[key]={'url':item.get('source'),'hash':item['hash'],
+                                      'observed_at':record.get('observed_at')}
+                        candidates[d].insert(0,(key,{code:item['data']}))
+                        seen.add(code)
+    original=evaluate()
+    for d in candidates:
+        versions=sorted((int(m[1]),p) for p in paths
+                        if (m:=re.fullmatch(r'data/history/revisions/'+d+r'-([0-9]{4,9})\.json',p))
+                        and int(m[1])>0 and f'{int(m[1]):04d}'==m[1])
+        if len(versions)>8:
+            errors[d]='僅檢查最新八版及原始檔'
+        for v,path in versions[-8:]:
+            collect(d,path,v)
+    revised=evaluate()
+    return {'date':day,'previous_date':prev,'cutoff':nxt+'T08:30:00+08:00',
+            'forward_eligible':False,'observed_at':now(),'ref':ref,'sources':sources,
+            'errors':errors,'original':original,'revised':revised}
 
 
 def run(data_dir):

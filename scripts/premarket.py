@@ -112,6 +112,12 @@ def public_check(data,day):
         row=next((r for r in reversed(doc.get('rows',[])) if r.get('date')==day),{})
         if k=='credit':
             feed['values']={f:row.get(f) for f in (*credit_collect.FIELDS,'source','threshold_pct','previous_date','marginAccChangePct','belowAccChangePct','callAccChangePct')}
+            feed['dashboard'] = dict(keep_rate_pct=row.get('keepRate'),
+                                     call_accounts=row.get('belowAccNum'),
+                                     disposal_accounts=row.get('exeAccNum'))
+            for key, field in [('call_100m','callAmt'),('disposal_100m','exeAmt')]:
+                yuan=row.get(field)
+                feed['dashboard'][key]=max(int(yuan>0),yuan//1_000_000)/100 if yuan is not None else None
         if k=='margin_split':
             fields=('balance_yuan','change_yuan','maintenance_pct','missing_lots','missing_prices',
                     'valuation_status','sources','same_day_price_errors','reference_prices',
@@ -279,7 +285,7 @@ def report(day,data=ROOT,prior=None):
     if window.get('credit_change_pp') is None:
         gaps.append('credit_change_pp')
     for m,values in window.get('margin',{}).items():
-        for key in ('change_3d','change_5d','maintenance_change_pp'):
+        for key in ('change_3d','change_5d'):
             if values.get(key) is None:
                 gaps.append(m+' '+key)
     if len(window.get('sessions',[]))<6:

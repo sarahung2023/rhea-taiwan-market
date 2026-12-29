@@ -83,13 +83,13 @@
   <div class="heading"><div><h2>全市場信用交易｜擔保維持率與槓桿觀察</h2><p>臺股儀表板官方上市＋上櫃合計資料 · 近五日顯示、逐日歷史保存</p></div><span class="pill muted" id="creditStatus">WAIT DATA</span></div>
   <p class="small-status" id="creditClock">等待官方資料</p>
   <div class="overnight-metrics aep-metrics">
-    <div class="metric"><span>全市場擔保維持率</span><strong id="creditKeep">—</strong><small>整戶擔保維持率</small></div>
+    <div class="metric"><span>全市場擔保維持率</span><strong id="creditKeep">—</strong><small id="creditDelta">日變動 —</small></div>
     <div class="metric"><span>信用交易戶數</span><strong id="creditMargin">—</strong><small id="creditMarginCh">日變動 —</small></div>
     <div class="metric"><span>追繳戶數（低於門檻）</span><strong id="creditBelow">—</strong><small id="creditBelowCh">日變動 —</small></div>
-    <div class="metric"><span>追繳／處分計數</span><strong id="creditCallExe">—</strong><small>callAccNum／exeAccNum，分開保存</small></div>
+    <div class="metric"><span>處分戶數</span><strong id="creditCallExe">—</strong><small>次一營業日應處分</small></div>
   </div>
-  <div class="table-wrap"><table><thead><tr><th>資料日</th><th>維持率</th><th>信用戶</th><th>日變動</th><th>低於門檻戶</th><th>日變動</th><th>追繳計數</th><th>追繳金額（億）</th><th>處分戶</th><th>處分金額（億）</th></tr></thead><tbody id="creditRows"><tr><td colspan="10" class="blank">等待資料</td></tr></tbody></table></div>
-  <p class="footnote">資料來源：<a href="https://www.twse.com.tw/dashboard/zh/credit/margin.html" target="_blank" rel="noopener">證交所臺股儀表板｜信用交易｜全市場</a>。原始 belowAccNum 與 callAccNum 不混用；金額原始元、畫面換算億。2026/11/24起追繳門檻由130%調整為120%，跨制度比較須分段。資料延遲保留原日期，無資料不補零；只作市場觀察，無交易權限。</p>
+  <div class="table-wrap"><table><thead><tr><th>資料日</th><th>維持率</th><th>信用戶</th><th>日變動</th><th>追繳戶數</th><th>日變動</th><th>原始 callAccNum</th><th>追繳金額（億）</th><th>處分戶</th><th>處分金額（億）</th></tr></thead><tbody id="creditRows"><tr><td colspan="10" class="blank">等待資料</td></tr></tbody></table></div>
+  <p class="footnote">資料來源：<a href="https://www.twse.com.tw/dashboard/zh/credit/margin.html" target="_blank" rel="noopener">證交所臺股儀表板｜信用交易｜全市場</a>。追繳戶數採 belowAccNum。金額依官方畫面截至億元小數兩位，正值最低顯示 0.01 億。2026/11/24起追繳門檻由130%調整為120%，跨制度比較須分段。資料延遲保留原日期，無資料不補零；只作市場觀察，無交易權限。</p>
 </section>
 <section class="panel full aep-panel" id="marginSplitPanel">
   <div class="heading"><div><h2>上市／上櫃融資維持率及融資餘額</h2><p>證交所與櫃買中心官方原始數據 · 維持率為市場估算 · 近五日</p></div><span class="pill muted" id="marginSplitStatus">WAIT DATA</span></div>

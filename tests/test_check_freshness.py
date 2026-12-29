@@ -44,3 +44,24 @@ class FreshnessTests(unittest.TestCase):
             self.assertFalse(result['complete'])
             self.assertFalse(result['feeds']['aep']['complete'])
             self.assertEqual(result['calendar_target'],'2026-12-02')
+
+class DashboardTests(unittest.TestCase):
+    def test_credit_and_balance_only(self):
+        import premarket
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)
+            day='2026-12-28'
+            def save(name,**row):
+                (p/(name+'.json')).write_text(json.dumps(dict(market_date=day,rows=[dict(date=day,**row)])))
+            save('credit',keepRate=165.09,belowAccNum=177,callAccNum=40,callAmt=10695000,
+                 exeAccNum=23,exeAmt=29832820,marginAccNum=38208)
+            markets={m:dict(balance_yuan=100,change_yuan=0,maintenance_pct=None) for m in ('TSE','OTC')}
+            save('margin_split',markets=markets)
+            feeds=premarket.public_check(p,day)['feeds']
+            self.assertTrue(feeds['margin_split']['complete'])
+            self.assertTrue(feeds['credit']['complete'])
+            self.assertEqual(feeds['credit']['dashboard'],dict(keep_rate_pct=165.09,
+                call_accounts=177,call_100m=.10,disposal_accounts=23,disposal_100m=.29))
+            markets['TSE']['change_yuan']=None
+            save('margin_split',markets=markets)
+            self.assertFalse(f.inspect(p,day)['margin_split']['complete'])

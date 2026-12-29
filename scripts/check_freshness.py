@@ -45,12 +45,12 @@ def inspect(data,day):
                 w=x.get('stock_windows',{}).get(period,{})
                 if w.get('date')!=day or w.get('state')!='complete' or w.get('valid_days')!=int(period) or w.get('price_sources',{}).get('missing',0):missing.append(period+'d stock window')
         elif k=='credit':
-            if any(r.get(f) is None for f in ('keepRate','belowAccNum','callAccNum','marginAccNum')):missing.append('credit fields')
+            if any(r.get(f) is None for f in ('keepRate','belowAccNum','callAmt','exeAccNum','exeAmt','marginAccNum')):missing.append('credit fields')
         elif k=='margin_split':
             for m in ('TSE','OTC'):
                 z=r.get('markets',{}).get(m,{})
                 if z.get('balance_yuan') is None:missing.append(m+' balance')
-                if z.get('maintenance_pct') is None:missing.append(m+' maintenance')
+                if z.get('change_yuan') is None:missing.append(m+' daily change')
         elif k=='foreign':
             if r.get('tse_net_yuan') is None:missing.append('TSE')
             if r.get('otc_net_yuan') is None:missing.append('OTC overview')

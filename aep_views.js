@@ -17,6 +17,7 @@
  function render(){
   reset();
   paintScope();
+  $('aepPanel').querySelectorAll('[data-b25-label]').forEach(el=>el.textContent='固定B25歷史對照');
   paintOfficial();
   paintHoldings();
   loadStockSelection();
@@ -27,7 +28,7 @@
   $('aepClock').textContent='本站市場日期：'+(dataset?.market_date||'—')+'｜最近檢查：'+(dataset?.checked_at||'—')+'｜MIS日期口徑HOLD；正式AEP只用同日PCF（含投信補抓）。'+(dataset?.last_error?'｜'+dataset.last_error:'');
   $('aepRows').innerHTML=rows.length?rows.slice().reverse().map(r=>'<tr><td>'+esc(r.date)+'</td><td>'+esc(r.n)+'/'+esc(r.expected)+'</td><td>'+[r.plus,r.minus,r.flat].map(val).join(' / ')+'</td><td>'+fmt(r.aep1,'pp')+'</td><td>'+fmt(r.flow_100m)+'</td><td>'+fmt(r.hold_breadth,'pp')+'</td><td>'+ (r.locked?'已鎖定':r.state==='complete'?'無盤前快照':'WAIT')+'</td></tr>').join(''):'<tr><td colspan="7" class="blank">等待資料</td></tr>';
   if(!row){$('aepCoverage').textContent='—';$('aepDetail').textContent='尚無可驗證資料。';return;}
-  $('aepCoverage').textContent='同日有效 '+row.n+'/'+row.expected+' 檔｜非全市場';
+  $('aepCoverage').textContent='固定B25歷史對照｜同日有效 '+row.n+'/'+row.expected+' 檔｜非全市場';
   $('aepMissing').textContent='缺漏：'+(Object.entries(row.missing||{}).map(([k,v])=>k+' '+v).join('；')||'無／尚未建立')+'｜固定排除：00996A；來源其他代號：'+(dataset.extra_codes||[]).join('、');
   if(row.state!=='complete'&&!row.locked){
    $('aepDetail').textContent='未齊，不能發表完整廣度或申贖比。已配對部分：單位增／減／平 '+[row.plus,row.minus,row.flat].map(val).join('/')+'；暫估淨額 '+fmt(row.partial_flow_100m,'億')+'，不可與完整母體比較。';
@@ -250,10 +251,10 @@
 (()=>{'use strict';
 const panel=document.getElementById('aepPanel')||document.getElementById('aepBubbles')?.closest('section');if(!panel)return;
 const box=document.createElement('div');box.className='notice';box.style.margin='12px 0';panel.prepend(box);
-const heading=document.createElement('h3');heading.textContent='官方台股型主動ETF｜全市場每日觀察';box.append(heading);
+const heading=document.createElement('h3');heading.textContent='主E主要情報｜官方動態全市場';box.append(heading);
 const status=document.createElement('p');status.textContent='等待官方觀察資料';box.append(status);
 const detail=document.createElement('p');box.append(detail);
-const note=document.createElement('p');note.className='footnote';note.textContent='獨立描述性估值，非實際成交資金流；不回填固定B25研究及鎖定紀錄。';box.append(note);
-async function refresh(){try{const res=await fetch('./data/aep.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('feed');const x=await res.json(),o=x.official_observation,s=o?.scope;if(!s){status.textContent='官方全市場觀察尚未取得';detail.textContent='';return;}const n=Object.keys(o.roster||{}).length;const fmt=v=>Number.isFinite(v)?v.toFixed(2):'待核';status.textContent='資料日 '+o.date+'｜'+(o.verified?'官方名單已核':'名單或來源待核')+'｜掛牌 '+n+' 檔｜有效 '+(s.n??'待核')+' 檔｜'+(s.state==='complete'?'完整':'部分資料')+'｜估計淨額 '+fmt(s.partial_flow_100m)+' 億';detail.textContent='增加 '+(s.plus??'—')+'／減少 '+(s.minus??'—')+'／不變 '+(s.flat??'—')+'｜缺漏 '+(Object.keys(s.missing||{}).join('、')||'無')+'｜取得 '+(o.observed_at||'—');}catch(e){status.textContent='官方觀察讀取失敗';detail.textContent='';}}
+const note=document.createElement('p');note.className='footnote';note.textContent='盤前氣象優先採用本區；新掛牌立即列名，須有兩日有效配對才計算增減。下方B25及持股歷史為舊口徑對照，不代表全市場。';box.append(note);
+async function refresh(){try{const res=await fetch('./data/aep.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('feed');const x=await res.json(),o=x.official_observation,s=o?.scope;if(!s){status.textContent='官方全市場觀察尚未取得';detail.textContent='';return;}const n=s.expected??Object.keys(o.roster||{}).length;const fmt=v=>Number.isFinite(v)?v.toFixed(2):'待核';status.textContent='資料日 '+o.date+'｜'+(o.verified?'官方名單已核':'名單或來源待核')+'｜掛牌 '+n+' 檔｜有效 '+(s.n??'待核')+' 檔｜'+(s.state==='complete'?'完整':'部分資料')+'｜估計淨額 '+fmt(s.partial_flow_100m??s.flow_100m)+' 億';detail.textContent='官方名單 '+Object.keys(o.roster||{}).join('、')+'｜增加 '+(s.plus??'—')+'／減少 '+(s.minus??'—')+'／不變 '+(s.flat??'—')+'｜缺漏 '+(Object.keys(s.missing||{}).join('、')||'無')+'｜取得 '+(o.observed_at||'—');}catch(e){status.textContent='官方觀察讀取失敗';detail.textContent='';}}
 refresh();setInterval(refresh,120000);
 })();

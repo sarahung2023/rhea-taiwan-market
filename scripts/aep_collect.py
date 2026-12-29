@@ -732,16 +732,16 @@ def historical_quotes(day, record, data_dir):
     return quotes
 
 
-def stock_window(days, records, period, cohort=COHORT):
+def stock_window(days, records, period, cohort=None):
     """Aggregate consecutive fully paired daily observations, not a selected subset."""
     dates=list(days[-period:])
     selected=[records.get(d) for d in dates]
-    valid=sum(bool(x and x.get('state')=='complete' and x.get('n')==len(cohort) and x.get('expected')==len(cohort)
+    valid=sum(bool(x and x.get('state')=='complete' and x.get('n')==x.get('expected') and (cohort is None or x.get('expected')==len(cohort))
                    and x.get('version')=='AEP-STOCK-v2' and x.get('date')==d)
               for d,x in zip(dates,selected))
     result={'period':period,'date':dates[-1] if dates else None,'dates':dates,'valid_days':valid,
-            'expected_days':period,'n':len(cohort),'expected':len(cohort),'state':'waiting','stocks':[],'sectors':[]}
-    if len(dates)!=period or valid!=period or any(b['previous_date']!=a['date'] for a,b in zip(selected,selected[1:])):
+            'expected_days':period,'n':(selected[-1] or {}).get('n',0) if selected else 0,'expected':(selected[-1] or {}).get('expected',0) if selected else 0,'state':'waiting','stocks':[],'sectors':[]}
+    if len(dates)!=period or valid!=period or len({x.get('scope','legacy_fixed') for x in selected if x})!=1 or any(b['previous_date']!=a['date'] for a,b in zip(selected,selected[1:])):
         return result
     result.update({'state':'complete','previous_date':selected[0]['previous_date'],'observed_at':max(x['observed_at'] for x in selected)})
     allrows={}
@@ -1068,6 +1068,10 @@ def run(data_dir, *, receipts=None):
         result['descriptive']['issuer_backup_coverage']={'enabled_codes':sorted(ISSUER_CODES),'diagnostic_only_codes':sorted(set(issuer_backup.ROUTES)-issuer_backup.ACTIVE_CODES),'fixed_expected':len(COHORT)}
         result['current_scope']=current_scope(data_dir,days,cal,supplemental,live,current_cohort,now())
         try:
+            from etf_roster import directory
+            book=directory(latest,prior={'roster':previous.get('official_observation',{}).get('roster',{})})
+            if not book['verified'] or book.get('pending') or not book['roster']:
+                raise ValueError('official ETF roster unverified')
             target_days=[latest]
             for _ in range(4):target_days.insert(0,adjacent(target_days[0],-1,cal))
             archive={}
@@ -1084,10 +1088,13 @@ def run(data_dir, *, receipts=None):
                     archive[d]=old
                     continue
                 rec={**rec,'aep_stock_quotes':historical_quotes(d,rec,data_dir)}
-                monitor=stock_monitor(d,p,supplemental,live,rec,now())
+                cohort=tuple(sorted(c for c,v in book['roster'].items() if v['listed']<=d))
+                monitor=stock_monitor(d,p,supplemental,live,rec,now(),cohort=cohort)
+                monitor['scope']='official_dynamic'
+                monitor['roster']=list(cohort)
                 old_quality=(old.get('n',0),-old.get('price_sources',{}).get('missing',0),int(old.get('version')=='AEP-STOCK-v2'))
                 new_quality=(monitor['n'],-monitor['price_sources'].get('missing',0),1)
-                if old and old_quality>new_quality:
+                if old and old.get('scope')==monitor.get('scope') and old.get('roster')==monitor.get('roster') and old_quality>new_quality:
                     archive[d]=old
                 else:
                     save(path,monitor)

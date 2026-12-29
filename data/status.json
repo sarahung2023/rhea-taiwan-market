@@ -1,7 +1,7 @@
 {
   "ok": false,
   "state": "error",
-  "at": "2026-12-29T15:23:46+08:00",
-  "error": "official feed unavailable: https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O: HTTP Error 525: <none>",
+  "at": "2026-12-29T15:40:44+08:00",
+  "error": "TPEx primary and backup both failed; TPEx_daily: official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes: The read operation timed out | TPEx_daily_backup: official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes: HTTP Error 525: <none>",
   "message": "不更新輪動排行榜，保留上次通過檢查的資料。"
 }

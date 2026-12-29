@@ -1,16 +1,13 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-12-29T15:27:10+08:00",
+  "checked_at": "2026-12-29T15:42:59+08:00",
   "market_date": "2026-12-29",
   "latest_date": "2026-12-28",
   "state": "partial",
   "errors": [
-    "OTC quotes: HTTP Error 522: <none>",
-    "OTC lots: The read operation timed out",
     "2026-12-29 TSE: https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261229&selectType=ALL: source date/status mismatch | https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MAR",
     "2026-12-29 OTC: '2026-12-29'",
     "2026-12-28 TSE: unpriced lots",
-    "2026-12-28 OTC: OTC margin lots not available for date",
     "2026-12-24 TSE: unpriced lots",
     "2026-12-24 OTC: OTC margin lots not available for date",
     "2026-12-23 TSE: unpriced lots",

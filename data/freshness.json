@@ -1,6 +1,6 @@
 {
   "version": "freshness-v1",
-  "checked_at": "2026-12-30T10:38:54+08:00",
+  "checked_at": "2026-12-30T11:34:49+08:00",
   "market_date": "2026-12-29",
   "calendar_target": "2026-12-29",
   "calendar_verified": true,
@@ -35,7 +35,7 @@
       "source_market_date": "2026-12-29",
       "complete": true,
       "missing": [],
-      "state": "error"
+      "state": "ok"
     },
     "margin_split": {
       "date": "2026-12-29",
@@ -79,7 +79,7 @@
       "source_market_date": "2026-12-29",
       "complete": true,
       "missing": [],
-      "state": "error"
+      "state": "ok"
     },
     "margin_split": {
       "date": "2026-12-29",
@@ -99,7 +99,7 @@
   "notes": [],
   "complete": false,
   "health_version": "public-health-v2",
-  "finalized_at": "2026-12-30T10:39:08+08:00",
+  "finalized_at": "2026-12-30T11:35:06+08:00",
   "health": {
     "rotation_TWSE": {
       "endpoint": "data/dashboard.json",
@@ -345,11 +345,9 @@
       "n": 9,
       "expected": 9,
       "complete": true,
-      "state": "retained_verified",
-      "source_issue": "date_mismatch",
-      "errors": [
-        "2026-12-29: https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261229: <urlopen error [Errno -2] Name or service not known> | https://wwwc.twse.com.tw/rwd/zh"
-      ],
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
       "research_eligible": false,
       "previous_date": "2026-12-28",
       "keep_rate_change_pp": 6.53,
@@ -490,21 +488,19 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-29",
       "date": "2026-12-29",
-      "observed_at": "2026-12-30T10:38:54+08:00",
+      "observed_at": "2026-12-30T11:34:49+08:00",
       "scope": "official domestic equity active ETF directory",
       "tier": "A",
       "source_urls": [
-        "https://mopsfin.twse.com.tw/opendata/t187ap47_L.csv",
+        "https://openapi.twse.com.tw/v1/opendata/t187ap47_L",
         "https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv"
       ],
       "n": 27,
       "expected": 27,
       "complete": true,
-      "state": "retained_verified",
-      "source_issue": "source_unavailable",
-      "errors": [
-        "<urlopen error [Errno -2] Name or service not known>"
-      ],
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
       "research_eligible": false,
       "source_ref": "0a6093f1cb247e9c0ce6f498e1648d5c5c6f6275",
       "B_state": "no_qualified_backup",
@@ -514,7 +510,7 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-29",
       "date": "2026-12-29",
-      "observed_at": "2026-12-30T10:38:54+08:00",
+      "observed_at": "2026-12-30T11:34:49+08:00",
       "scope": "official roster exact adjacent-date unit-pair estimates; PCF aggregation",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
@@ -543,7 +539,7 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-29",
       "date": "2026-12-29",
-      "observed_at": "2026-12-30T10:38:53+08:00",
+      "observed_at": "2026-12-30T11:34:48+08:00",
       "scope": "same-day stock holding deltas within official ETF roster",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
@@ -566,7 +562,7 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-29",
       "date": "2026-12-29",
-      "observed_at": "2026-12-30T10:38:53+08:00",
+      "observed_at": "2026-12-30T11:34:48+08:00",
       "scope": "strict contiguous full official roster windows",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
@@ -586,7 +582,7 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-29",
       "date": "2026-12-29",
-      "observed_at": "2026-12-30T10:38:53+08:00",
+      "observed_at": "2026-12-30T11:34:48+08:00",
       "scope": "strict contiguous full official roster windows",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
@@ -606,7 +602,7 @@
       "endpoint": "data/etf_secondary_open.json",
       "target": "2026-12-29",
       "date": "2026-12-29",
-      "observed_at": "2026-12-30T10:38:59+08:00",
+      "observed_at": "2026-12-30T11:34:55+08:00",
       "scope": "matched same-day quotes against official roster",
       "tier": "A",
       "source_urls": [
@@ -619,7 +615,7 @@
       "source_issue": null,
       "errors": [],
       "research_eligible": false,
-      "last_attempt_at": "2026-12-30T10:38:59+08:00",
+      "last_attempt_at": "2026-12-30T11:34:55+08:00",
       "attempt_state": "ok",
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
@@ -628,7 +624,7 @@
       "endpoint": "data/etf_secondary_open.json",
       "target": "2026-12-29",
       "date": "2026-12-29",
-      "observed_at": "2026-12-30T10:39:08+08:00",
+      "observed_at": "2026-12-30T11:35:06+08:00",
       "scope": "matched same-day nav against official roster",
       "tier": "A",
       "source_urls": [
@@ -641,7 +637,7 @@
       "source_issue": null,
       "errors": [],
       "research_eligible": false,
-      "last_attempt_at": "2026-12-30T10:39:08+08:00",
+      "last_attempt_at": "2026-12-30T11:35:06+08:00",
       "attempt_state": "ok",
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
@@ -650,7 +646,7 @@
       "endpoint": "data/etf_secondary_open.json",
       "target": "2026-12-29",
       "date": "2026-12-29",
-      "observed_at": "2026-12-30T10:39:08+08:00",
+      "observed_at": "2026-12-30T11:35:06+08:00",
       "scope": "matched same-day premium against official roster",
       "tier": "A",
       "source_urls": [
@@ -664,7 +660,7 @@
       "source_issue": null,
       "errors": [],
       "research_eligible": false,
-      "last_attempt_at": "2026-12-30T10:39:08+08:00",
+      "last_attempt_at": "2026-12-30T11:35:06+08:00",
       "attempt_state": null,
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
@@ -673,7 +669,7 @@
       "endpoint": "data/etf_secondary_open.json",
       "target": "2026-12-24",
       "date": "2026-12-24",
-      "observed_at": "2026-12-30T10:39:02+08:00",
+      "observed_at": "2026-12-30T11:35:03+08:00",
       "scope": "TDCC weekly custody distribution (not shareholder identity)",
       "tier": "A",
       "source_urls": [

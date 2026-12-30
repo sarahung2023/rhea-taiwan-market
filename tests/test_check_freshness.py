@@ -45,6 +45,38 @@ class FreshnessTests(unittest.TestCase):
             self.assertFalse(result['feeds']['aep']['complete'])
             self.assertEqual(result['calendar_target'],'2026-12-02')
 
+class OfficialObservationContractTests(unittest.TestCase):
+    DAY='2026-12-28'
+    def fixture(self):
+        return {'date':self.DAY,'observed_at':'2026-12-29T07:00:00+08:00','verified':True,
+                'research_eligible':False,'roster':{'00419A':{},'00400A':{}},
+                'pairs':{'00419A':{'unit_delta':0,'estimate':0}},
+                'scope':{'n':1,'expected':2,'state':'partial','plus':0,'minus':0,'flat':1,
+                         'missing':{'00400A':'source missing'},'coverage_pct':50,
+                         'estimate_twd':0,'partial_flow_100m':0}}
+    def test_partial_valid_schema_not_complete(self):
+        base={'market_date':self.DAY,'rows':[{'date':self.DAY,'n':25,'state':'complete','flow_100m':1}],
+              'official_observation':self.fixture()}
+        self.assertEqual(f.official_schema_errors(base,self.DAY),[])
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)
+            (p/'aep.json').write_text(json.dumps(base))
+            self.assertFalse(f.inspect(p,self.DAY)['aep']['complete'])
+            self.assertTrue(f.inspect(p,self.DAY)['aep']['fixed_b25_complete'])
+            base.pop('official_observation')
+            (p/'aep.json').write_text(json.dumps(base))
+            self.assertIn('official_observation missing',f.inspect(p,self.DAY)['aep']['missing'])
+    def test_reject_bad_contract(self):
+        for k,v in [('date','2026-12-24'),('scope',{}),('pairs',{}),('roster',{}),('verified',False)]:
+            o=self.fixture();o[k]=v
+            self.assertTrue(f.official_schema_errors({'official_observation':o},self.DAY))
+    def test_unknown_not_zero(self):
+        import aep_collect as a
+        o=a.unavailable_official_observation(self.DAY,{'00400A':{'listed':'2026-01-01'}},'source failed')
+        self.assertEqual(f.official_schema_errors({'official_observation':o},self.DAY),[])
+        self.assertIsNone(o['scope']['partial_flow_100m'])
+
+
 class DashboardTests(unittest.TestCase):
     def test_credit_and_balance_only(self):
         import premarket

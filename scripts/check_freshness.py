@@ -1,5 +1,6 @@
 """Bounded premarket recovery and data-quality report. No trading signals."""
 import json
+import math
 import os
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
@@ -29,6 +30,59 @@ def target_day(cal,now):
         d-=timedelta(days=1)
     raise ValueError('no covered market date')
 
+def official_schema_errors(doc, day):
+    """Structural gate: authentic source gaps may publish, malformed output may not."""
+    errors=[]
+    o=doc.get('official_observation')
+    if not isinstance(o,dict):
+        return ['official_observation missing']
+    if o.get('date')!=day or not o.get('observed_at'):
+        errors.append('official observation date/time mismatch')
+    if type(o.get('verified')) is not bool or o.get('research_eligible') is not False:
+        errors.append('official observation verification/research flag invalid')
+    roster,pairs,scope=(o.get(k) for k in ('roster','pairs','scope'))
+    if not all(isinstance(v,dict) for v in (roster,pairs,scope)):
+        return errors+['official observation roster/pairs/scope invalid']
+    missing=scope.get('missing')
+    if not isinstance(missing,dict) or set(pairs)&set(missing) or set(pairs)|set(missing)!=set(roster):
+        errors.append('official observation coverage identity mismatch')
+    if scope.get('expected')!=len(roster) or scope.get('n')!=len(pairs):
+        errors.append('official observation coverage count mismatch')
+    if not roster and o.get('verified') is True:
+        errors.append('empty verified official roster')
+    keys=('plus','minus','flat')
+    if not all(k in scope for k in (*keys,'partial_flow_100m','estimate_twd','coverage_pct')):
+        return errors+['official observation totals missing']
+    def number(v):
+        return type(v) in (int,float) and math.isfinite(v)
+    deltas=[]
+    estimates=[]
+    for pair in pairs.values():
+        if (not isinstance(pair,dict) or type(pair.get('unit_delta')) is not int
+                or not number(pair.get('estimate'))):
+            return errors+['official observation pair invalid']
+        deltas.append(pair['unit_delta']);estimates.append(pair['estimate'])
+    if deltas:
+        counts=[sum(d>0 for d in deltas),sum(d<0 for d in deltas),sum(d==0 for d in deltas)]
+        total=sum(estimates)
+        if ([scope[k] for k in keys]!=counts or not number(scope['estimate_twd'])
+                or not math.isclose(scope['estimate_twd'],total,abs_tol=.01)
+                or scope['partial_flow_100m']!=round(total/1e8,6)):
+            errors.append('official observation totals disagree with pairs')
+    elif any(scope[k] is not None for k in (*keys,'estimate_twd','partial_flow_100m')):
+        errors.append('empty official observations must not report zeros')
+    if scope.get('state') not in ('complete','partial','missing','unverified_directory','unverified_sources'):
+        errors.append('official observation state invalid')
+    if scope.get('state')=='complete' and (o.get('verified') is not True or not roster or set(pairs)!=set(roster)):
+        errors.append('incomplete official observation labelled complete')
+    if o.get('verified') is True and roster:
+        if scope['coverage_pct']!=round(100*len(pairs)/len(roster),2):
+            errors.append('official observation ratio invalid')
+    elif scope['coverage_pct'] is not None:
+        errors.append('unverified official denominator labelled verified')
+    return errors
+
+
 def inspect(data,day):
     out={}
     for k in NAMES:
@@ -38,7 +92,11 @@ def inspect(data,day):
         if not day or x.get('market_date')!=day or not r:
             missing=['same-day data unavailable']
         elif k=='aep':
-            if r.get('state')!='complete' or r.get('n')!=25 or r.get('flow_100m') is None:missing.append('B25 PCF incomplete')
+            schema=official_schema_errors(x,day)
+            missing.extend(schema)
+            o=x.get('official_observation') or {}
+            if not schema and (not o['verified'] or o['scope']['state']!='complete'):
+                missing.append('official ETF observation partial/unverified')
             s=x.get('stock_monitor',{})
             if s.get('date')!=day or s.get('state')!='complete' or s.get('scope')!='official_dynamic' or s.get('n')!=s.get('expected') or s.get('price_sources',{}).get('missing',0):missing.append('stock coverage')
             for period in ('3','5'):
@@ -55,6 +113,15 @@ def inspect(data,day):
             if r.get('tse_net_yuan') is None:missing.append('TSE')
             if r.get('otc_net_yuan') is None:missing.append('OTC overview')
         out[k]={'date':r.get('date'),'source_market_date':x.get('market_date'),'complete':not missing,'missing':missing,'state':x.get('state')}
+        if k=='aep':
+            out[k]['official_schema_errors']=official_schema_errors(x,day)
+            out[k]['fixed_b25_complete']=r.get('state')=='complete' and r.get('n')==25 and r.get('flow_100m') is not None
+            o=x.get('official_observation')
+            o=o if isinstance(o,dict) else {}
+            scope=o.get('scope')
+            scope=scope if isinstance(scope,dict) else {}
+            out[k]['official_observation']={k:o.get(k) for k in ('date','verified')}
+            out[k]['official_observation'].update({k:scope.get(k) for k in ('state','n','expected')})
     return out
 
 def recover(data=ROOT):
@@ -143,6 +210,19 @@ def directory_check(result):
 
 
 if __name__=='__main__':
+    import sys
+    if '--require-aep-schema' in sys.argv:
+        doc=read(ROOT/'aep.json')
+        day=latest_market(ROOT)
+        errors=official_schema_errors(doc,day)
+        if not day or doc.get('market_date')!=day:
+            errors.append('AEP market date mismatch')
+        if errors:
+            print('::error::ETF output contract failed: '+ '; '.join(errors))
+            sys.exit(1)
+        print('ETF output contract passed; coverage:',doc['official_observation']['scope']['state'],
+              doc['official_observation']['scope']['n'],doc['official_observation']['scope']['expected'])
+        sys.exit(0)
     result=recover()
     if os.environ.get('GITHUB_ACTIONS')=='true' and not directory_check(result):
         print('::warning::ETF directory verification incomplete. Run the companion check.')

@@ -105,3 +105,49 @@ class TaishinFallbackTests(unittest.TestCase):
             self.assertIn(code,a.COHORT)
         self.assertEqual(len(a.COHORT),25)
 
+
+class OfficialObservationRetryTests(unittest.TestCase):
+    def test_run_and_freshness_retry_keep_same_contract(self):
+        import check_freshness as f
+        import etf_roster as e
+        from unittest.mock import patch
+        from contextlib import ExitStack
+        p,d='2026-11-23','2026-11-24'
+        code='00419A'
+        roster={code:{'listed':'2026-11-01','name':'基金','market':'TWSE'},'00400A':{'listed':'2026-01-01','name':'基金2','market':'TWSE'}}
+        book={'verified':True,'roster':roster}
+        cal={'schema_version':1,'coverage_start':'2026-11-01','coverage_end':'2026-12-31','closed_dates':[]}
+        live={'schema_version':3,'updated':d,'etfs':{code:snap(d,1100,100)}}
+        def fetch(path):
+            if path.endswith('calendar.json'):return cal,'hash'
+            if path=='active.json':return live,'hash'
+            date=path[-15:-5]
+            return {'date':date,'etfs':{code:snap(date,1000+(date==d)*100,100)}},'hash'
+        def build(day,data,book,**kwargs):
+            return {'date':day,'observed_at':a.now(),'verified':True,'research_eligible':False,
+                    'roster':roster,'pairs':{code:{'unit_delta':100,'estimate':1000}},
+                    'scope':{'n':1,'expected':2,'state':'partial','plus':1,'minus':0,'flat':0,
+                    'missing':{'00400A':'unavailable'},'coverage_pct':50,'estimate_twd':1000,
+                    'partial_flow_100m':0.00001}}
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+            root=Path(tmp)
+            for day in (p,d):
+                a.save(root/'daily'/(day+'.json'),{'date':day,'coverage':{'TWSE':900,'TPEx':800}})
+            for name,value in [('fetch',fetch),('collect_official_flow',lambda *args:{}),
+                               ('issuer_snapshots',lambda *args:({},{})),
+                               ('historical_quotes',lambda *args:{}),
+                               ('build_official_observation',build),
+                               ('mis_date_audit',lambda *args:{})]:
+                stack.enter_context(patch.object(a,name,side_effect=value))
+            stack.enter_context(patch.object(e,'directory',return_value=book))
+            a.run(root)
+            first=a.read(root/'aep.json',{})
+            self.assertEqual(f.official_schema_errors(first,d),[])
+            self.assertEqual(first['official_observation']['scope']['n'],1)
+            self.assertEqual(first['cohort'],list(a.COHORT))
+            # Repeat the exact collector called by freshness.recover in its retry.
+            a.run(root)
+            second=a.read(root/'aep.json',{})
+            self.assertEqual(f.official_schema_errors(second,d),[])
+            self.assertEqual(second['official_observation']['pairs'],first['official_observation']['pairs'])
+            self.assertFalse(f.inspect(root,d)['aep']['complete'])

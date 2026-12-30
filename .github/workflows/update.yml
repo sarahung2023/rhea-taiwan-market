@@ -18,6 +18,8 @@ on:
       - 'scripts/margin_split_collect.py'
       - 'scripts/credit_collect.py'
       - 'scripts/aep_collect.py'
+      - 'scripts/premarket.py'
+      - 'scripts/etf_roster.py'
       - 'scripts/aep_issuer_backup.py'
       - 'scripts/overnight_proxy.py'
       - 'scripts/update.py'
@@ -56,7 +58,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Run deterministic offline tests
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/test_aep_bubbles.js
       - name: Fetch public official market sources
         id: collect
         continue-on-error: true
@@ -67,6 +71,8 @@ jobs:
       - name: Collect licensed ETF secondary market observations (independent)
         continue-on-error: true
         run: python scripts/etf_secondary_open.py
+      - name: Validate final ETF output contract after retry
+        run: python scripts/check_freshness.py --require-aep-schema
       - name: Save verified history and audit status
         run: |
           git config user.name "github-actions[bot]"

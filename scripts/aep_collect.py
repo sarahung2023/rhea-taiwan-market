@@ -946,6 +946,33 @@ def revision_review(day, data_dir=None, *, ref="main", load=None, archive=None, 
             'commit_time':commit_time,'search':search}
 
 
+def unavailable_official_observation(day, roster, error, *, observed_at=None):
+    """Explicit unknown status; retain identities only, never an older day's values."""
+    roster={c:v for c,v in (roster or {}).items() if v.get('listed','')<=day}
+    return {'date':day,'observed_at':observed_at or now(),'verified':False,
+            'roster':roster,'pairs':{},'research_eligible':False,
+            'scope':{'state':'unverified_sources','n':0,'expected':len(roster),
+                     'plus':None,'minus':None,'flat':None,'estimate_twd':None,
+                     'partial_flow_100m':None,'coverage_pct':None,
+                     'missing':{c:'官方觀察未驗證：'+str(error)[:160] for c in roster}},
+            'error':str(error)[:200]}
+
+
+def build_official_observation(day, data_dir, book, *, receipts=None):
+    """Single writer for the published descriptive field, including every retry."""
+    from premarket import intelligence
+    review=lambda d,p,official:revision_review(d,p,official=official,receipts=receipts)
+    intel=intelligence(day,data_dir,book,review=review)
+    scope=intel['scopes']['official']
+    return {'date':day,'observed_at':intel['observed_at'],
+            'verified':intel['scope_verified'],'scope':scope,
+            'roster':book['roster'],'pairs':intel['official_pairs'],
+            'research_eligible':False,
+            'roster_verified':book['verified'] and not bool(book.get('pending')),
+            'source_errors':{**book.get('errors',{}),**intel.get('errors',{})},
+            'source_ref':intel.get('ref')}
+
+
 def run(data_dir, *, receipts=None):
     def batch_fetch(path):
         if receipts is None:
@@ -958,6 +985,8 @@ def run(data_dir, *, receipts=None):
     data_dir=Path(data_dir)
     outfile=data_dir/'aep.json'
     previous=read(outfile,{}) or {}
+    prior_roster=previous.get('official_observation',{}).get('roster',{})
+    latest=previous.get('market_date')
     try:
         # Market date is obtained from our own verified two-market records, not the ETF batch label.
         days=[]
@@ -968,7 +997,8 @@ def run(data_dir, *, receipts=None):
                 days.append(p.stem)
         if len(days)<2:
             raise ValueError('等待本站完整上市櫃交易日')
-        official=collect_official_flow(data_dir,days[-1])
+        latest=days[-1]
+        official=collect_official_flow(data_dir,latest)
         # Keep actual dated observations even after the MIS feed rolls to the next day.
         archive=read(data_dir/'aep_official_history'/(days[-1]+'.json'),[]) or []
         valid=[x for x in archive if x.get('date')==days[-1] and x.get('n',0)>0]
@@ -1067,9 +1097,10 @@ def run(data_dir, *, receipts=None):
         result['descriptive']['issuer_errors']=issuer_errors
         result['descriptive']['issuer_backup_coverage']={'enabled_codes':sorted(ISSUER_CODES),'diagnostic_only_codes':sorted(set(issuer_backup.ROUTES)-issuer_backup.ACTIVE_CODES),'fixed_expected':len(COHORT)}
         result['current_scope']=current_scope(data_dir,days,cal,supplemental,live,current_cohort,now())
+        book=None
         try:
             from etf_roster import directory
-            book=directory(latest,prior={'roster':previous.get('official_observation',{}).get('roster',{})})
+            book=directory(latest,prior={'roster':prior_roster})
             if not book['verified'] or book.get('pending') or not book['roster']:
                 raise ValueError('official ETF roster unverified')
             target_days=[latest]
@@ -1084,7 +1115,7 @@ def run(data_dir, *, receipts=None):
                     if old:archive[d]=old
                     continue
                 # Already complete and fully priced historical snapshots are not re-fetched.
-                if d!=latest and old.get('version')=='AEP-STOCK-v2' and old.get('state')=='complete' and not old.get('price_sources',{}).get('missing',0):
+                if d!=latest and old.get('version')=='AEP-STOCK-v2' and old.get('scope')=='official_dynamic' and old.get('roster')==sorted(c for c,v in book['roster'].items() if v['listed']<=d) and old.get('state')=='complete' and not old.get('price_sources',{}).get('missing',0):
                     archive[d]=old
                     continue
                 rec={**rec,'aep_stock_quotes':historical_quotes(d,rec,data_dir)}
@@ -1105,12 +1136,23 @@ def run(data_dir, *, receipts=None):
         except Exception as exc:
             result['stock_monitor']={**previous.get('stock_monitor',{}),'error':str(exc)[:150]}
             result['stock_windows']=previous.get('stock_windows',{})
+        # Both the normal collector and freshness retry commit exactly the same
+        # schema atomically. Failures stay visible instead of silently deleting it.
+        try:
+            if book is None:
+                raise ValueError('official ETF roster unavailable')
+            result['official_observation']=build_official_observation(latest,data_dir,book,receipts=receipts)
+        except Exception as exc:
+            result['official_observation']=unavailable_official_observation(
+                latest,(book or {}).get('roster',prior_roster),exc)
         result['official_flow']['date_audit']=mis_date_audit(data_dir,result['official_flow'])
         save(outfile,result)
         print('AEP observation:',result['market_date'],[(r['date'],r['n'],r['state']) for r in result['rows']])
     except Exception as exc:
         # Preserve verified earlier history and show failure; never relabel old data as today's.
         previous.update({'version':VERSION,'state':'error','checked_at':now(),'last_error':str(exc)[:200]})
+        if latest:
+            previous['official_observation']=unavailable_official_observation(latest,prior_roster,exc)
         if isinstance(previous.get('official_flow'),dict):
             previous['official_flow']['date_audit']=mis_date_audit(data_dir,previous['official_flow'])
         save(outfile,previous)

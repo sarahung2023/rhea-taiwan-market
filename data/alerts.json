@@ -1,5 +1,5 @@
 {
-  "as_of_fetch": "2026-12-30T10:16:15+08:00",
+  "as_of_fetch": "2026-12-30T10:21:47+08:00",
   "items": {
     "TWSE_notice": {
       "source": "https://openapi.twse.com.tw/v1/announcement/notice",
@@ -260,9 +260,94 @@
       "raw_row_count": 31,
       "date_unverified": false,
       "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
+    },
+    "TPEx_disposal": {
+      "source": "https://www.tpex.org.tw/openapi/v1/tpex_disposal_information",
+      "count_parsed": 11,
+      "rows": [
+        {
+          "code": "3259",
+          "name": "鑫創",
+          "raw_date": "1151229",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "3664",
+          "name": "安瑞-KY",
+          "raw_date": "1151229",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "4174",
+          "name": "浩鼎",
+          "raw_date": "1151229",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "4198",
+          "name": "欣大健康",
+          "raw_date": "1151228",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "5212",
+          "name": "凌網",
+          "raw_date": "1151228",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "3259",
+          "name": "鑫創",
+          "raw_date": "1151223",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "7819",
+          "name": "精誠金融",
+          "raw_date": "1151223",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "4198",
+          "name": "欣大健康",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6241",
+          "name": "鑫永洋",
+          "raw_date": "1151222",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "6590",
+          "name": "普鴻",
+          "raw_date": "1151221",
+          "market": "TPEx",
+          "type": "disposal"
+        },
+        {
+          "code": "7717",
+          "name": "萊德光電-KY",
+          "raw_date": "1151217",
+          "market": "TPEx",
+          "type": "disposal"
+        }
+      ],
+      "observed_at": "2026-12-30T10:21:49+08:00",
+      "raw_row_count": 15,
+      "date_unverified": false,
+      "note": "官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單"
     }
   },
-  "errors": {
-    "TPEx_disposal": "official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_disposal_information: The read operation timed out"
-  }
+  "errors": {}
 }

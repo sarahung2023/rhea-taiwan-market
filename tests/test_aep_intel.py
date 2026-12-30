@@ -176,6 +176,9 @@ class IntelTests(unittest.TestCase):
         with ExitStack() as stack:
             stack.enter_context(patch.dict(os.environ,RHEA_AEP_PRIVATE_DIR=str(self.root)))
             stack.enter_context(patch.object(update,'DATA',self.data))
+            stack.enter_context(patch.object(update,'DAILY',self.data/'daily'))
+            stack.enter_context(patch('check_freshness.calendar_target',return_value=(D,None)))
+            stack.enter_context(patch.object(update,'retained_market',return_value=False))
             stack.enter_context(patch.object(update,'update',return_value=0))
             feeds=[stack.enter_context(patch(name+'.run')) for name in
                    ('aep_collect','credit_collect','margin_split_collect','foreign_collect')]
@@ -228,6 +231,10 @@ class IntelTests(unittest.TestCase):
     def test_disabled_default(self):
         with ExitStack() as stack:
             stack.enter_context(patch.dict(os.environ,RHEA_AEP_PRIVATE_DIR=''))
+            stack.enter_context(patch.object(update,'DATA',self.data))
+            stack.enter_context(patch.object(update,'DAILY',self.data/'daily'))
+            stack.enter_context(patch('check_freshness.calendar_target',return_value=(D,None)))
+            stack.enter_context(patch.object(update,'retained_market',return_value=False))
             stack.enter_context(patch.object(update,'update',return_value=1))
             for name in ('credit_collect','margin_split_collect','foreign_collect','aep_collect'):
                 stack.enter_context(patch(name+'.run'))

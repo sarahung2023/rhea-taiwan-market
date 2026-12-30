@@ -1,14 +1,13 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-12-30T09:03:25+08:00",
+  "checked_at": "2026-12-30T09:08:36+08:00",
   "market_date": "2026-12-29",
   "latest_date": "2026-12-29",
   "state": "partial",
   "errors": [
     "OTC quotes: The read operation timed out",
-    "OTC lots: The read operation timed out",
     "2026-12-29 TSE: unpriced lots",
-    "2026-12-29 OTC: OTC margin lots not available for date",
+    "2026-12-29 OTC: OTC quotes not available for date",
     "2026-12-28 TSE: unpriced lots",
     "2026-12-28 OTC: OTC margin lots not available for date",
     "2026-12-24 TSE: unpriced lots",
@@ -405,8 +404,8 @@
     },
     {
       "date": "2026-12-29",
-      "observed_at": "2026-12-30T00:38:40+08:00",
-      "revision_count": 2,
+      "observed_at": "2026-12-30T09:08:22+08:00",
+      "revision_count": 3,
       "markets": {
         "TSE": {
           "balance_yuan": 418522545000.0,
@@ -474,7 +473,7 @@
           },
           "maintenance_pct": null,
           "valuation_status": "missing",
-          "valuation_error": "OTC margin lots not available for date",
+          "valuation_error": "OTC quotes not available for date",
           "maintenance_change_pp": null,
           "balance_change_pct": 0.1196008227317742
         }

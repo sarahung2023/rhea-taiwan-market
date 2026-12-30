@@ -107,7 +107,7 @@ class UnitChecks(unittest.TestCase):
                 if 'STOCK_DAY_ALL' in url:return fake['TWSE_daily']
                 if 'daily_close_quotes' in url:return fake['TPEx_daily']
                 return []
-            with patch.object(u,'DATA',d), patch.object(u,'DAILY',d/'daily'),patch.object(u,'fetch_json',side_effect=fetch), patch.object(u,'fetch_twse_mi_index',side_effect=RuntimeError('synthetic unavailable')):
+            with patch.object(u,'DATA',d), patch.object(u,'DAILY',d/'daily'),patch.object(u,'fetch_json',side_effect=fetch), patch.object(u,'fetch_twse_mi_index',side_effect=RuntimeError('synthetic unavailable')),patch.object(u,'fetch_csv',side_effect=RuntimeError('synthetic unavailable')):
                 self.assertEqual(u.update(),1)
                 self.assertEqual(json.loads(dashboard.read_text())['protected'],True)
                 self.assertFalse(json.loads((d/'status.json').read_text())['ok'])
@@ -145,8 +145,8 @@ class UnitChecks(unittest.TestCase):
                         'ClosingPrice':'101','Change':'1','TradeValue':'1000000'} for i in range(900)]
             ot_quotes=[{'Date':official_day,'SecuritiesCompanyCode':str(2000+i),'CompanyName':f'TPEx{i}',
                         'Close':'99','Change':'-1','TransactionAmount':'1000000'} for i in range(700)]
-            tw_companies=[{'公司代號':str(1000+i),'產業別':str(i%22+1).zfill(2)} for i in range(900)]
-            ot_companies=[{'SecuritiesCompanyCode':str(2000+i),'SecuritiesIndustryCode':str(i%22+1).zfill(2)} for i in range(700)]
+            tw_companies=[{'公司代號':str(1000+i),'產業別':str(i%22+1).zfill(2),'出表日期':official_day} for i in range(900)]
+            ot_companies=[{'SecuritiesCompanyCode':str(2000+i),'SecuritiesIndustryCode':str(i%22+1).zfill(2),'Date':official_day} for i in range(700)]
             def fetch(url,**kw):
                 if 'STOCK_DAY_ALL' in url:return tw_quotes
                 if 'daily_close_quotes' in url:return ot_quotes

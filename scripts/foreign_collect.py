@@ -21,7 +21,15 @@ def parse_tw(x,d):
     r=[r for r in x['data'] if r[0]=='外資及陸資(不含外資自營商)']
     if len(r)!=1:raise ValueError('TW row')
     return amounts(r[0])
+def detail_api_rows(x,d):
+    if not isinstance(x,list) or len(x)!=8 or {iso_roc(r.get('Date')) for r in x}!={d}:
+        raise ValueError('OTC detail OpenAPI date/coverage')
+    return [[r['Investor'].strip(),r['PurchaseAmount'],r['SaleAmount'],r['Net']] for r in x]
 def parse_detail(x,d):
+    if isinstance(x,list):
+        r=[r for r in detail_api_rows(x,d) if r[0]=='外資及陸資(不含自營商)']
+        if len(r)!=1:raise ValueError('OTC detail OpenAPI row')
+        return amounts(r[0])
     if str(x.get('stat')).lower()!='ok' or x.get('date')!=d.replace('-',''):raise ValueError('OTC detail date')
     r=[r for t in x['tables'] if t.get('fields')==['單位名稱','買進金額(元)','賣出金額(元)','買賣超(元)'] for r in t['data'] if r[0].strip()=='外資及陸資(不含自營商)']
     if len(r)!=1:raise ValueError('OTC detail row')

@@ -39,13 +39,17 @@ def parse_market(key,x,day):
                   [('foreign','fn'),('trust','tn'),('dealer','sn'),('total','aan')]}
         return dict(overview_100m=overview,close=z['c'],change=z['dif'],pct=round(z['dif']*100/(z['c']-z['dif']),4),
                     amount_100m=z['val'])
+    if isinstance(x,list) and key=='TPEx_institutions':
+        x={'date':day.replace('-',''),'stat':'ok','tables':[{'fields':['單位名稱','買進金額(元)','賣出金額(元)','買賣超(元)'],'data':foreign.detail_api_rows(x,day)}]}
     if update.iso_date(x['date'])!=day or x['stat'].lower()!='ok':
         raise ValueError('stale or invalid '+key)
     if key=='TWSE':
         tables=x['tables']
         idx=next(r for t in tables for r in t.get('data',[]) if r[0]=='發行量加權股價指數')
         total=next(r for t in tables for r in t.get('data',[]) if r[0]=='總計(1~15)')
-        return dict(close=update.num(idx[1]),pct=update.num(idx[4]),amount_yuan=update.num(total[1]),
+        sign=('-' if '>-<' in idx[2] or idx[2].strip()=='-' else '+')
+        pct=update.num(idx[4])
+        return dict(close=update.num(idx[1]),pct=-abs(pct) if pct is not None and sign=='-' else pct,amount_yuan=update.num(total[1]),
                     quotes=breadth(update.parse_twse_mi_index(x,day),key))
     if key=='TPEx':
         table=next(t for t in x['tables'] if t['title']=='上櫃股票行情')
@@ -89,7 +93,7 @@ def markets(day,fetch=etf.read_url,only=None):
                         raise ValueError('mixed or stale quotes')
                     values=dict(quotes=breadth(x,key))
                 else:
-                    trial['source_date']=update.iso_date(x.get('dataDate',x.get('date')))
+                    trial['source_date']=update.iso_date(x[0]['Date'] if isinstance(x,list) and x else x.get('dataDate',x.get('date')))
                     values=parse_market(key,x,day)
                 if None in values.values():
                     raise ValueError('missing values')

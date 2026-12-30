@@ -5,6 +5,8 @@
 """
 from __future__ import annotations
 import json
+import csv
+import io
 import math
 import re
 import sys
@@ -26,8 +28,12 @@ SOURCES = {
     'TWSE_daily_backup': 'https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX',
     'TPEx_daily': 'https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes',
     'TPEx_daily_backup': 'https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes',
+    'TPEx_daily_csv': 'https://www.tpex.org.tw/web/stock/aftertrading/daily_close_quotes/stk_quote_result.php?l=zh-tw&o=data',
+    'TWSE_daily_csv': 'https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data',
     'TWSE_companies': 'https://openapi.twse.com.tw/v1/opendata/t187ap03_L',
     'TPEx_companies': 'https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O',
+    'TWSE_companies_csv': 'https://mopsfin.twse.com.tw/opendata/t187ap03_L.csv',
+    'TPEx_companies_csv': 'https://mopsfin.twse.com.tw/opendata/t187ap03_O.csv',
     'TWSE_notice': 'https://openapi.twse.com.tw/v1/announcement/notice',
     'TWSE_disposal': 'https://openapi.twse.com.tw/v1/announcement/punish',
     'TPEx_notice': 'https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information',
@@ -64,27 +70,106 @@ def fetch_json(url, timeout=28, attempts=2):
             if i+1<attempts: time.sleep(1.5)
     raise RuntimeError(f'official feed unavailable: {url}: {last}')
 
-def fetch_tpex_quotes():
-    """Use only official quote endpoints; validate the backup independently.
+def fetch_csv(url,timeout=22):
+    """CSV OGL alternate: bounded response, explicit header and no HTML."""
+    req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'text/csv,*/*'})
+    with urllib.request.urlopen(req,timeout=timeout) as r:
+        if r.status!=200: raise ValueError('HTTP '+str(r.status))
+        raw=r.read(20_000_001)
+    if len(raw)>20_000_000:raise ValueError('excessive payload')
+    for encoding in ('utf-8-sig','cp950'):
+        try:text=raw.decode(encoding);break
+        except UnicodeDecodeError:continue
+    else:raise ValueError('invalid CSV encoding')
+    if text.lstrip().startswith('<'):raise ValueError('HTML instead of CSV')
+    reader=csv.DictReader(io.StringIO(text))
+    if not reader.fieldnames or len(reader.fieldnames)<4:raise ValueError('CSV schema')
+    return [{str(k).strip():v for k,v in row.items() if k is not None} for row in reader]
 
-    Never repair malformed JSON by guessing or silently skipping broken lines.
-    This second endpoint is separately documented by TPEx as daily close quotes.
-    """
-    problems=[]
-    for key in ('TPEx_daily','TPEx_daily_backup'):
+def csv_quotes(rows,market):
+    maps={
+       'TWSE':{'Date':'日期','Code':'證券代號','Name':'證券名稱','ClosingPrice':'收盤價',
+               'OpeningPrice':'開盤價','Change':'漲跌價差','TradeValue':'成交金額','TradeVolume':'成交股數'},
+       'TPEx':{'Date':'資料日期','SecuritiesCompanyCode':'代號','CompanyName':'名稱','Close':'收盤',
+               'Open':'開盤','Change':'漲跌','TransactionAmount':'成交金額','TradingShares':'成交股數',
+               'NextReferencePrice':'次日參考價'}}
+    keys=maps[market]
+    if not rows or not set(keys.values())<=set(rows[0]):raise ValueError('official quote CSV schema mismatch')
+    return [{a:r.get(b) for a,b in keys.items()} for r in rows]
+
+def route_trace(key,url,trace,reader,validator):
+    """Trace every actual attempt; success always requires the feed validator."""
+    item={'key':key,'url':url,'tier':'A','attempted_at':now_iso()}
+    trace.append(item)
+    try:
+        value=reader()
+        result=validator(value)
+        item.update(state='ok',observed_at=now_iso())
+        return result
+    except Exception as e:
+        item.update(state='failed',error=type(e).__name__+': '+str(e)[:260])
+        raise
+
+def quote_check(rows,market,target=None):
+    day=qdate(rows)
+    if target and day!=target:raise ValueError(f'quote date mismatch {day} expected {target}')
+    if len(normalize(rows,market))<(800 if market=='TWSE' else 600):
+        raise ValueError('quote coverage insufficient')
+    return rows,day
+
+def quote_routes(market,target,trace,keys):
+    from source_chain import choose
+    routes=[{'key':k,'url':twse_mi_url(target) if k=='TWSE_daily_backup' else SOURCES[k],
+             'tier':'A','qualified':True,'public_rights':True} for k in keys]
+    def reader(route):
+        k=route['key'];url=route['url']
+        if k.endswith('_csv'):rows=csv_quotes(fetch_csv(url),market)
+        elif k=='TWSE_daily_backup':rows=fetch_twse_mi_index(target)
+        else:rows=fetch_json(url)
+        rows,day=quote_check(rows,market,target)
+        return {'date':day,'scope':market+' full day quotes','unit':'TWD price, shares','values':rows}
+    selected=choose(routes,reader,target,market+' full day quotes','TWD price, shares')
+    trace.extend(selected['attempts'])
+    if selected['data'] is None:
+        raise RuntimeError(market+' qualified official quotes unavailable: '+' | '.join(x.get('error','') for x in selected['attempts']))
+    d=selected['data'];return d['values'],selected['attempts'][-1]['key'],d['date']
+
+def fetch_tpex_quotes(target=None,trace=None):
+    return quote_routes('TPEx',target,[] if trace is None else trace,
+                        ('TPEx_daily','TPEx_daily_csv'))
+
+def fetch_twse_quotes(target,trace):
+    keys=('TWSE_daily','TWSE_daily_csv')+(('TWSE_daily_backup',) if target else ())
+    return quote_routes('TWSE',target,trace,keys)
+
+def master_csv(rows,market):
+    if market=='TWSE':return rows
+    required=('公司代號','產業別','已發行普通股數或TDR原股發行股數','出表日期')
+    if not rows or not set(required)<=set(rows[0]):raise ValueError('company CSV schema')
+    return [{'SecuritiesCompanyCode':r['公司代號'],'SecuritiesIndustryCode':r['產業別'],
+             'IssueShares':r['已發行普通股數或TDR原股發行股數'],'Date':r['出表日期']} for r in rows]
+
+def master_check(rows,market,target):
+    dates={iso_date(r.get('Date') or r.get('出表日期')) for r in rows if r.get('Date') or r.get('出表日期')}
+    # Catalog is an official as-of master, not a trading table. Record its own date.
+    # In live updates reject future-dated or older than ten calendar days.
+    if (not dates or any(not (r.get('Date') or r.get('出表日期')) for r in rows) or len(dates)!=1 or max(dates)>datetime.now(TWN).date().isoformat() or
+                  (date.fromisoformat(target)-date.fromisoformat(min(dates))).days>10):
+        raise ValueError('catalog report date mixed/future/stale')
+    result=companies(rows,market)
+    return result,next(iter(dates),None)
+
+def fetch_catalog(market,target,trace):
+    for key in (market+'_companies',market+'_companies_csv'):
         url=SOURCES[key]
         try:
-            rows=fetch_json(url)
-            day=qdate(rows)
-            valid=normalize(rows,'TPEx')
-            if len(valid)<600:
-                raise ValueError(f'quote coverage insufficient: {len(valid)}')
-            return rows, key, day
-        except (RuntimeError, ValueError, KeyError, TypeError) as exc:
-            problems.append(f'{key}: {str(exc)[:230]}')
-    raise RuntimeError('TPEx primary and backup both failed; '+ ' | '.join(problems))
-
-
+            rows,report_day=route_trace(key,url,trace,
+                lambda:master_csv(fetch_csv(url),market) if key.endswith('_csv') else fetch_json(url),
+                lambda r:master_check(r,market,target))
+            trace[-1]['source_date']=report_day
+            return rows,key
+        except Exception:continue
+    raise RuntimeError(market+' company master unavailable: '+' | '.join(r.get('error','') for r in trace[-2:]))
 
 def parse_twse_mi_index(payload, requested_date):
     """Convert official date-scoped TWSE MI_INDEX ALLBUT0999 into standard quote rows.
@@ -125,19 +210,23 @@ def parse_twse_mi_index(payload, requested_date):
             else: continue
             open_index=next((i for i,f in enumerate(found['fields']) if '開盤價' in str(f)),None)
             opening=plain(record[open_index]) if open_index is not None else ''
+            volume_index=next((i for i,f in enumerate(found['fields']) if '成交股數' in str(f)),None)
+            volume=plain(record[volume_index]) if volume_index is not None else ''
             result.append({'Date':requested_date.replace('-',''),
                            'Code':code,'Name':name,'ClosingPrice':price,'OpeningPrice':opening,
-                           'Change':str(value),'TradeValue':amount})
+                           'Change':str(value),'TradeValue':amount,'TradeVolume':volume})
         except (IndexError,ValueError,TypeError,KeyError):
             continue
     if len(result)<800:
         raise ValueError(f'TWSE backup quote rows insufficient: {len(result)}')
     return result
 
-def fetch_twse_mi_index(target_date):
-    date_arg=target_date.replace('-','')
+def twse_mi_url(target_date):
     from urllib.parse import urlencode
-    url=SOURCES['TWSE_daily_backup']+'?'+urlencode({'date':date_arg,'type':'ALLBUT0999','response':'json'})
+    return SOURCES['TWSE_daily_backup']+'?'+urlencode({'date':target_date.replace('-',''),'type':'ALLBUT0999','response':'json'})
+
+def fetch_twse_mi_index(target_date):
+    url=twse_mi_url(target_date)
     req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json','Cache-Control':'no-cache'})
     with urllib.request.urlopen(req,timeout=35) as response:
         if response.status!=200: raise ValueError('TWSE backup HTTP status: '+str(response.status))
@@ -166,9 +255,8 @@ def iso_date(x):
 
 def qdate(rows):
     if not isinstance(rows,list) or len(rows)<100: raise ValueError('price rows insufficient (<100)')
-    sample=rows[:min(60,len(rows))]
-    dates=[iso_date(r['Date']) for r in sample if isinstance(r,dict) and r.get('Date')]
-    if len(dates)<40 or len(set(dates))!=1: raise ValueError('price data dates missing/mixed')
+    dates=[iso_date(r['Date']) for r in rows if isinstance(r,dict) and r.get('Date')]
+    if len(dates)<100 or len(dates)!=len(rows) or len(set(dates))!=1: raise ValueError('price data dates missing/mixed')
     return dates[0]
 
 def normalize(rows, market):
@@ -290,42 +378,64 @@ def notices(rows, market, label):
             if re.fullmatch(r'\d{4}',v): code=v;break
         if not code: continue
         name=next((str(r[k]).strip() for k in ('證券名稱','股票名稱','名稱','Name','CompanyName','SecuritiesName') if r.get(k)), '')
-        day=next((str(r[k]).strip() for k in ('日期','公告日期','處置開始日期','公告日','Date','PublishDate','DisposalDate') if r.get(k)), '')
+        day=next((str(r[k]).strip() for k in ('日期','公告日期','公布日期','處置開始日期','公告日','Date','PublishDate','DisposalDate') if r.get(k)), '')
         out.append({'code':code,'name':name,'raw_date':day,'market':market,'type':label})
         if len(out)>=60:break
     return out
 
-def update():
-    DATA.mkdir(exist_ok=True);DAILY.mkdir(exist_ok=True)
-    events=[]
-    try:
-        raw={'TWSE_daily':fetch_json(SOURCES['TWSE_daily'])}
-        raw['TPEx_daily'],tpex_feed,tpex_day=fetch_tpex_quotes()
-        for key in ('TWSE_companies','TPEx_companies'):
-            raw[key]=fetch_json(SOURCES[key])
-        days={'TWSE':qdate(raw['TWSE_daily']),'TPEx':tpex_day}
-        twse_feed='TWSE_daily'
-        if days['TWSE']!=days['TPEx']:
+def refresh_alerts(only_missing=False):
+    old={}
+    if only_missing:
+        try:old=json.loads((DATA/'alerts.json').read_text())
+        except (OSError,ValueError):pass
+    alerts={'as_of_fetch':now_iso(),'items':dict(old.get('items',{})),'errors':{}}
+    # Every retained source retains its actual old observation time.
+    for r in alerts['items'].values():r.setdefault('observed_at',old.get('as_of_fetch'))
+    for market in ('TWSE','TPEx'):
+        for typ in ('notice','disposal'):
+            key=market+'_'+typ
+            if only_missing and key in alerts['items'] and key not in old.get('errors',{}):
+                continue
             try:
-                raw['TWSE_daily']=fetch_twse_mi_index(days['TPEx'])
-                days['TWSE']=qdate(raw['TWSE_daily'])
-                twse_feed='TWSE_daily_backup'
-            except Exception as backup_error:
-                raise ValueError(f'TWSE/TPEx different dates: {days}; official TWSE backup unavailable: {backup_error}') from backup_error
-        if days['TWSE']!=days['TPEx']: raise ValueError(f'TWSE/TPEx different dates after backup: {days}')
-        day=days['TWSE']
+                feed=fetch_json(SOURCES[key],attempts=1)
+                parsed=notices(feed,market,typ)
+                alerts['items'][key]={'source':SOURCES[key],'count_parsed':len(parsed),'rows':parsed,
+                    'observed_at':now_iso(),'raw_row_count':len(feed),
+                    'date_unverified':not any(x.get('raw_date') for x in parsed),
+                    'note':'官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單'}
+            except Exception as e:
+                alerts['errors'][key]=str(e)[:240]
+    save_json(DATA/'alerts.json',alerts)
+    return alerts
+
+def update(expected=None):
+    DATA.mkdir(exist_ok=True);DAILY.mkdir(exist_ok=True)
+    events=[]; trace=[]
+    try:
+        raw={}
+        raw['TPEx_daily'],tpex_feed,tpex_day=fetch_tpex_quotes(expected,trace)
+        trace[-1]['source_date']=tpex_day
+        raw['TWSE_daily'],twse_feed,day=fetch_twse_quotes(expected or tpex_day,trace)
+        trace[-1]['source_date']=day
+        if day!=tpex_day:raise ValueError('TWSE/TPEx different dates')
         tdate=date.fromisoformat(day); today=datetime.now(TWN).date()
         if tdate>today: raise ValueError('future trading date in official feed')
         if (today-tdate).days>10: raise ValueError(f'official market snapshot too stale: {day}')
         qs={m:normalize(raw[f'{m}_daily'],m) for m in ('TWSE','TPEx')}
-        cs={m:companies(raw[f'{m}_companies'],m) for m in ('TWSE','TPEx')}
+        cs={}; catalogs={}
+        for market in ('TWSE','TPEx'):
+            cs[market],key=fetch_catalog(market,day,trace)
+            catalogs[market]=SOURCES[key]
         if len(qs['TWSE'])<800 or len(qs['TPEx'])<600: raise ValueError(f'quote coverage insufficient {len(qs["TWSE"])}+{len(qs["TPEx"])}')
         theme=json.loads(THEMES.read_text(encoding='utf-8'))
         record=daily_result(day,qs,cs,theme['groups'])
         record['theme_version']=theme['version']
         # Same-day official prices, separate from legacy sector return calculation.
         record['aep_stock_quotes']={m:{c:{'close':q['close']} for c,q in qs[m].items() if c in cs[m]} for m in ('TWSE','TPEx')}
-        record['quote_sources']={'TWSE':SOURCES[twse_feed],'TPEx':SOURCES[tpex_feed]}
+        record['quote_sources']={'TWSE':twse_mi_url(day) if twse_feed=='TWSE_daily_backup' else SOURCES[twse_feed],'TPEx':SOURCES[tpex_feed]}
+        record['catalog_sources']=catalogs
+        record['source_trace']=trace
+        record['observed_at']=now_iso()
         # Active cohort is chosen from T-1 traded value, never by T intraday outcome.
         prior_files=sorted(p for p in DAILY.glob('????-??-??.json') if p.stem<day)
         previous=None
@@ -350,38 +460,53 @@ def update():
         events.append('TWSE/TPEx同日報價、公司名冊及覆蓋率驗證通過')
         if twse_feed=='TWSE_daily_backup':
             events.append('上市主要端點日期延遲；使用證交所指定日期收盤行情並通過完整驗證')
-        if tpex_feed=='TPEx_daily_backup':
+        if tpex_feed!='TPEx_daily':
             events.append('櫃買主要端點失效；已改用官方備援收盤行情且通過格式/覆蓋率/同日檢查')
-        outcome='ok' if tdate==today else 'stale'
+        outcome='ok' if (day==expected if expected else tdate==today) else 'stale'
         if outcome=='stale': events.append('API仍停留於'+day+'，網頁顯示實際資料日')
-        # Optional announcement feeds do not block valid daily-price snapshots.
-        alerts={'as_of_fetch':now_iso(),'items':{},'errors':{}}
-        for market in ('TWSE','TPEx'):
-            for typ in ('notice','disposal'):
-                key=market+'_'+typ
-                try:
-                    feed=fetch_json(SOURCES[key],attempts=1)
-                    parsed=notices(feed,market,typ)
-                    alerts['items'][key]={'source':SOURCES[key],'count_parsed':len(parsed),'rows':parsed,
-                                           'note':'官方公告快照；日期與適用期間需以原始公告核對，非今日正在處置的完整清單'}
-                except Exception as e:
-                    alerts['errors'][key]=str(e)[:240]
-        save_json(DATA/'alerts.json',alerts)
+        # Optional announcements are independent and never block verified daily snapshots.
+        alerts=refresh_alerts()
         save_json(DATA/'status.json',{'ok':True,'state':outcome,'at':now_iso(),'date':day,
-                                     'messages':events,'alert_errors':list(alerts['errors'])})
+                                     'messages':events,'alert_errors':list(alerts['errors']),'target':expected,'source_trace':trace})
         print(f'OK date={day} state={outcome} coverage={record["coverage"]} sectors={len(record["sectors"])}')
     except Exception as e:
         # Keep the previously verified dashboard untouched; surface only the failure.
         save_json(DATA/'status.json',{'ok':False,'state':'error','at':now_iso(),
-                                     'error':str(e)[:350],
+                                     'error':str(e)[:350],'target':expected,'source_trace':trace,
                                      'message':'不更新輪動排行榜，保留上次通過檢查的資料。'})
         print('ERROR: '+str(e),file=sys.stderr)
         return 1
     return 0
 
+def retained_market(expected):
+    if not expected or datetime.now(TWN).hour>=15:return False
+    try:
+        status=json.loads((DATA/'status.json').read_text())
+        dash=json.loads((DATA/'dashboard.json').read_text())
+        current=json.loads((DAILY/(expected+'.json')).read_text())
+        if not (status.get('ok') is True and status.get('date')==expected and
+                dash['dates'][-1]==expected and current.get('date')==expected and
+                current.get('observed_at') and current.get('source_trace') and
+                current['coverage']['TWSE']>=800 and current['coverage']['TPEx']>=600 and
+                current.get('turnover_study',{}).get('status')=='ok'):
+            return False
+        # Intact same-day daily file is already verified; original observation stays intact.
+        alerts=refresh_alerts(only_missing=True)
+        status.update(state='retained_verified',last_health_check=now_iso(),target=expected,alert_errors=list(alerts['errors']))
+        save_json(DATA/'status.json',status)
+        print('ROTATION RETAINED exact-date verified snapshot',expected)
+        return True
+    except (KeyError,ValueError,OSError,IndexError,TypeError):return False
+
 def daily():
     import os
-    result=update()
+    expected=None
+    try:
+        from check_freshness import calendar_target
+        expected,_=calendar_target()
+    except Exception as exc:
+        print('Calendar target unavailable:',str(exc)[:150])
+    result=0 if retained_market(expected) else update(expected)
     private=os.environ.get('RHEA_AEP_PRIVATE_DIR')
     receipts={} if private else None
     # Independent optional public ETF feed; a feed failure cannot alter verified market rankings.

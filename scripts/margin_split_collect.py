@@ -245,6 +245,12 @@ def run(data, target=None, previous=None):
     except Exception as e:b=[];bh=None;errors.append('OTC lots: '+str(e)[:180])
     budget=iter(range(10))
     for day in reversed(targets):
+        old=read(folder/(day+'.json')) or []
+        # Historical verified balances are already final for the daily information scope.
+        # Keep existing estimates and raw history without re-collecting old rows.
+        if day!=targets[-1] and old and old[-1].get('date')==day and all(
+            all(old[-1].get('markets',{}).get(m,{}).get(k) is not None for k in ('balance_yuan','change_yuan'))
+            for m in ('TSE','OTC')):continue
         for market,collect in [('TSE',lambda:tse(day,budget)),('OTC',lambda:otc(day,amounts[day],ah,q,qh,b,bh))]:
             try:
                 raw=collect();history(folder,day,market,raw)

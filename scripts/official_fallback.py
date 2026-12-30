@@ -13,7 +13,10 @@ ROUTES={
 def candidates(url):
     u=urlsplit(url)
     out=[url]
-    if u.scheme!='https' or u.netloc!='www.twse.com.tw':return out
+    if u.scheme!='https':return out
+    if u.netloc=='www.tpex.org.tw' and u.path=='/www/zh-tw/insti/summary':
+        return out+['https://www.tpex.org.tw/openapi/v1/tpex_3insti_summary']
+    if u.netloc!='www.twse.com.tw':return out
     for route in ROUTES.get(u.path,()):
         if route=='mirror':out.append(urlunsplit(u._replace(netloc='wwwc.twse.com.tw')))
         elif route=='legacy':out.append(urlunsplit(u._replace(path='/exchangeReport/'+u.path.split('/')[-1])))

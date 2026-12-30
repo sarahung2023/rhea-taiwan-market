@@ -25,6 +25,8 @@ on:
       - 'scripts/update.py'
       - 'scripts/publish.py'
       - 'scripts/check_freshness.py'
+      - 'scripts/site_health.py'
+      - 'scripts/source_chain.py'
       - 'scripts/official_fallback.py'
       - 'config/themes.json'
       - 'tests/**'
@@ -37,6 +39,8 @@ on:
     - cron: '17 23 * * 0'
     # Independent earlier opportunity (Taipei Mon–Fri 06:07), stagger minute to reduce contention.
     - cron: '7 22 * * 0-4'
+    # Sara-approved full premarket refresh, Taipei 07:00 daily; 07:17 retained as backup.
+    - cron: '0 23 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -65,14 +69,14 @@ jobs:
         id: collect
         continue-on-error: true
         run: python scripts/update.py
-      - name: Check four-feed freshness and retry incomplete collectors once
+      - name: Check target trading date and retry incomplete collectors once
         continue-on-error: true
         run: python scripts/check_freshness.py
       - name: Collect licensed ETF secondary market observations (independent)
         continue-on-error: true
         run: python scripts/etf_secondary_open.py
-      - name: Validate final ETF output contract after retry
-        run: python scripts/check_freshness.py --require-aep-schema
+      - name: Validate published contracts and finalize all public-feed health
+        run: python scripts/check_freshness.py --validate-final
       - name: Save verified history and audit status
         run: |
           git config user.name "github-actions[bot]"
@@ -80,6 +84,8 @@ jobs:
           git add data/
           if ! git diff --cached --quiet; then
             git commit -m "public daily market snapshot and status"
+            # Concurrency serializes workers; a concurrent human code change must
+            # not silently deploy an older checkout. No force push.
             git push origin HEAD:main
           fi
       - name: Build public website bundle

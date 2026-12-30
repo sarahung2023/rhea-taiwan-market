@@ -90,19 +90,32 @@ def parse_holders(rows,cohort=COHORT):
     if not out:raise ValueError('no valid B25 holder distributions')
     return out
 PARSERS={'nav':parse_nav,'quotes':parse_quotes,'holders':parse_holders}
-def get_source(name,cohort=COHORT):
-    meta=SOURCES[name];errors=[]
+def get_source(name,cohort=COHORT,target=None):
+    meta=SOURCES[name];errors=[];best=None
     for url in (meta['url'],meta.get('backup')):
         if not url:continue
         try:
             req=urllib.request.Request(url,headers={'User-Agent':'RHEA-open-data-observation/1.0','Accept':'*/*'})
             with urllib.request.urlopen(req,timeout=18) as res:raw=res.read(20_000_001)
             if len(raw)>20_000_000:raise ValueError('payload limit')
-            rr=records(raw)
-            vals=PARSERS[name](rr,cohort)
-            return vals,{'state':'ok','url':url,'observed_at':stamp(),'hash':hashlib.sha256(raw).hexdigest(),'dates':sorted({d for d,c in vals}),'n':len(vals),'errors':errors}
+            vals=PARSERS[name](records(raw),cohort)
+            dates=sorted({d for d,c in vals if not target or d<=target})
+            use=dates[-1] if dates else None
+            matched=sum(d==use for d,c in vals)
+            enough=not target or (name=='holders' and use and (date.fromisoformat(target)-date.fromisoformat(use)).days<=8 or use==target)
+            complete=bool(enough and matched==len(cohort))
+            info={'state':'ok' if complete else 'partial_or_stale','url':url,'observed_at':stamp(),
+                  'hash':hashlib.sha256(raw).hexdigest(),'dates':dates,'n':len(vals),'target_date':target,
+                  'effective_date':use,'matched_n':matched,'expected_n':len(cohort),'errors':list(errors)}
+            if complete:return vals,info
+            errors.append(url+': exact-date/weekly coverage '+str(use)+' '+str(matched)+'/'+str(len(cohort)))
+            # Prefer demanded date over older data, then larger same-date coverage.
+            quality=(use or '',matched)
+            if best is None or quality>best[0]:best=(quality,vals,info)
         except Exception as exc:errors.append(url+': '+str(exc)[:450])
-    return {},{'state':'error','observed_at':stamp(),'errors':errors}
+    if best:
+        return best[1],{**best[2],'errors':errors}
+    return {},{'state':'error','observed_at':stamp(),'errors':errors,'target_date':target}
 def assemble(previous,results,target,observed_at,roster=None):
     cohort=tuple(sorted(roster)) if roster is not None else COHORT
     def members(d):
@@ -139,12 +152,12 @@ def run(data):
     from etf_roster import directory
     book=directory(target,prior={'roster':previous.get('roster',{})})
     if not book['verified'] or book.get('pending') or not book['roster']:
-        previous.update(checked_at=stamp(),roster_status='unverified')
+        previous.update(checked_at=stamp(),roster_status='unverified',roster_errors=book.get('errors',{}),requested_market_date=target)
         save(path,previous)
         return previous
     roster=book['roster']
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results=dict(zip(SOURCES,pool.map(lambda name:get_source(name,tuple(roster)),SOURCES)))
+        results=dict(zip(SOURCES,pool.map(lambda name:get_source(name,tuple(roster),target),SOURCES)))
     obj=assemble(previous,results,target,stamp(),roster);obj['roster_status']='verified';save(path,obj)
     print('ETF OPEN',json.dumps({'target':target,'status':obj['status'],'daily':[{k:v for k,v in x.items() if k!='rows'} for x in obj['daily'][:3]],'weekly':[{k:v for k,v in x.items() if k!='rows'} for x in obj['weekly'][:2]]},ensure_ascii=False))
     return obj

@@ -30,6 +30,11 @@ def target_day(cal,now):
         d-=timedelta(days=1)
     raise ValueError('no covered market date')
 
+def calendar_target(now=None):
+    cal,_=fetch('data/trading_calendar.json')
+    if cal.get('schema_version')!=1:raise ValueError('calendar schema')
+    return target_day(cal,now or datetime.now(TWN)),cal
+
 def official_schema_errors(doc, day):
     """Structural gate: authentic source gaps may publish, malformed output may not."""
     errors=[]
@@ -128,9 +133,7 @@ def recover(data=ROOT):
     data=Path(data); now=datetime.now(TWN)
     day=latest_market(data); target=None; notes=[]; attempted=[]
     try:
-        cal,_=fetch('data/trading_calendar.json')
-        if cal.get('schema_version')!=1:raise ValueError('calendar schema')
-        target=target_day(cal,now)
+        target,cal=calendar_target(now)
     except Exception as e:notes.append('calendar not available: '+str(e)[:150])
     before=inspect(data,target or day)
     # One bounded retry, only for a verified target. Never relabel a stale day.
@@ -138,6 +141,7 @@ def recover(data=ROOT):
         if day!=target:notes.append('market date differs from calendar target; AEP still requires verified quotes')
         for k,mod in [('credit','credit_collect'),('margin_split','margin_split_collect'),('foreign','foreign_collect'),('aep','aep_collect')]:
             if before[k]['complete']:continue
+            if k=='aep' and all(m in ('3d stock window','5d stock window') for m in before[k]['missing']):continue
             if k=='aep' and day!=target:continue
             attempted.append(k)
             try:
@@ -211,7 +215,7 @@ def directory_check(result):
 
 if __name__=='__main__':
     import sys
-    if '--require-aep-schema' in sys.argv:
+    if '--require-aep-schema' in sys.argv or '--validate-final' in sys.argv:
         doc=read(ROOT/'aep.json')
         day=latest_market(ROOT)
         errors=official_schema_errors(doc,day)
@@ -220,9 +224,15 @@ if __name__=='__main__':
         if errors:
             print('::error::ETF output contract failed: '+ '; '.join(errors))
             sys.exit(1)
+        if '--validate-final' in sys.argv:
+            from site_health import finalize
+            result=finalize(ROOT)
+            if result['contract_errors']:
+                print('::error::Public health contract failed: '+ '; '.join(result['contract_errors']))
+                sys.exit(1)
         print('ETF output contract passed; coverage:',doc['official_observation']['scope']['state'],
               doc['official_observation']['scope']['n'],doc['official_observation']['scope']['expected'])
         sys.exit(0)
     result=recover()
-    if os.environ.get('GITHUB_ACTIONS')=='true' and not directory_check(result):
+    if os.environ.get('GITHUB_ACTIONS')=='true' and not result.get('feeds',{}).get('aep',{}).get('official_observation',{}).get('verified'):
         print('::warning::ETF directory verification incomplete. Run the companion check.')

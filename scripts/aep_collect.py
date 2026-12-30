@@ -969,6 +969,7 @@ def build_official_observation(day, data_dir, book, *, receipts=None):
             'roster':book['roster'],'pairs':intel['official_pairs'],
             'research_eligible':False,
             'roster_verified':book['verified'] and not bool(book.get('pending')),
+            'roster_sources':book.get('markets',{}),
             'source_errors':{**book.get('errors',{}),**intel.get('errors',{})},
             'source_ref':intel.get('ref')}
 

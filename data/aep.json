@@ -1,7 +1,7 @@
 {
   "version": "AEP-B25-v0.1-20261125",
   "state": "ok",
-  "checked_at": "2026-12-30T00:38:49+08:00",
+  "checked_at": "2026-12-30T08:58:12+08:00",
   "source": "https://github.com/nctuwanglin/active-etf",
   "cohort": [
     "00400A",
@@ -356,7 +356,9 @@
     "aep1": null,
     "research_only": true,
     "source_hash": "887e3435331e5324fec79b818d209c83f373400cd4a24bf2488f387139565eb0",
-    "checked_at": "2026-12-30T00:38:49+08:00",
+    "checked_at": "2026-12-30T08:58:12+08:00",
+    "latest_attempt_n": 0,
+    "latest_attempt_state": "partial",
     "date_audit": {
       "status": "DATE_BASIS_HOLD",
       "eligible_for_weather": false,
@@ -383,7 +385,7 @@
   },
   "descriptive": {
     "date": "2026-12-29",
-    "observed_at": "2026-12-30T00:38:49+08:00",
+    "observed_at": "2026-12-30T08:58:12+08:00",
     "n": 24,
     "expected": 25,
     "state": "partial",
@@ -875,7 +877,7 @@
     "version": "AEP-STOCK-v2",
     "date": "2026-12-29",
     "previous_date": "2026-12-28",
-    "observed_at": "2026-12-30T00:38:52+08:00",
+    "observed_at": "2026-12-30T08:58:15+08:00",
     "n": 25,
     "expected": 27,
     "state": "partial",
@@ -8205,5 +8207,270 @@
       "stocks": [],
       "sectors": []
     }
+  },
+  "official_observation": {
+    "date": "2026-12-29",
+    "observed_at": "2026-12-30T08:58:16+08:00",
+    "verified": true,
+    "scope": {
+      "n": 25,
+      "expected": 27,
+      "state": "partial",
+      "used_revision": false,
+      "missing": {
+        "00400A": "缺少可配對快照；未驗證全基金股數，僅有籃子資料不可替用；不在上游追蹤名單",
+        "00996A": "Mega PCF HTTPError HTTP Error 403: Forbidden；不在上游追蹤名單"
+      },
+      "estimate_twd": 580380000.0,
+      "partial_flow_100m": 5.8038,
+      "coverage_pct": 92.59,
+      "upstream_overlap": 25,
+      "plus": 7,
+      "minus": 3,
+      "flat": 15
+    },
+    "roster": {
+      "00400A": {
+        "name": "主動國泰動能高息",
+        "listed": "2026-04-09",
+        "market": "TWSE"
+      },
+      "00401A": {
+        "name": "主動摩根台灣鑫收",
+        "listed": "2026-04-10",
+        "market": "TWSE"
+      },
+      "00403A": {
+        "name": "主動統一升級50",
+        "listed": "2026-05-12",
+        "market": "TWSE"
+      },
+      "00404A": {
+        "name": "主動聯博動能50",
+        "listed": "2026-06-09",
+        "market": "TWSE"
+      },
+      "00405A": {
+        "name": "主動富邦台灣龍耀",
+        "listed": "2026-06-09",
+        "market": "TWSE"
+      },
+      "00406A": {
+        "name": "主動中信台灣收益",
+        "listed": "2026-06-11",
+        "market": "TWSE"
+      },
+      "00407A": {
+        "name": "主動凱基台灣",
+        "listed": "2026-06-24",
+        "market": "TWSE"
+      },
+      "00408A": {
+        "name": "主動第一金優股息",
+        "listed": "2026-07-15",
+        "market": "TWSE"
+      },
+      "00410A": {
+        "name": "主動永豐科技趨勢",
+        "listed": "2026-08-03",
+        "market": "TWSE"
+      },
+      "00413A": {
+        "name": "主動玉山關鍵科技",
+        "listed": "2026-11-11",
+        "market": "TWSE"
+      },
+      "00415A": {
+        "name": "主動群益核心50",
+        "listed": "2026-10-20",
+        "market": "TWSE"
+      },
+      "00416A": {
+        "name": "主動台新臺灣中小",
+        "listed": "2026-11-03",
+        "market": "TWSE"
+      },
+      "00418A": {
+        "name": "主動復華台灣新星",
+        "listed": "2026-11-11",
+        "market": "TWSE"
+      },
+      "00419A": {
+        "name": "主動施羅德AI台股",
+        "listed": "2026-11-26",
+        "market": "TWSE"
+      },
+      "00980A": {
+        "name": "主動野村臺灣優選",
+        "listed": "2025-05-05",
+        "market": "TWSE"
+      },
+      "00981A": {
+        "name": "主動統一台股增長",
+        "listed": "2025-05-27",
+        "market": "TWSE"
+      },
+      "00982A": {
+        "name": "主動群益台灣強棒",
+        "listed": "2025-05-22",
+        "market": "TWSE"
+      },
+      "00984A": {
+        "name": "主動安聯台灣高息",
+        "listed": "2025-07-14",
+        "market": "TWSE"
+      },
+      "00985A": {
+        "name": "主動野村台灣50",
+        "listed": "2025-07-21",
+        "market": "TWSE"
+      },
+      "00987A": {
+        "name": "主動台新優勢成長",
+        "listed": "2025-12-30",
+        "market": "TWSE"
+      },
+      "00991A": {
+        "name": "主動復華未來50",
+        "listed": "2025-12-18",
+        "market": "TWSE"
+      },
+      "00992A": {
+        "name": "主動群益科技創新",
+        "listed": "2025-12-30",
+        "market": "TWSE"
+      },
+      "00993A": {
+        "name": "主動安聯台灣",
+        "listed": "2026-02-03",
+        "market": "TWSE"
+      },
+      "00994A": {
+        "name": "主動第一金台股優",
+        "listed": "2026-01-07",
+        "market": "TWSE"
+      },
+      "00995A": {
+        "name": "主動中信台灣卓越",
+        "listed": "2026-01-22",
+        "market": "TWSE"
+      },
+      "00996A": {
+        "name": "主動兆豐台灣豐收",
+        "listed": "2026-03-25",
+        "market": "TWSE"
+      },
+      "00999A": {
+        "name": "主動野村臺灣高息",
+        "listed": "2026-05-05",
+        "market": "TWSE"
+      }
+    },
+    "pairs": {
+      "00401A": {
+        "unit_delta": 1000000,
+        "estimate": 10720000.0
+      },
+      "00403A": {
+        "unit_delta": -3000000,
+        "estimate": -21990000.0
+      },
+      "00404A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00405A": {
+        "unit_delta": -2500000,
+        "estimate": -14800000.0
+      },
+      "00406A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00407A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00408A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00410A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00413A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00415A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00416A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00418A": {
+        "unit_delta": 26500000,
+        "estimate": 196895000.0
+      },
+      "00419A": {
+        "unit_delta": 1000000,
+        "estimate": 9100000.0
+      },
+      "00980A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00981A": {
+        "unit_delta": -1500000,
+        "estimate": -29160000.000000004
+      },
+      "00982A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00984A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00985A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00987A": {
+        "unit_delta": 7500000,
+        "estimate": 78375000.0
+      },
+      "00991A": {
+        "unit_delta": 21000000,
+        "estimate": 227010000.0
+      },
+      "00992A": {
+        "unit_delta": 10500000,
+        "estimate": 115710000.0
+      },
+      "00993A": {
+        "unit_delta": 1000000,
+        "estimate": 8520000.0
+      },
+      "00994A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00995A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      },
+      "00999A": {
+        "unit_delta": 0,
+        "estimate": 0.0
+      }
+    },
+    "research_eligible": false,
+    "roster_verified": true,
+    "source_errors": {},
+    "source_ref": "0a6093f1cb247e9c0ce6f498e1648d5c5c6f6275"
   }
 }

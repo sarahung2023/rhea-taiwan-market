@@ -60,7 +60,7 @@ jobs:
       - name: Run deterministic offline tests
         run: |
           python -m unittest discover -s tests -v
-          node --test tests/test_aep_bubbles.js
+          node --test tests/test_aep_bubbles.js tests/test_etf_secondary_views.js
       - name: Fetch public official market sources
         id: collect
         continue-on-error: true

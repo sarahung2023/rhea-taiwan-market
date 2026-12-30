@@ -12,12 +12,14 @@ function draw(){
  const current=daily.find(r=>r.date===target);
  txt('etfOpenStatus','行情／NAV同日配對 '+(current?.paired_n??0)+'/'+(current?.expected??data.expected)+'｜法人 HOLD');
  txt('etfOpenClock','市場日期 '+(target||'—')+'｜檢查 '+data.checked_at+'｜'+Object.entries(data.status||{}).map(([k,v])=>({nav:'NAV',quotes:'行情',holders:'集保'}[k]||k)+' '+v.state+' '+(v.dates||[]).slice(-2).join('/')).join('；'));
- const s=aep?.descriptive?.date===d?.date?aep.descriptive:null;
- const pcfs=new Map((s?.funds||[]).map(f=>[f.code,f]));
- const official=aep?.official_observation?.date===d?.date?aep.official_observation:null;
+ // The displayed count and every row must refer to the same official dated
+ // observation. B25 descriptive funds are a separate historical scope.
+ const official=d&&aep?.official_observation?.date===d.date&&aep.official_observation.verified===true
+   ?aep.official_observation:null;
  const pcfRow=official?.scope||null;
- txt('etfOpenDailyNote',d?'選定 '+d.date+'｜NAV '+d.nav_n+'/'+(d.expected??data.expected)+'｜行情 '+d.quote_n+'/'+(d.expected??data.expected)+'｜折溢價 '+d.paired_n+'/'+(d.expected??data.expected)+'｜同日PCF '+(pcfRow?pcfRow.n+'/'+pcfRow.expected:'待核')+(s?'｜逐檔PCF可對照':'｜歷史逐檔PCF未在公開匯總提供'):'等待合法來源資料');
- table('etfOpenDailyRows',(d?.rows||[]).map(r=>{const p=pcfs.get(r.code);return [r.code,fmt(r.quote?.close),fmt(r.nav?.nav),signed(r.premium_pct,4)+(r.premium_pct==null?'':'%'),int(r.quote?.volume_units),fmt(r.quote?.value_ntd==null?null:r.quote.value_ntd/1e8),p?signed(p.flow_100m):'—',p?int(p.unit_delta):'—'];}));
+ const pcfs=new Map(Object.entries(official?.pairs||{}));
+ txt('etfOpenDailyNote',d?'選定 '+d.date+'｜NAV '+d.nav_n+'/'+(d.expected??data.expected)+'｜行情 '+d.quote_n+'/'+(d.expected??data.expected)+'｜折溢價 '+d.paired_n+'/'+(d.expected??data.expected)+'｜同日PCF（官方動態） '+(pcfRow?pcfRow.n+'/'+pcfRow.expected:'待核')+(official?'｜逐檔PCF同口徑；缺漏 '+(Object.keys(pcfRow?.missing||{}).join('、')||'無'):'｜此日官方逐檔PCF未經驗證'):'等待合法來源資料');
+ table('etfOpenDailyRows',(d?.rows||[]).map(r=>{const p=pcfs.get(r.code);return [r.code,fmt(r.quote?.close),fmt(r.nav?.nav),signed(r.premium_pct,4)+(r.premium_pct==null?'':'%'),int(r.quote?.volume_units),fmt(r.quote?.value_ntd==null?null:r.quote.value_ntd/1e8),p&&Number.isFinite(p.estimate)?signed(p.estimate/1e8):'—',p?int(p.unit_delta):'—'];}));
  const older=w?weekly.find(r=>r.date<w.date&&r.n===(r.expected??data.expected)):null,olderMap=new Map((older?.rows||[]).map(x=>[x.code,x]));
  txt('etfHolderNote',w?'集保截面 '+w.date+'｜'+w.n+'/'+(w.expected??data.expected)+'｜'+(older?'比較前次完整截面 '+older.date:'尚無前次完整截面')+'｜級距不是投資人身分；非逐日申贖。':'等待集保週資料');
  table('etfHolderRows',(w?.rows||[]).map(r=>{const old=olderMap.get(r.code);return [r.code,int(r.total.people),old?signed(r.total.people-old.total.people,0):'—',int(r.total.units),int(r.small.people),fmt(r.small.pct)+'%',int(r.large.people),fmt(r.large.pct)+'%',old?signed(r.large.pct-old.large.pct)+'pp':'—'];}));

@@ -1,7 +1,51 @@
 {
-  "ok": false,
-  "state": "error",
-  "at": "2026-12-30T09:12:02+08:00",
-  "error": "official feed unavailable: https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O: The read operation timed out",
-  "message": "不更新輪動排行榜，保留上次通過檢查的資料。"
+  "ok": true,
+  "state": "ok",
+  "at": "2026-12-30T10:16:54+08:00",
+  "date": "2026-12-29",
+  "messages": [
+    "TWSE/TPEx同日報價、公司名冊及覆蓋率驗證通過"
+  ],
+  "alert_errors": [
+    "TPEx_disposal"
+  ],
+  "target": "2026-12-29",
+  "source_trace": [
+    {
+      "tier": "A",
+      "key": "TPEx_daily",
+      "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
+      "attempted_at": "2026-12-30T10:14:04+08:00",
+      "state": "ok",
+      "observed_at": "2026-12-30T10:14:46+08:00",
+      "source_date": "2026-12-29"
+    },
+    {
+      "tier": "A",
+      "key": "TWSE_daily",
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+      "attempted_at": "2026-12-30T10:14:46+08:00",
+      "state": "ok",
+      "observed_at": "2026-12-30T10:14:48+08:00",
+      "source_date": "2026-12-29"
+    },
+    {
+      "key": "TWSE_companies",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "tier": "A",
+      "attempted_at": "2026-12-30T10:14:48+08:00",
+      "state": "ok",
+      "observed_at": "2026-12-30T10:14:50+08:00",
+      "source_date": "2026-12-29"
+    },
+    {
+      "key": "TPEx_companies",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+      "tier": "A",
+      "attempted_at": "2026-12-30T10:14:50+08:00",
+      "state": "ok",
+      "observed_at": "2026-12-30T10:16:14+08:00",
+      "source_date": "2026-12-29"
+    }
+  ]
 }

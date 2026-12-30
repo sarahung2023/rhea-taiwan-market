@@ -20874,6 +20874,49 @@
     "TWSE": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
     "TPEx": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes"
   },
+  "catalog_sources": {
+    "TWSE": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+    "TPEx": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
+  },
+  "source_trace": [
+    {
+      "tier": "A",
+      "key": "TPEx_daily",
+      "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
+      "attempted_at": "2026-12-30T10:14:04+08:00",
+      "state": "ok",
+      "observed_at": "2026-12-30T10:14:46+08:00",
+      "source_date": "2026-12-29"
+    },
+    {
+      "tier": "A",
+      "key": "TWSE_daily",
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+      "attempted_at": "2026-12-30T10:14:46+08:00",
+      "state": "ok",
+      "observed_at": "2026-12-30T10:14:48+08:00",
+      "source_date": "2026-12-29"
+    },
+    {
+      "key": "TWSE_companies",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "tier": "A",
+      "attempted_at": "2026-12-30T10:14:48+08:00",
+      "state": "ok",
+      "observed_at": "2026-12-30T10:14:50+08:00",
+      "source_date": "2026-12-29"
+    },
+    {
+      "key": "TPEx_companies",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+      "tier": "A",
+      "attempted_at": "2026-12-30T10:14:50+08:00",
+      "state": "ok",
+      "observed_at": "2026-12-30T10:16:14+08:00",
+      "source_date": "2026-12-29"
+    }
+  ],
+  "observed_at": "2026-12-30T10:16:14+08:00",
   "turnover_study": {
     "version": "high-turnover-v1-20261102",
     "status": "ok",

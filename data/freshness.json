@@ -1,6 +1,6 @@
 {
   "version": "freshness-v1",
-  "checked_at": "2026-12-30T09:13:30+08:00",
+  "checked_at": "2026-12-30T10:18:27+08:00",
   "market_date": "2026-12-29",
   "calendar_target": "2026-12-29",
   "calendar_verified": true,
@@ -97,5 +97,867 @@
     }
   },
   "notes": [],
-  "complete": false
+  "complete": false,
+  "health_version": "public-health-v2",
+  "finalized_at": "2026-12-30T10:18:41+08:00",
+  "health": {
+    "rotation_TWSE": {
+      "endpoint": "data/dashboard.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T10:16:14+08:00",
+      "scope": "official ordinary stock matched master and quotes",
+      "tier": "A",
+      "source_urls": [
+        "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+        "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+      ],
+      "n": 1087,
+      "expected": null,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "minimum_validated_n": 800,
+      "hidden_existing_data": true,
+      "source_trace": [
+        {
+          "tier": "A",
+          "key": "TPEx_daily",
+          "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
+          "attempted_at": "2026-12-30T10:14:04+08:00",
+          "state": "ok",
+          "observed_at": "2026-12-30T10:14:46+08:00",
+          "source_date": "2026-12-29"
+        },
+        {
+          "tier": "A",
+          "key": "TWSE_daily",
+          "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+          "attempted_at": "2026-12-30T10:14:46+08:00",
+          "state": "ok",
+          "observed_at": "2026-12-30T10:14:48+08:00",
+          "source_date": "2026-12-29"
+        },
+        {
+          "key": "TWSE_companies",
+          "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+          "tier": "A",
+          "attempted_at": "2026-12-30T10:14:48+08:00",
+          "state": "ok",
+          "observed_at": "2026-12-30T10:14:50+08:00",
+          "source_date": "2026-12-29"
+        },
+        {
+          "key": "TPEx_companies",
+          "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+          "tier": "A",
+          "attempted_at": "2026-12-30T10:14:50+08:00",
+          "state": "ok",
+          "observed_at": "2026-12-30T10:16:14+08:00",
+          "source_date": "2026-12-29"
+        }
+      ],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "rotation_TPEx": {
+      "endpoint": "data/dashboard.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T10:16:14+08:00",
+      "scope": "official ordinary stock matched master and quotes",
+      "tier": "A",
+      "source_urls": [
+        "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
+        "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
+      ],
+      "n": 875,
+      "expected": null,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "minimum_validated_n": 600,
+      "hidden_existing_data": true,
+      "source_trace": [
+        {
+          "tier": "A",
+          "key": "TPEx_daily",
+          "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
+          "attempted_at": "2026-12-30T10:14:04+08:00",
+          "state": "ok",
+          "observed_at": "2026-12-30T10:14:46+08:00",
+          "source_date": "2026-12-29"
+        },
+        {
+          "tier": "A",
+          "key": "TWSE_daily",
+          "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+          "attempted_at": "2026-12-30T10:14:46+08:00",
+          "state": "ok",
+          "observed_at": "2026-12-30T10:14:48+08:00",
+          "source_date": "2026-12-29"
+        },
+        {
+          "key": "TWSE_companies",
+          "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+          "tier": "A",
+          "attempted_at": "2026-12-30T10:14:48+08:00",
+          "state": "ok",
+          "observed_at": "2026-12-30T10:14:50+08:00",
+          "source_date": "2026-12-29"
+        },
+        {
+          "key": "TPEx_companies",
+          "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+          "tier": "A",
+          "attempted_at": "2026-12-30T10:14:50+08:00",
+          "state": "ok",
+          "observed_at": "2026-12-30T10:16:14+08:00",
+          "source_date": "2026-12-29"
+        }
+      ],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "high_turnover": {
+      "endpoint": "data/overnight_proxy.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T10:16:14+08:00",
+      "scope": "existing 5-session public descriptive high-turnover proxy",
+      "tier": "A",
+      "source_urls": [
+        "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+        "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes"
+      ],
+      "n": 5,
+      "expected": 5,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "baseline_20_ready": false,
+      "status": "ok"
+    },
+    "alert_TWSE_notice": {
+      "endpoint": "data/alerts.json",
+      "target": null,
+      "date": null,
+      "observed_at": "2026-12-30T10:16:16+08:00",
+      "scope": "announcement snapshot, not active complete list",
+      "tier": "A",
+      "source_urls": [
+        "https://openapi.twse.com.tw/v1/announcement/notice"
+      ],
+      "n": 0,
+      "expected": null,
+      "complete": false,
+      "state": "snapshot_date_unverified",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "hidden_existing_data": true,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "alert_TWSE_disposal": {
+      "endpoint": "data/alerts.json",
+      "target": null,
+      "date": null,
+      "observed_at": "2026-12-30T10:16:17+08:00",
+      "scope": "announcement snapshot, not active complete list",
+      "tier": "A",
+      "source_urls": [
+        "https://openapi.twse.com.tw/v1/announcement/punish"
+      ],
+      "n": 5,
+      "expected": null,
+      "complete": false,
+      "state": "snapshot_available",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "hidden_existing_data": true,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "alert_TPEx_notice": {
+      "endpoint": "data/alerts.json",
+      "target": null,
+      "date": null,
+      "observed_at": "2026-12-30T10:16:18+08:00",
+      "scope": "announcement snapshot, not active complete list",
+      "tier": "A",
+      "source_urls": [
+        "https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information"
+      ],
+      "n": 28,
+      "expected": null,
+      "complete": false,
+      "state": "snapshot_available",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "hidden_existing_data": true,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "alert_TPEx_disposal": {
+      "endpoint": "data/alerts.json",
+      "target": null,
+      "date": null,
+      "observed_at": "2026-12-30T10:16:15+08:00",
+      "scope": "announcement snapshot, not active complete list",
+      "tier": null,
+      "source_urls": [],
+      "n": null,
+      "expected": null,
+      "complete": false,
+      "state": "source_timeout",
+      "source_issue": "source_timeout",
+      "errors": [
+        "official feed unavailable: https://www.tpex.org.tw/openapi/v1/tpex_disposal_information: The read operation timed out"
+      ],
+      "research_eligible": false,
+      "hidden_existing_data": true,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "credit": {
+      "endpoint": "data/credit.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T00:38:09+08:00",
+      "scope": "TWSE all-market official account maintenance, call=belowAccNum",
+      "tier": "A",
+      "source_urls": [
+        "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261229"
+      ],
+      "n": 6,
+      "expected": 6,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "previous_date": "2026-12-28",
+      "keep_rate_change_pp": 6.53,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "margin_TSE": {
+      "endpoint": "data/margin_split.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T09:08:22+08:00",
+      "scope": "official financing balance and daily change, currency TWD",
+      "tier": "A",
+      "source_urls": [
+        "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261229&selectType=ALL",
+        "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261229&type=ALLBUT0999"
+      ],
+      "n": 2,
+      "expected": 2,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "legacy_split_estimate_state": "partial",
+      "legacy_split_ratio_not_daily_required": true,
+      "change_3d_pct": -0.406339,
+      "change_5d_pct": -1.293182,
+      "verified_session_links": [
+        "2026-12-29",
+        "2026-12-28",
+        "2026-12-24",
+        "2026-12-23",
+        "2026-12-22",
+        "2026-12-21"
+      ],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "margin_OTC": {
+      "endpoint": "data/margin_split.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T09:08:22+08:00",
+      "scope": "official financing balance and daily change, currency TWD",
+      "tier": "A",
+      "source_urls": [
+        "https://www.tpex.org.tw/data/home/dayChart.json"
+      ],
+      "n": 2,
+      "expected": 2,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "legacy_split_estimate_state": "missing",
+      "legacy_split_ratio_not_daily_required": true,
+      "change_3d_pct": -0.349539,
+      "change_5d_pct": -0.058553,
+      "verified_session_links": [
+        "2026-12-29",
+        "2026-12-28",
+        "2026-12-24",
+        "2026-12-23",
+        "2026-12-22",
+        "2026-12-21"
+      ],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "foreign_TSE": {
+      "endpoint": "data/foreign.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T00:38:48+08:00",
+      "scope": "foreign scope TSE official detail; do not merge",
+      "tier": "A",
+      "source_urls": [
+        "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&type=day&dayDate=20261229"
+      ],
+      "n": 3,
+      "expected": 3,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "precision_yuan": 1,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "foreign_OTC": {
+      "endpoint": "data/foreign.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T00:38:46+08:00",
+      "scope": "foreign scope TPEx overview; do not merge",
+      "tier": "A",
+      "source_urls": [
+        "https://www.tpex.org.tw/data/home/dayChart.json"
+      ],
+      "n": 3,
+      "expected": 3,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "precision_yuan": 1000000,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "foreign_OTC_detail": {
+      "endpoint": "data/foreign.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T00:38:48+08:00",
+      "scope": "foreign scope OTC_detail official detail; do not merge",
+      "tier": "A",
+      "source_urls": [
+        "https://www.tpex.org.tw/www/zh-tw/insti/summary?date=2026/12/29&response=json"
+      ],
+      "n": 3,
+      "expected": 3,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "precision_yuan": 1,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "ETF_roster": {
+      "endpoint": "data/aep.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T10:18:27+08:00",
+      "scope": "official domestic equity active ETF directory",
+      "tier": "A",
+      "source_urls": [
+        "https://openapi.twse.com.tw/v1/opendata/t187ap47_L",
+        "https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv"
+      ],
+      "n": 27,
+      "expected": 27,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "source_ref": "0a6093f1cb247e9c0ce6f498e1648d5c5c6f6275",
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "ETF_PCF": {
+      "endpoint": "data/aep.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T10:18:27+08:00",
+      "scope": "official roster exact adjacent-date unit-pair estimates; PCF aggregation",
+      "tier": "existing_upstream_plus_issuer",
+      "source_urls": [
+        "https://github.com/nctuwanglin/active-etf"
+      ],
+      "n": 25,
+      "expected": 27,
+      "complete": false,
+      "state": "partial",
+      "source_issue": "access_denied",
+      "errors": [
+        "缺少可配對快照；未驗證全基金股數，僅有籃子資料不可替用；不在上游追蹤名單",
+        "Mega PCF HTTPError HTTP Error 403: Forbidden；不在上游追蹤名單"
+      ],
+      "research_eligible": false,
+      "verified": true,
+      "source_ref": "0a6093f1cb247e9c0ce6f498e1648d5c5c6f6275",
+      "missing_by_code": {
+        "00400A": "缺少可配對快照；未驗證全基金股數，僅有籃子資料不可替用；不在上游追蹤名單",
+        "00996A": "Mega PCF HTTPError HTTP Error 403: Forbidden；不在上游追蹤名單"
+      },
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "ETF_holdings": {
+      "endpoint": "data/aep.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T10:18:27+08:00",
+      "scope": "same-day stock holding deltas within official ETF roster",
+      "tier": "existing_upstream_plus_issuer",
+      "source_urls": [
+        "https://github.com/nctuwanglin/active-etf"
+      ],
+      "n": 25,
+      "expected": 27,
+      "complete": false,
+      "state": "partial",
+      "source_issue": "source_unavailable",
+      "errors": [
+        "00400A",
+        "00996A"
+      ],
+      "research_eligible": false,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "ETF_holdings_3d": {
+      "endpoint": "data/aep.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T10:18:27+08:00",
+      "scope": "strict contiguous full official roster windows",
+      "tier": "existing_upstream_plus_issuer",
+      "source_urls": [
+        "https://github.com/nctuwanglin/active-etf"
+      ],
+      "n": 0,
+      "expected": 3,
+      "complete": false,
+      "state": "waiting_complete_window",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "ETF_holdings_5d": {
+      "endpoint": "data/aep.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T10:18:27+08:00",
+      "scope": "strict contiguous full official roster windows",
+      "tier": "existing_upstream_plus_issuer",
+      "source_urls": [
+        "https://github.com/nctuwanglin/active-etf"
+      ],
+      "n": 0,
+      "expected": 5,
+      "complete": false,
+      "state": "waiting_complete_window",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "ETF_quotes": {
+      "endpoint": "data/etf_secondary_open.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T10:18:32+08:00",
+      "scope": "matched same-day quotes against official roster",
+      "tier": "A",
+      "source_urls": [
+        "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data"
+      ],
+      "n": 27,
+      "expected": 27,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "last_attempt_at": "2026-12-30T10:18:32+08:00",
+      "attempt_state": "ok",
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "ETF_nav": {
+      "endpoint": "data/etf_secondary_open.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T10:18:35+08:00",
+      "scope": "matched same-day nav against official roster",
+      "tier": "A",
+      "source_urls": [
+        "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv"
+      ],
+      "n": 27,
+      "expected": 27,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "last_attempt_at": "2026-12-30T10:18:35+08:00",
+      "attempt_state": "ok"
+    },
+    "ETF_premium": {
+      "endpoint": "data/etf_secondary_open.json",
+      "target": "2026-12-29",
+      "date": "2026-12-29",
+      "observed_at": "2026-12-30T10:18:35+08:00",
+      "scope": "matched same-day premium against official roster",
+      "tier": "A",
+      "source_urls": [
+        "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+        "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv"
+      ],
+      "n": 27,
+      "expected": 27,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "last_attempt_at": "2026-12-30T10:18:41+08:00",
+      "attempt_state": null
+    },
+    "ETF_holders": {
+      "endpoint": "data/etf_secondary_open.json",
+      "target": "2026-12-24",
+      "date": "2026-12-24",
+      "observed_at": "2026-12-30T10:18:41+08:00",
+      "scope": "TDCC weekly custody distribution (not shareholder identity)",
+      "tier": "A",
+      "source_urls": [
+        "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5"
+      ],
+      "n": 27,
+      "expected": 27,
+      "complete": true,
+      "state": "weekly_verified",
+      "source_issue": null,
+      "errors": [],
+      "research_eligible": false,
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup"
+    },
+    "B25_history": {
+      "endpoint": "data/aep.json",
+      "state": "historical_only",
+      "date": "2026-12-29",
+      "expected": 25,
+      "scope": "fixed B25 research history, unchanged",
+      "research_eligible": false,
+      "complete": false
+    }
+  },
+  "source_catalog": {
+    "rotation_TWSE": {
+      "A": [
+        "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+        "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+      ],
+      "A_alternates": [
+        "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
+        "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "https://mopsfin.twse.com.tw/opendata/t187ap03_L.csv"
+      ],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": "https://data.gov.tw/license",
+      "notes": "Open Data #11549 and MOPS #18419; historical quotes must match date"
+    },
+    "rotation_TPEx": {
+      "A": [
+        "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
+        "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
+      ],
+      "A_alternates": [
+        "https://www.tpex.org.tw/web/stock/aftertrading/daily_close_quotes/stk_quote_result.php?l=zh-tw&o=data",
+        "https://mopsfin.twse.com.tw/opendata/t187ap03_O.csv"
+      ],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": "https://data.gov.tw/license",
+      "notes": "#11370 full-day (not #11371 intraday), #25036 company master"
+    },
+    "alerts": {
+      "A": [
+        "https://openapi.twse.com.tw/v1/announcement/notice",
+        "https://openapi.twse.com.tw/v1/announcement/punish",
+        "https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information",
+        "https://www.tpex.org.tw/openapi/v1/tpex_disposal_information"
+      ],
+      "A_alternates": [],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": null,
+      "notes": "Hidden existing announcement snapshots, not active full lists"
+    },
+    "credit": {
+      "A": [
+        "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND"
+      ],
+      "A_alternates": [
+        "https://wwwc.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND"
+      ],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": null,
+      "notes": "TWSE official dashboard current scope, unchanged published route; no unlicensed additional feed"
+    },
+    "margin_TSE": {
+      "A": [
+        "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN"
+      ],
+      "A_alternates": [
+        "https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MARGN",
+        "https://www.twse.com.tw/exchangeReport/MI_MARGN"
+      ],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": null,
+      "notes": "Official financing amounts, not market-value estimate"
+    },
+    "margin_OTC": {
+      "A": [
+        "https://www.tpex.org.tw/data/home/dayChart.json"
+      ],
+      "A_alternates": [],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": null,
+      "notes": "Aggregate money scope; lots × price cannot substitute"
+    },
+    "foreign_TSE": {
+      "A": [
+        "https://www.twse.com.tw/rwd/zh/fund/BFI82U"
+      ],
+      "A_alternates": [
+        "https://wwwc.twse.com.tw/rwd/zh/fund/BFI82U"
+      ],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": null,
+      "notes": "Foreign and mainland excluding foreign self dealer"
+    },
+    "foreign_OTC": {
+      "A": [
+        "https://www.tpex.org.tw/data/home/dayChart.json"
+      ],
+      "A_alternates": [],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": null,
+      "notes": "Overview scope distinct from detail; do not substitute"
+    },
+    "foreign_OTC_detail": {
+      "A": [
+        "https://www.tpex.org.tw/www/zh-tw/insti/summary"
+      ],
+      "A_alternates": [
+        "https://www.tpex.org.tw/openapi/v1/tpex_3insti_summary"
+      ],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": null,
+      "notes": "Audit-only detail scope, never replace overview"
+    },
+    "ETF_roster": {
+      "A": [
+        "https://openapi.twse.com.tw/v1/opendata/t187ap47_L",
+        "https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv"
+      ],
+      "A_alternates": [
+        "https://mopsfin.twse.com.tw/opendata/t187ap47_L.csv"
+      ],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": "https://data.gov.tw/license",
+      "notes": "Official domestic equity active ETF dynamic list"
+    },
+    "ETF_PCF": {
+      "A": [
+        "https://www.megafunds.com.tw/MEGA/etf/trade_pcf.aspx"
+      ],
+      "A_alternates": [],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": null,
+      "notes": "Existing PCF aggregation, NOT official primary for roster; issuer PCF recovery in existing collector only; exact full-fund holdings not basket. No qualified same-scope external backup beyond verified existing source.",
+      "existing_aggregation": "https://github.com/nctuwanglin/active-etf"
+    },
+    "ETF_quotes": {
+      "A": [
+        "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data"
+      ],
+      "A_alternates": [
+        "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"
+      ],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": "https://data.gov.tw/license",
+      "notes": "#11549"
+    },
+    "ETF_NAV": {
+      "A": [
+        "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv"
+      ],
+      "A_alternates": [],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": "https://data.gov.tw/license",
+      "notes": "#11109"
+    },
+    "ETF_holders": {
+      "A": [
+        "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5"
+      ],
+      "A_alternates": [
+        "https://openapi.tdcc.com.tw/v1/opendata/1-5"
+      ],
+      "B": [],
+      "C": [],
+      "B_state": "no_qualified_backup",
+      "C_state": "no_qualified_backup",
+      "license": "https://data.gov.tw/license",
+      "notes": "#11452 weekly schedule, not daily"
+    }
+  },
+  "external": {
+    "indices_breadth_institutions": {
+      "state": "external_only",
+      "entry": "scripts/premarket.py (on-demand, no writes)",
+      "official": [
+        "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "https://www.tpex.org.tw/data/home/dayChart.json",
+        "https://www.twse.com.tw/rwd/zh/fund/BFI82U",
+        "https://www.tpex.org.tw/www/zh-tw/insti/summary"
+      ],
+      "reason": "Existing public site does not publish this full companion; preserve source scope, no new research ingestion."
+    },
+    "TX_open_interest": {
+      "state": "external_only",
+      "official": [
+        "https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate",
+        "https://www.taifex.com.tw/data_gov/taifex_open_data.asp?data_name=MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate"
+      ],
+      "reason": "No existing public collector/UI. Gov dataset #11596; OI not turnover."
+    },
+    "TX_night": {
+      "state": "external_only",
+      "official": [
+        "https://openapi.taifex.com.tw/v1/DailyMarketReportFut",
+        "https://www.taifex.com.tw/cht/3/futDailyMarketReport"
+      ],
+      "reason": "#11319; night session belongs to next trade date; HTML reuse not established."
+    },
+    "international_VIX_FX": {
+      "state": "external_only",
+      "official": [
+        "https://www.cboe.com/tradable_products/vix/vix_historical_data/",
+        "https://www.cbc.gov.tw/"
+      ],
+      "reason": "No existing PUBLIC collector, schema, or redistribution approval; obtain latest local-market session independently."
+    },
+    "intraday": {
+      "state": "license_hold",
+      "reason": "No authorized live source; keep intraday.json awaiting_authorized_feed."
+    },
+    "ETF_individual_institutions": {
+      "state": "license_hold",
+      "official": [
+        "https://www.twse.com.tw/zh/trading/foreign/t86.html"
+      ],
+      "reason": "Preserve T86 LICENSE_HOLD."
+    },
+    "ETF_MIS": {
+      "state": "date_basis_hold",
+      "reason": "Existing mismatched date semantics; do not release research hold."
+    }
+  },
+  "contract_errors": [],
+  "required_health": [
+    "rotation_TWSE",
+    "rotation_TPEx",
+    "credit",
+    "margin_TSE",
+    "margin_OTC",
+    "foreign_TSE",
+    "foreign_OTC",
+    "ETF_roster",
+    "ETF_PCF",
+    "ETF_holdings",
+    "ETF_holdings_3d",
+    "ETF_holdings_5d",
+    "ETF_quotes",
+    "ETF_nav",
+    "ETF_premium",
+    "ETF_holders",
+    "high_turnover"
+  ],
+  "healthy_count": 13,
+  "expected_health_count": 17,
+  "scope_note": "Operational PUBLIC health only. All values preserve source scope/date; no research or trade changes."
 }

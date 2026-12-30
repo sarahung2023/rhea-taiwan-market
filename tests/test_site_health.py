@@ -61,7 +61,14 @@ class SourceChain(unittest.TestCase):
         self.assertIn('openapi',meta['url'])
         self.assertTrue(meta['errors'])
     def test_no_current_when_calendar_unknown(self):
-        self.assertFalse(h.entry('x',None,D,'time','s',['a'],1,1,True)['complete'])
+        got=h.entry('x',None,D,'time','s',['a'],1,1,True,state='complete')
+        self.assertFalse(got['complete'])
+        self.assertEqual(got['state'],'calendar_unverified')
+        got=h.entry('x',D,'2026-12-28','old','s',['a'],3,3,True,state='complete')
+        self.assertFalse(got['complete'])
+        self.assertEqual(got['state'],'stale')
+        self.assertEqual(h.issue(['requested date not published']),'official_not_published')
+        self.assertEqual(h.issue(['read operation timed out']),'source_timeout')
 
     def test_foreign_detail_api_exact_scope(self):
         import foreign_collect as f

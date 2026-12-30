@@ -17,6 +17,7 @@ def issue(errors):
     s=' '.join(str(x) for x in errors if x).lower()
     if ('403' in s or 'forbidden' in s or 'cloudflare' in s or 'captcha' in s):return 'access_denied'
     if 'tim' in s and 'out' in s:return 'source_timeout'
+    if 'requested date not published' in s or 'latest market date not yet published' in s:return 'official_not_published'
     if 'date' in s or 'stale' in s:return 'date_mismatch'
     if 'schema' in s or 'structure' in s or 'invalid' in s:return 'source_schema_error'
     return 'source_unavailable' if s else None
@@ -40,9 +41,14 @@ CATALOG={
  'ETF_roster':catalog_entry(['https://openapi.twse.com.tw/v1/opendata/t187ap47_L','https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv'],['https://mopsfin.twse.com.tw/opendata/t187ap47_L.csv'],OPEN,'Official domestic equity active ETF dynamic list'),
  'ETF_PCF':catalog_entry(['https://www.megafunds.com.tw/MEGA/etf/trade_pcf.aspx'],notes='Existing PCF aggregation, NOT official primary for roster; issuer PCF recovery in existing collector only; exact full-fund holdings not basket. No qualified same-scope external backup beyond verified existing source.'),
  'ETF_quotes':catalog_entry(['https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data'],['https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL'],OPEN,'#11549'),
- 'ETF_NAV':catalog_entry(['https://www.sitca.org.tw/MemberK0000/F/03/nav.csv'],license=OPEN,notes='#11109'),
+ 'ETF_nav':catalog_entry(['https://www.sitca.org.tw/MemberK0000/F/03/nav.csv'],license=OPEN,notes='#11109'),
  'ETF_holders':catalog_entry(['https://opendata.tdcc.com.tw/getOD.ashx?id=1-5'],['https://openapi.tdcc.com.tw/v1/opendata/1-5'],OPEN,'#11452 weekly schedule, not daily'),
 }
+# Derived panels inherit the exact existing component sources; no new collection.
+for key,deps in [('high_turnover',('rotation_TWSE','rotation_TPEx')),('ETF_premium',('ETF_quotes','ETF_nav'))]:
+    CATALOG[key]=catalog_entry([u for k in deps for u in CATALOG[k]['A']],
+        [u for k in deps for u in CATALOG[k]['A_alternates']],OPEN,
+        'Derived from validated component feeds, no independent/scope-substitution source')
 CATALOG['ETF_PCF']['existing_aggregation']='https://github.com/nctuwanglin/active-etf'
 EXTERNAL={
  'indices_breadth_institutions':{'state':'external_only','entry':'scripts/premarket.py (on-demand, no writes)','official':['https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX','https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes','https://www.tpex.org.tw/data/home/dayChart.json','https://www.twse.com.tw/rwd/zh/fund/BFI82U','https://www.tpex.org.tw/www/zh-tw/insti/summary'],'reason':'Existing public site does not publish this full companion; preserve source scope, no new research ingestion.'},
@@ -61,6 +67,10 @@ def entry(endpoint,target,day,obs,scope,src=None,n=None,expected=None,complete=F
         elif complete:state='retained_verified' if errs else 'complete'
         elif actual:state='partial'
         else:state=issue(errs) or 'not_collected'
+    # Explicit state hints must never overrule a missing/incorrect target.
+    if actual and target and day!=target:state='stale'
+    elif not target and actual:state='calendar_unverified'
+    elif not complete and state in ('complete','retained_verified','weekly_verified'):state='partial'
     return {'endpoint':'data/'+endpoint,'target':target,'date':day,'observed_at':obs,'scope':scope,
             'tier':tier if src else None,'source_urls':src or [],
             'n':n,'expected':expected,'complete':bool(complete and day==target),
@@ -104,7 +114,7 @@ def finalize(data=ROOT):
             coverage.get(m,0)>=floor,er,state=('stale' if actual!=day else 'partial' if coverage.get(m,0)<floor else 'retained_verified' if sd.get('ok') is False or sd.get('state')=='retained_verified' else 'complete'),extra={'minimum_validated_n':floor,'hidden_existing_data':True,'source_trace':tr})
     ov=docs['overnight_proxy']
     health['high_turnover']=entry('overnight_proxy.json',day,ov.get('latest_date'),last.get('observed_at'),
-        'existing 5-session public descriptive high-turnover proxy',list(last.get('quote_sources',{}).values()),
+        'existing 5-session public descriptive high-turnover proxy',compact(*last.get('quote_sources',{}).values(),*last.get('catalog_sources',{}).values()),
         ov.get('days_observed'),ov.get('days_required'),ov.get('status')=='ok',
         extra={'baseline_20_ready':ov.get('baseline_ready'),'status':ov.get('status')})
     al=docs['alerts']
@@ -114,7 +124,8 @@ def finalize(data=ROOT):
           sources(r.get('source')),r.get('count_parsed'),None,False,compact(al.get('errors',{}).get(key)),
           state=('snapshot_retained_with_error' if key in al.get('errors',{}) and key in al.get('items',{}) else 'snapshot_date_unverified' if r.get('date_unverified',not any(x.get('raw_date') for x in r.get('rows',[]))) else 'snapshot_available') if key in al.get('items',{}) else issue([al.get('errors',{}).get(key)]) or 'not_collected',
           extra={'hidden_existing_data':True})
-    d,r=row('credit');fields=('keepRate','belowAccNum','callAmt','exeAccNum','exeAmt','marginAccNum')
+    d,r=row('credit');from credit_collect import FIELDS
+    fields=FIELDS
     if r and any(k not in r or (r[k] is not None and type(r[k]) not in (int,float)) for k in fields):errors.append('credit row required fields invalid')
     cr_ok=all(type(r.get(k)) in (int,float) for k in fields)
     health['credit']=entry('credit.json',day,r.get('date'),r.get('observed_at'),'TWSE all-market official account maintenance, call=belowAccNum',
@@ -212,8 +223,11 @@ def finalize(data=ROOT):
         'scope':'fixed B25 research history, unchanged','research_eligible':False,'complete':False}
     if not day:
         for k,v in health.items():
-            if v.get('state') not in ('snapshot_available','historical_only'):
-                v.update(calendar_verified=False,complete=False)
+            if not k.startswith('alert_') and v.get('state')!='historical_only':
+                v.update(calendar_verified=False,complete=False,state='calendar_unverified')
+        for v in out.get('feeds',{}).values():
+            v['complete']=False
+            v.setdefault('missing',[]).append('calendar target unverified')
     for key,v in health.items():
         cat=CATALOG.get(key)
         if cat is None:
@@ -223,6 +237,7 @@ def finalize(data=ROOT):
              'foreign_TSE','foreign_OTC','ETF_roster','ETF_PCF','ETF_holdings','ETF_holdings_3d','ETF_holdings_5d','ETF_quotes','ETF_nav','ETF_premium','ETF_holders','high_turnover')
     out.update(health_version='public-health-v2',finalized_at=stamp(),market_date=market,
                health=health,source_catalog=CATALOG,external=EXTERNAL,
+               calendar_source={'existing_calendar':'https://raw.githubusercontent.com/nctuwanglin/active-etf/main/data/trading_calendar.json','official_reference':'https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule','note':'Existing exchange-calendar validation, never infer holiday from no data'},
                contract_errors=errors,required_health=list(current),
                complete=bool(day and day==market and not errors and all(health[k]['complete'] for k in current)),
                healthy_count=sum(health[k]['complete'] for k in current),expected_health_count=len(current),

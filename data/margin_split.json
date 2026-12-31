@@ -1,11 +1,13 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2026-12-31T11:18:43+08:00",
+  "checked_at": "2026-12-31T11:45:30+08:00",
   "market_date": "2026-12-30",
   "latest_date": "2026-12-30",
   "state": "partial",
   "errors": [
-    "2026-12-30 TSE: unpriced lots"
+    "OTC quotes: The read operation timed out",
+    "2026-12-30 TSE: unpriced lots",
+    "2026-12-30 OTC: OTC quotes not available for date"
   ],
   "history_count": 29,
   "rows": [
@@ -467,8 +469,8 @@
     },
     {
       "date": "2026-12-30",
-      "observed_at": "2026-12-31T11:18:43+08:00",
-      "revision_count": 3,
+      "observed_at": "2026-12-31T11:45:30+08:00",
+      "revision_count": 4,
       "markets": {
         "TSE": {
           "balance_yuan": 420268850000.0,
@@ -548,7 +550,7 @@
             "1438": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261230&stockNo=1438: invalid number",
             "4581": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261230&stockNo=4581: invalid number",
             "6965": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261230&stockNo=6965: invalid number",
-            "9926": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261230&stockNo=9926: <urlopen error [Errno -5] No address associated with hostname>"
+            "9926": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date=20261230&stockNo=9926: invalid number"
           },
           "maintenance_change_pp": null,
           "balance_change_pct": 0.4172547024915946

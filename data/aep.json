@@ -1,7 +1,7 @@
 {
   "version": "AEP-B25-v0.1-20261125",
   "state": "ok",
-  "checked_at": "2026-12-31T11:45:34+08:00",
+  "checked_at": "2026-12-31T20:31:45+08:00",
   "source": "https://github.com/nctuwanglin/active-etf",
   "cohort": [
     "00400A",
@@ -36,39 +36,11 @@
   "extra_codes": [
     "00419A"
   ],
-  "market_date": "2026-12-30",
-  "errors": [],
+  "market_date": "2026-12-31",
+  "errors": [
+    "2026-12-31: HTTP Error 404: Not Found"
+  ],
   "rows": [
-    {
-      "version": "AEP-B25-v0.1-20261125",
-      "date": "2026-12-23",
-      "previous_date": "2026-12-22",
-      "next_date": "2026-12-24",
-      "observed_at": "2026-12-24T23:46:48+08:00",
-      "cutoff": "2026-12-24T08:30:00+08:00",
-      "timely": false,
-      "state": "partial",
-      "n": 24,
-      "expected": 25,
-      "plus": 4,
-      "minus": 0,
-      "flat": 20,
-      "aep1": null,
-      "flow_100m": null,
-      "flow_pct": null,
-      "hold_breadth": null,
-      "hold_up": 30,
-      "hold_down": 34,
-      "hold_flat": 1038,
-      "sync_reduce": 5,
-      "partial_flow_100m": 67.19765,
-      "missing": {
-        "00400A": "缺前日或本日有效同日快照"
-      },
-      "locked": null,
-      "revision_count": 2,
-      "aep3": null
-    },
     {
       "version": "AEP-B25-v0.1-20261125",
       "date": "2026-12-24",
@@ -194,20 +166,54 @@
       "locked": null,
       "revision_count": 1,
       "aep3": null
+    },
+    {
+      "version": "AEP-B25-v0.1-20261125",
+      "date": "2026-12-31",
+      "previous_date": "2026-12-30",
+      "next_date": "2027-01-04",
+      "observed_at": "2026-12-31T20:31:45+08:00",
+      "cutoff": "2027-01-04T08:30:00+08:00",
+      "timely": false,
+      "state": "partial",
+      "n": 20,
+      "expected": 25,
+      "plus": 1,
+      "minus": 8,
+      "flat": 11,
+      "aep1": null,
+      "flow_100m": null,
+      "flow_pct": null,
+      "hold_breadth": null,
+      "hold_up": 30,
+      "hold_down": 12,
+      "hold_flat": 882,
+      "sync_reduce": 1,
+      "partial_flow_100m": 2.0255,
+      "missing": {
+        "00400A": "缺前日或本日有效同日快照",
+        "00401A": "缺前日或本日有效同日快照",
+        "00404A": "缺前日或本日有效同日快照",
+        "00405A": "缺前日或本日有效同日快照",
+        "00994A": "缺前日或本日有效同日快照"
+      },
+      "locked": null,
+      "revision_count": 2,
+      "aep3": null
     }
   ],
   "official_flow": {
-    "date": "2026-12-30",
-    "observed_at": "2026-12-31T01:21:33+08:00",
+    "date": "2026-12-31",
+    "observed_at": "2026-12-31T20:27:39+08:00",
     "source": "https://mis.twse.com.tw/stock/data/all_etf.txt",
     "state": "partial",
     "n": 19,
     "expected": 25,
-    "plus": 3,
-    "minus": 4,
-    "flat": 12,
+    "plus": 1,
+    "minus": 7,
+    "flat": 11,
     "flow_100m": null,
-    "partial_flow_100m": -0.29385,
+    "partial_flow_100m": -1.67735,
     "missing": {
       "00400A": "missing or duplicate code",
       "00407A": "invalid integer",
@@ -219,128 +225,128 @@
     "details": {
       "00401A": {
         "units": 393395000,
-        "unit_delta": 1000000,
-        "prior_nav": 10.97,
-        "estimate": 10970000.0,
+        "unit_delta": 0,
+        "prior_nav": 11.02,
+        "estimate": 0.0,
         "source_time": "17:00:00"
       },
       "00403A": {
-        "units": 14387019000,
-        "unit_delta": -3000000,
-        "prior_nav": 7.62,
-        "estimate": -22860000.0,
-        "source_time": "16:59:58"
+        "units": 14330519000,
+        "unit_delta": -56500000,
+        "prior_nav": 7.64,
+        "estimate": -431660000.0,
+        "source_time": "16:59:53"
       },
       "00404A": {
         "units": 469795000,
         "unit_delta": 0,
         "prior_nav": 7.6,
         "estimate": 0.0,
-        "source_time": "16:59:47"
+        "source_time": "16:59:38"
       },
       "00405A": {
-        "units": 2806745000,
-        "unit_delta": -2500000,
+        "units": 2798745000,
+        "unit_delta": -8000000,
         "prior_nav": 6.16,
-        "estimate": -15400000.0,
+        "estimate": -49280000.0,
         "source_time": "17:05:00"
       },
       "00406A": {
-        "units": 32316062000,
-        "unit_delta": 0,
-        "prior_nav": 6.24,
-        "estimate": 0.0,
+        "units": 32441562000,
+        "unit_delta": 125500000,
+        "prior_nav": 6.23,
+        "estimate": 781865000.0,
         "source_time": "13:34:45"
       },
       "00408A": {
         "units": 161634000,
         "unit_delta": 0,
-        "prior_nav": 7.02,
+        "prior_nav": 7.0,
         "estimate": 0.0,
-        "source_time": "17:00:53"
+        "source_time": "17:00:57"
       },
       "00413A": {
         "units": 134150000,
         "unit_delta": 0,
-        "prior_nav": 8.8,
+        "prior_nav": 8.79,
         "estimate": 0.0,
         "source_time": "16:59:51"
       },
       "00416A": {
-        "units": 812597000,
-        "unit_delta": 0,
-        "prior_nav": 7.34,
-        "estimate": 0.0,
-        "source_time": "16:59:46"
+        "units": 811097000,
+        "unit_delta": -1500000,
+        "prior_nav": 7.33,
+        "estimate": -10995000.0,
+        "source_time": "16:59:45"
       },
       "00418A": {
         "units": 973118000,
         "unit_delta": 0,
-        "prior_nav": 7.82,
+        "prior_nav": 7.8,
         "estimate": 0.0,
-        "source_time": "16:59:59"
+        "source_time": "16:59:58"
       },
       "00980A": {
         "units": 862230000,
         "unit_delta": 0,
-        "prior_nav": 16.99,
+        "prior_nav": 16.98,
         "estimate": 0.0,
         "source_time": "17:09:36"
       },
       "00981A": {
-        "units": 12082209000,
-        "unit_delta": -1500000,
-        "prior_nav": 20.37,
-        "estimate": -30555000.0,
+        "units": 12066209000,
+        "unit_delta": -16000000,
+        "prior_nav": 20.4,
+        "estimate": -326400000.0,
         "source_time": "16:59:58"
       },
       "00984A": {
         "units": 723958000,
         "unit_delta": 0,
-        "prior_nav": 11.86,
+        "prior_nav": 11.97,
         "estimate": 0.0,
         "source_time": "16:59:45"
       },
       "00985A": {
         "units": 1457789000,
         "unit_delta": 0,
-        "prior_nav": 17.05,
+        "prior_nav": 16.96,
         "estimate": 0.0,
         "source_time": "17:09:36"
       },
       "00987A": {
         "units": 156143000,
-        "unit_delta": 7500000,
+        "unit_delta": 0,
         "prior_nav": 10.97,
-        "estimate": 82275000.0,
-        "source_time": "16:59:46"
+        "estimate": 0.0,
+        "source_time": "16:59:45"
       },
       "00991A": {
-        "units": 4579416000,
-        "unit_delta": -5500000,
-        "prior_nav": 11.41,
-        "estimate": -62755000.0,
-        "source_time": "16:59:59"
+        "units": 4570916000,
+        "unit_delta": -8500000,
+        "prior_nav": 11.4,
+        "estimate": -96900000.0,
+        "source_time": "16:59:58"
       },
       "00993A": {
         "units": 784591000,
-        "unit_delta": 1000000,
+        "unit_delta": 0,
         "prior_nav": 8.94,
-        "estimate": 8940000.0,
+        "estimate": 0.0,
         "source_time": "16:59:45"
       },
       "00994A": {
-        "units": 220690000,
-        "unit_delta": 0,
-        "prior_nav": 11.33,
-        "estimate": 0.0,
-        "source_time": "17:00:53"
+        "units": 219190000,
+        "unit_delta": -1500000,
+        "prior_nav": 11.36,
+        "estimate": -17040000.0,
+        "source_time": "17:00:57"
       },
       "00995A": {
-        "units": 292535000,
-        "unit_delta": 0,
-        "prior_nav": 11.58,
-        "estimate": 0.0,
+        "units": 291035000,
+        "unit_delta": -1500000,
+        "prior_nav": 11.55,
+        "estimate": -17325000.0,
         "source_time": "13:34:45"
       },
       "00999A": {
@@ -351,201 +357,153 @@
         "source_time": "17:09:36"
       }
     },
-    "redeem_100m": 1.3157,
-    "subscribe_100m": 1.02185,
+    "redeem_100m": 9.496,
+    "subscribe_100m": 7.81865,
     "aep1": null,
     "research_only": true,
-    "source_hash": "6ac6d82a94b1cf746bc356c0c5449a6557cc08921a9f877942f40122e671c8a7",
-    "checked_at": "2026-12-31T11:45:34+08:00",
-    "latest_attempt_n": 0,
-    "latest_attempt_state": "partial",
+    "source_hash": "546ef6588d7464fbf6db3818f6614f50761d634ebe5cf7e3841b1550ca93a3b7",
+    "checked_at": "2026-12-31T20:31:20+08:00",
     "date_audit": {
       "status": "DATE_BASIS_HOLD",
       "eligible_for_weather": false,
       "eligible_for_aep": false,
-      "report_date": "2026-12-30",
+      "report_date": "2026-12-31",
       "counts": {
-        "same_only": 2,
-        "previous_only": 10,
-        "both": 7,
+        "same_only": 1,
+        "previous_only": 6,
+        "both": 8,
         "neither": 0,
-        "not_comparable": 0
+        "not_comparable": 4
       },
       "previous_only_codes": [
-        "00401A",
         "00403A",
-        "00405A",
         "00406A",
         "00416A",
+        "00980A",
         "00981A",
-        "00987A",
-        "00993A",
-        "00994A",
         "00995A"
       ],
       "reason": "MIS報送日非已確認的單位變動基準日；不可作當日申贖、不可統一移日。"
     }
   },
   "descriptive": {
-    "date": "2026-12-30",
-    "observed_at": "2026-12-31T11:45:34+08:00",
-    "n": 24,
+    "date": "2026-12-31",
+    "observed_at": "2026-12-31T20:31:45+08:00",
+    "n": 20,
     "expected": 25,
     "state": "partial",
-    "redeem_100m": 9.2058,
-    "subscribe_100m": 7.8312,
-    "net_100m": -1.3746,
+    "redeem_100m": 13.95445,
+    "subscribe_100m": 15.97995,
+    "net_100m": 2.0255,
     "funds": [
       {
-        "code": "00403A",
-        "flow_100m": -4.3053,
-        "unit_delta": -56500000,
-        "nav_before": 7.62,
-        "nav_after": 7.64,
-        "up": 4,
-        "down": 1,
-        "nonstock_residual_pct": 16.4,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 3.1861,
-        "hold_decrease_100m": 2.10675,
-        "unpriced_changes": 0
-      },
-      {
         "code": "00981A",
-        "flow_100m": -3.2592,
-        "unit_delta": -16000000,
-        "nav_before": 20.37,
-        "nav_after": 20.4,
-        "up": 0,
+        "flow_100m": -11.832,
+        "unit_delta": -58000000,
+        "nav_before": 20.4,
+        "nav_after": 20.35,
+        "up": 2,
         "down": 0,
-        "nonstock_residual_pct": 7.24,
-        "source": "https://github.com/nctuwanglin/active-etf",
+        "nonstock_residual_pct": 6.62,
+        "source": "https://www.ezmoney.com.tw/ETF/Transaction/GetPCF",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
-        "unpriced_changes": 0
+        "unpriced_changes": 2
       },
       {
         "code": "00991A",
-        "flow_100m": -0.62755,
-        "unit_delta": -5500000,
-        "nav_before": 11.41,
-        "nav_after": 11.4,
+        "flow_100m": -0.969,
+        "unit_delta": -8500000,
+        "nav_before": 11.4,
+        "nav_after": 11.33,
         "up": 5,
-        "down": 0,
-        "nonstock_residual_pct": 1.393,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 1.9157,
+        "down": 2,
+        "nonstock_residual_pct": 1.344,
+        "source": "https://www.fhtrust.com.tw/api/assets",
+        "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
-        "unpriced_changes": 0
+        "unpriced_changes": 7
       },
       {
-        "code": "00405A",
-        "flow_100m": -0.4928,
-        "unit_delta": -8000000,
-        "nav_before": 6.16,
-        "nav_after": 6.16,
+        "code": "00403A",
+        "flow_100m": -0.764,
+        "unit_delta": -10000000,
+        "nav_before": 7.64,
+        "nav_after": 7.6,
+        "up": 6,
+        "down": 0,
+        "nonstock_residual_pct": 16.09,
+        "source": "https://www.ezmoney.com.tw/ETF/Transaction/GetPCF",
+        "hold_increase_100m": 0.0,
+        "hold_decrease_100m": 0.0,
+        "unpriced_changes": 6
+      },
+      {
+        "code": "00407A",
+        "flow_100m": -0.10335,
+        "unit_delta": -1500000,
+        "nav_before": 6.89,
+        "nav_after": 6.9,
         "up": 0,
         "down": 0,
-        "nonstock_residual_pct": 18.8378,
-        "source": "https://github.com/nctuwanglin/active-etf",
+        "nonstock_residual_pct": 5.85,
+        "source": "https://www.kgifund.com.tw/Fund/Detail",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
       },
       {
-        "code": "00995A",
-        "flow_100m": -0.1737,
-        "unit_delta": -1500000,
-        "nav_before": 11.58,
-        "nav_after": 11.55,
-        "up": 1,
+        "code": "00410A",
+        "flow_100m": -0.0951,
+        "unit_delta": -1000000,
+        "nav_before": 9.51,
+        "nav_after": 9.51,
+        "up": 0,
         "down": 1,
-        "nonstock_residual_pct": 3.95,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 0.3426,
-        "hold_decrease_100m": 0.3402,
-        "unpriced_changes": 0
+        "nonstock_residual_pct": 13.96,
+        "source": "https://sitc.sinopac.com/SinopacEtfs/Etfs/SinglePcf/00410A",
+        "hold_increase_100m": 0.0,
+        "hold_decrease_100m": 0.0,
+        "unpriced_changes": 1
       },
       {
-        "code": "00994A",
-        "flow_100m": -0.16995,
-        "unit_delta": -1500000,
-        "nav_before": 11.33,
-        "nav_after": 11.36,
-        "up": 1,
-        "down": 2,
-        "nonstock_residual_pct": 9.96,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 0.1078,
-        "hold_decrease_100m": 0.63925,
+        "code": "00980A",
+        "flow_100m": -0.0849,
+        "unit_delta": -500000,
+        "nav_before": 16.98,
+        "nav_after": 16.84,
+        "up": 0,
+        "down": 0,
+        "nonstock_residual_pct": 6.5,
+        "source": "https://www.nomurafunds.com.tw/API/ETFAPI/api/Fund/GetFundTradeInfo",
+        "hold_increase_100m": 0.0,
+        "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
       },
       {
         "code": "00416A",
-        "flow_100m": -0.1101,
-        "unit_delta": -1500000,
-        "nav_before": 7.34,
-        "nav_after": 7.33,
+        "flow_100m": -0.0733,
+        "unit_delta": -1000000,
+        "nav_before": 7.33,
+        "nav_after": 7.3,
         "up": 3,
-        "down": 1,
-        "nonstock_residual_pct": 9.1699,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 1.43755,
-        "hold_decrease_100m": 0.54375,
-        "unpriced_changes": 0
-      },
-      {
-        "code": "00407A",
-        "flow_100m": -0.0344,
-        "unit_delta": -500000,
-        "nav_before": 6.88,
-        "nav_after": 6.89,
-        "up": 0,
         "down": 0,
-        "nonstock_residual_pct": 5.94,
-        "source": "https://github.com/nctuwanglin/active-etf",
+        "nonstock_residual_pct": 8.065,
+        "source": "https://www.tsit.com.tw/ETF/Home/ETFSeriesDetail/00416A",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
-        "unpriced_changes": 0
+        "unpriced_changes": 3
       },
       {
         "code": "00415A",
         "flow_100m": -0.0328,
         "unit_delta": -500000,
         "nav_before": 6.56,
-        "nav_after": 6.56,
+        "nav_after": 6.5,
         "up": 0,
         "down": 0,
-        "nonstock_residual_pct": 4.1958,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 0
-      },
-      {
-        "code": "00401A",
-        "flow_100m": 0.0,
-        "unit_delta": 0,
-        "nav_before": 10.97,
-        "nav_after": 11.02,
-        "up": 0,
-        "down": 0,
-        "nonstock_residual_pct": 7.24,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 0
-      },
-      {
-        "code": "00404A",
-        "flow_100m": 0.0,
-        "unit_delta": 0,
-        "nav_before": 7.56,
-        "nav_after": 7.6,
-        "up": 0,
-        "down": 0,
-        "nonstock_residual_pct": 9.7334,
-        "source": "https://github.com/nctuwanglin/active-etf",
+        "nonstock_residual_pct": 4.2035,
+        "source": "https://www.capitalfund.com.tw/CFWeb/api/etf/buyback",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
@@ -554,40 +512,26 @@
         "code": "00408A",
         "flow_100m": 0.0,
         "unit_delta": 0,
-        "nav_before": 7.02,
-        "nav_after": 7.0,
-        "up": 2,
-        "down": 3,
-        "nonstock_residual_pct": 13.77,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 0.237875,
-        "hold_decrease_100m": 0.479325,
-        "unpriced_changes": 0
-      },
-      {
-        "code": "00410A",
-        "flow_100m": 0.0,
-        "unit_delta": 0,
-        "nav_before": 9.51,
-        "nav_after": 9.51,
-        "up": 2,
-        "down": 0,
-        "nonstock_residual_pct": 13.96,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 0.2512,
+        "nav_before": 7.0,
+        "nav_after": 7.01,
+        "up": 7,
+        "down": 1,
+        "nonstock_residual_pct": 10.86,
+        "source": "https://www.fsitc.com.tw/WebAPI.aspx/Get_BuySellA",
+        "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
-        "unpriced_changes": 0
+        "unpriced_changes": 8
       },
       {
         "code": "00413A",
         "flow_100m": 0.0,
         "unit_delta": 0,
-        "nav_before": 8.8,
-        "nav_after": 8.79,
+        "nav_before": 8.79,
+        "nav_after": 8.75,
         "up": 0,
         "down": 0,
-        "nonstock_residual_pct": 9.7,
-        "source": "https://github.com/nctuwanglin/active-etf",
+        "nonstock_residual_pct": 9.75,
+        "source": "https://www.esunam.com/ETFAPI/GetFundTradeInfo",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
@@ -596,54 +540,40 @@
         "code": "00418A",
         "flow_100m": 0.0,
         "unit_delta": 0,
-        "nav_before": 7.82,
-        "nav_after": 7.8,
-        "up": 0,
-        "down": 0,
-        "nonstock_residual_pct": 6.825,
-        "source": "https://github.com/nctuwanglin/active-etf",
+        "nav_before": 7.8,
+        "nav_after": 7.77,
+        "up": 2,
+        "down": 3,
+        "nonstock_residual_pct": 6.651,
+        "source": "https://www.fhtrust.com.tw/api/assets",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
-        "unpriced_changes": 0
-      },
-      {
-        "code": "00980A",
-        "flow_100m": 0.0,
-        "unit_delta": 0,
-        "nav_before": 16.99,
-        "nav_after": 16.98,
-        "up": 0,
-        "down": 0,
-        "nonstock_residual_pct": 6.52,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 0.0,
-        "unpriced_changes": 0
+        "unpriced_changes": 5
       },
       {
         "code": "00982A",
         "flow_100m": 0.0,
         "unit_delta": 0,
-        "nav_before": 15.88,
-        "nav_after": 15.78,
-        "up": 2,
-        "down": 0,
-        "nonstock_residual_pct": 1.1597,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 1.96425,
+        "nav_before": 15.78,
+        "nav_after": 15.87,
+        "up": 0,
+        "down": 1,
+        "nonstock_residual_pct": 1.5814,
+        "source": "https://www.capitalfund.com.tw/CFWeb/api/etf/buyback",
+        "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
-        "unpriced_changes": 0
+        "unpriced_changes": 1
       },
       {
         "code": "00984A",
         "flow_100m": 0.0,
         "unit_delta": 0,
-        "nav_before": 11.86,
-        "nav_after": 11.97,
+        "nav_before": 11.97,
+        "nav_after": 11.96,
         "up": 0,
         "down": 0,
-        "nonstock_residual_pct": 2.42,
-        "source": "https://github.com/nctuwanglin/active-etf",
+        "nonstock_residual_pct": 2.43,
+        "source": "https://etf.allianzgi.com.tw/webapi/api/Fund/GetFundTradeInfo",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
@@ -652,14 +582,14 @@
         "code": "00985A",
         "flow_100m": 0.0,
         "unit_delta": 0,
-        "nav_before": 17.05,
-        "nav_after": 16.96,
-        "up": 6,
-        "down": 4,
-        "nonstock_residual_pct": 3.57,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 8.480002,
-        "hold_decrease_100m": 6.959086,
+        "nav_before": 16.96,
+        "nav_after": 16.93,
+        "up": 0,
+        "down": 0,
+        "nonstock_residual_pct": 3.58,
+        "source": "https://www.nomurafunds.com.tw/API/ETFAPI/api/Fund/GetFundTradeInfo",
+        "hold_increase_100m": 0.0,
+        "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
       },
       {
@@ -667,11 +597,11 @@
         "flow_100m": 0.0,
         "unit_delta": 0,
         "nav_before": 10.97,
-        "nav_after": 10.97,
+        "nav_after": 10.91,
         "up": 0,
         "down": 0,
-        "nonstock_residual_pct": 18.4887,
-        "source": "https://github.com/nctuwanglin/active-etf",
+        "nonstock_residual_pct": 18.5972,
+        "source": "https://www.tsit.com.tw/ETF/Home/ETFSeriesDetail/00987A",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
@@ -680,28 +610,42 @@
         "code": "00992A",
         "flow_100m": 0.0,
         "unit_delta": 0,
-        "nav_before": 11.6,
+        "nav_before": 11.59,
         "nav_after": 11.59,
-        "up": 0,
+        "up": 1,
         "down": 1,
-        "nonstock_residual_pct": 3.1494,
-        "source": "https://github.com/nctuwanglin/active-etf",
+        "nonstock_residual_pct": 1.9995,
+        "source": "https://www.capitalfund.com.tw/CFWeb/api/etf/buyback",
         "hold_increase_100m": 0.0,
-        "hold_decrease_100m": 1.78848,
-        "unpriced_changes": 0
+        "hold_decrease_100m": 0.0,
+        "unpriced_changes": 2
       },
       {
         "code": "00993A",
         "flow_100m": 0.0,
         "unit_delta": 0,
         "nav_before": 8.94,
-        "nav_after": 8.94,
-        "up": 25,
-        "down": 9,
-        "nonstock_residual_pct": 7.09,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 4.520656,
-        "hold_decrease_100m": 2.31638,
+        "nav_after": 8.91,
+        "up": 0,
+        "down": 0,
+        "nonstock_residual_pct": 7.11,
+        "source": "https://etf.allianzgi.com.tw/webapi/api/Fund/GetFundTradeInfo",
+        "hold_increase_100m": 0.0,
+        "hold_decrease_100m": 0.0,
+        "unpriced_changes": 0
+      },
+      {
+        "code": "00995A",
+        "flow_100m": 0.0,
+        "unit_delta": 0,
+        "nav_before": 11.55,
+        "nav_after": 11.56,
+        "up": 0,
+        "down": 0,
+        "nonstock_residual_pct": 3.95,
+        "source": "https://www.ctbcinvestments.com.tw/API/etf/ETFHoldingWeight",
+        "hold_increase_100m": 0.0,
+        "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
       },
       {
@@ -709,78 +653,43 @@
         "flow_100m": 0.0,
         "unit_delta": 0,
         "nav_before": 8.16,
-        "nav_after": 8.16,
+        "nav_after": 8.14,
         "up": 0,
         "down": 0,
-        "nonstock_residual_pct": 5.37,
-        "source": "https://github.com/nctuwanglin/active-etf",
+        "nonstock_residual_pct": 5.36,
+        "source": "https://www.nomurafunds.com.tw/API/ETFAPI/api/Fund/GetFundTradeInfo",
         "hold_increase_100m": 0.0,
         "hold_decrease_100m": 0.0,
         "unpriced_changes": 0
       },
       {
         "code": "00406A",
-        "flow_100m": 7.8312,
-        "unit_delta": 125500000,
-        "nav_before": 6.24,
-        "nav_after": 6.23,
-        "up": 6,
-        "down": 2,
-        "nonstock_residual_pct": 16.39,
-        "source": "https://github.com/nctuwanglin/active-etf",
-        "hold_increase_100m": 29.0957,
-        "hold_decrease_100m": 2.9189,
-        "unpriced_changes": 0
+        "flow_100m": 15.97995,
+        "unit_delta": 256500000,
+        "nav_before": 6.23,
+        "nav_after": 6.21,
+        "up": 4,
+        "down": 3,
+        "nonstock_residual_pct": 16.7,
+        "source": "https://www.ctbcinvestments.com.tw/API/etf/ETFHoldingWeight",
+        "hold_increase_100m": 0.0,
+        "hold_decrease_100m": 0.0,
+        "unpriced_changes": 7
       }
     ],
-    "top_reduced": [
-      {
-        "code": "6805",
-        "name": "富世達",
-        "etfs": [
-          "00403A"
-        ],
-        "value_100m": 2.10675
-      },
-      {
-        "code": "2330",
-        "name": "台積電",
-        "etfs": [
-          "00416A"
-        ],
-        "value_100m": 0.54375
-      },
-      {
-        "code": "5274",
-        "name": "信驊",
-        "etfs": [
-          "00994A"
-        ],
-        "value_100m": 0.48625
-      },
-      {
-        "code": "6691",
-        "name": "洋基工程",
-        "etfs": [
-          "00995A"
-        ],
-        "value_100m": 0.3402
-      },
-      {
-        "code": "6223",
-        "name": "旺矽",
-        "etfs": [
-          "00994A"
-        ],
-        "value_100m": 0.153
-      }
-    ],
+    "top_reduced": [],
     "cash_available": false,
     "missing": [
-      "00400A"
+      "00400A",
+      "00401A",
+      "00404A",
+      "00405A",
+      "00994A"
     ],
     "research_only": true,
-    "issuer_errors": {},
+    "issuer_errors": {
+      "2026-12-31 00994A": "The read operation timed out"
+    },
     "issuer_backup_coverage": {
       "enabled_codes": [
         "00403A",
@@ -816,28 +725,34 @@
   },
   "current_scope": {
     "version": "AEP-B25-v0.1-20261125",
-    "date": "2026-12-30",
-    "previous_date": "2026-12-29",
-    "next_date": "2026-12-31",
-    "observed_at": "2026-12-31T01:21:34+08:00",
-    "cutoff": "2026-12-31T08:30:00+08:00",
+    "date": "2026-12-31",
+    "previous_date": "2026-12-30",
+    "next_date": "2027-01-04",
+    "observed_at": "2026-12-31T20:31:45+08:00",
+    "cutoff": "2027-01-04T08:30:00+08:00",
     "timely": false,
-    "state": "complete",
-    "n": 25,
+    "state": "partial",
+    "n": 20,
     "expected": 25,
     "plus": 1,
-    "minus": 9,
-    "flat": 15,
-    "aep1": -32.0,
-    "flow_100m": -1.3746,
-    "flow_pct": -0.016562,
-    "hold_breadth": -2.915194,
-    "hold_up": 57,
-    "hold_down": 24,
-    "hold_flat": 1051,
-    "sync_reduce": 4,
-    "partial_flow_100m": -1.3746,
-    "missing": {},
+    "minus": 8,
+    "flat": 11,
+    "aep1": null,
+    "flow_100m": null,
+    "flow_pct": null,
+    "hold_breadth": null,
+    "hold_up": 30,
+    "hold_down": 12,
+    "hold_flat": 882,
+    "sync_reduce": 1,
+    "partial_flow_100m": 2.0255,
+    "missing": {
+      "00401A": "缺前日或本日有效同日快照",
+      "00404A": "缺前日或本日有效同日快照",
+      "00405A": "缺前日或本日有效同日快照",
+      "00419A": "缺前日或本日有效同日快照",
+      "00994A": "缺前日或本日有效同日快照"
+    },
     "cohort": [
       "00401A",
       "00403A",
@@ -874,7 +789,7 @@
     "absent_vs_fixed": [
       "00400A"
     ],
-    "revision_count": 1
+    "revision_count": 2
   },
   "stock_monitor": {
     "version": "AEP-STOCK-v2",
@@ -8098,7 +8013,8 @@
       "00995A",
       "00996A",
       "00999A"
-    ]
+    ],
+    "error": "official ETF roster unverified"
   },
   "stock_windows": {
     "3": {
@@ -8137,25 +8053,30 @@
     }
   },
   "official_observation": {
-    "date": "2026-12-30",
-    "observed_at": "2026-12-31T11:45:38+08:00",
-    "verified": true,
+    "date": "2026-12-31",
+    "observed_at": "2026-12-31T20:32:13+08:00",
+    "verified": false,
     "scope": {
-      "n": 25,
+      "n": 20,
       "expected": 27,
-      "state": "partial",
+      "state": "unverified_directory",
       "used_revision": false,
       "missing": {
         "00400A": "缺少可配對快照；未驗證全基金股數，僅有籃子資料不可替用；不在上游追蹤名單",
+        "00401A": "缺少可配對快照",
+        "00404A": "缺少可配對快照",
+        "00405A": "缺少可配對快照",
+        "00419A": "缺少可配對快照",
+        "00994A": "缺少可配對快照",
         "00996A": "Mega PCF HTTPError HTTP Error 403: Forbidden；不在上游追蹤名單"
       },
-      "estimate_twd": -137460000.0,
-      "partial_flow_100m": -1.3746,
-      "coverage_pct": 92.59,
+      "estimate_twd": 202550000.0,
+      "partial_flow_100m": 2.0255,
+      "coverage_pct": null,
       "upstream_overlap": 25,
       "plus": 1,
-      "minus": 9,
-      "flat": 15
+      "minus": 8,
+      "flat": 11
     },
     "roster": {
       "00400A": {
@@ -8295,37 +8216,25 @@
       }
     },
     "pairs": {
-      "00401A": {
-        "unit_delta": 0,
-        "estimate": 0.0
-      },
       "00403A": {
-        "unit_delta": -56500000,
-        "estimate": -430530000.0
-      },
-      "00404A": {
-        "unit_delta": 0,
-        "estimate": 0.0
-      },
-      "00405A": {
-        "unit_delta": -8000000,
-        "estimate": -49280000.0
+        "unit_delta": -10000000,
+        "estimate": -76400000.0
       },
       "00406A": {
-        "unit_delta": 125500000,
-        "estimate": 783120000.0
+        "unit_delta": 256500000,
+        "estimate": 1597995000.0
       },
       "00407A": {
-        "unit_delta": -500000,
-        "estimate": -3440000.0
+        "unit_delta": -1500000,
+        "estimate": -10335000.0
       },
       "00408A": {
         "unit_delta": 0,
         "estimate": 0.0
       },
       "00410A": {
-        "unit_delta": 0,
-        "estimate": 0.0
+        "unit_delta": -1000000,
+        "estimate": -9510000.0
       },
       "00413A": {
         "unit_delta": 0,
@@ -8336,24 +8245,20 @@
         "estimate": -3280000.0
       },
       "00416A": {
-        "unit_delta": -1500000,
-        "estimate": -11010000.0
+        "unit_delta": -1000000,
+        "estimate": -7330000.0
       },
       "00418A": {
         "unit_delta": 0,
         "estimate": 0.0
       },
-      "00419A": {
-        "unit_delta": 0,
-        "estimate": 0.0
-      },
       "00980A": {
-        "unit_delta": 0,
-        "estimate": 0.0
+        "unit_delta": -500000,
+        "estimate": -8490000.0
       },
       "00981A": {
-        "unit_delta": -16000000,
-        "estimate": -325920000.0
+        "unit_delta": -58000000,
+        "estimate": -1183200000.0
       },
       "00982A": {
         "unit_delta": 0,
@@ -8372,8 +8277,8 @@
         "estimate": 0.0
       },
       "00991A": {
-        "unit_delta": -5500000,
-        "estimate": -62755000.0
+        "unit_delta": -8500000,
+        "estimate": -96900000.0
       },
       "00992A": {
         "unit_delta": 0,
@@ -8383,13 +8288,9 @@
         "unit_delta": 0,
         "estimate": 0.0
       },
-      "00994A": {
-        "unit_delta": -1500000,
-        "estimate": -16995000.0
-      },
       "00995A": {
-        "unit_delta": -1500000,
-        "estimate": -17370000.0
+        "unit_delta": 0,
+        "estimate": 0.0
       },
       "00999A": {
         "unit_delta": 0,
@@ -8397,12 +8298,18 @@
       }
     },
     "research_eligible": false,
-    "roster_verified": true,
+    "roster_verified": false,
     "roster_sources": {
-      "TWSE": "https://openapi.twse.com.tw/v1/opendata/t187ap47_L",
-      "TPEx": "https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv"
+      "TWSE": "ISIN+SITCA provisional",
+      "TPEx": "ISIN+SITCA provisional"
     },
-    "source_errors": {},
+    "source_errors": {
+      "https://openapi.twse.com.tw/v1/opendata/t187ap47_L": "stale or mixed directory",
+      "https://mopsfin.twse.com.tw/opendata/t187ap47_L.csv": "stale or mixed directory",
+      "https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv": "stale or mixed directory",
+      "active.json": "來源批次日期不符，暫停異動判定",
+      "https://raw.githubusercontent.com/nctuwanglin/active-etf/4dcf13b62e8bee8ae4fb3af4eae4347dd51e9051/data/history/2026-12-31.json": "HTTPError: HTTP Error 404: Not Found"
+    },
     "source_ref": "4dcf13b62e8bee8ae4fb3af4eae4347dd51e9051"
   }
 }

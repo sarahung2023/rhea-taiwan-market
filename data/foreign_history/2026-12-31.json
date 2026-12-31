@@ -1,0 +1,74 @@
+[
+  {
+    "date": "2026-12-31",
+    "observed_at": "2026-12-31T20:30:06+08:00",
+    "markets": {
+      "TSE": {
+        "buy_yuan": 189150952278,
+        "sell_yuan": 210622199264,
+        "net_yuan": -21471246986,
+        "precision_yuan": 1,
+        "institutions": {
+          "net_yuan": {
+            "foreign": -21471246986,
+            "trust": -394546557,
+            "dealer_proprietary": 1222121546,
+            "dealer_hedge": 708439496,
+            "dealer_total": 1930561042,
+            "total": -19935232501
+          },
+          "issues": {}
+        },
+        "source": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&type=day&dayDate=20261231",
+        "source_hash": "f17f3201fbf73f9d78f4ea6178582e705e1659a8e17fe7f67c18de2ef95da9ba",
+        "observed_at": "2026-12-31T20:30:06+08:00"
+      }
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "observed_at": "2026-12-31T20:30:06+08:00",
+    "markets": {
+      "TSE": {
+        "buy_yuan": 189150952278,
+        "sell_yuan": 210622199264,
+        "net_yuan": -21471246986,
+        "precision_yuan": 1,
+        "institutions": {
+          "net_yuan": {
+            "foreign": -21471246986,
+            "trust": -394546557,
+            "dealer_proprietary": 1222121546,
+            "dealer_hedge": 708439496,
+            "dealer_total": 1930561042,
+            "total": -19935232501
+          },
+          "issues": {}
+        },
+        "source": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&type=day&dayDate=20261231",
+        "source_hash": "f17f3201fbf73f9d78f4ea6178582e705e1659a8e17fe7f67c18de2ef95da9ba",
+        "observed_at": "2026-12-31T20:30:06+08:00"
+      },
+      "OTC_detail": {
+        "buy_yuan": 48009786314,
+        "sell_yuan": 49841031658,
+        "net_yuan": -1831245344,
+        "precision_yuan": 1,
+        "institutions": {
+          "net_yuan": {
+            "foreign": -1831245344,
+            "trust": 7420081533,
+            "dealer_proprietary": -35532941,
+            "dealer_hedge": -126473630,
+            "dealer_total": -162006571,
+            "total": 5426829618
+          },
+          "issues": {}
+        },
+        "source": "https://www.tpex.org.tw/www/zh-tw/insti/summary?date=2026/12/31&response=json",
+        "source_hash": "d100c7f8ecc45ae149e6e18b7ad85f6a3fef8c2c6be97e88dd99a588096a9aa7",
+        "observed_at": "2026-12-31T20:30:06+08:00"
+      }
+    }
+  }
+]

@@ -1,7 +1,7 @@
 {
   "version": "ETF-SECONDARY-OPEN-v1",
   "market_date": "2026-12-30",
-  "checked_at": "2026-12-31T20:40:45+08:00",
+  "checked_at": "2027-01-01T00:30:31+08:00",
   "cohort": [
     "00400A",
     "00401A",
@@ -40870,8 +40870,7 @@
   "roster_status": "unverified",
   "roster_errors": {
     "https://openapi.twse.com.tw/v1/opendata/t187ap47_L": "stale or mixed directory",
-    "https://mopsfin.twse.com.tw/opendata/t187ap47_L.csv": "stale or mixed directory",
-    "https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv": "stale or mixed directory"
+    "https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv": "<urlopen error [Errno -2] Name or service not known>"
   },
   "requested_market_date": "2026-12-31"
 }

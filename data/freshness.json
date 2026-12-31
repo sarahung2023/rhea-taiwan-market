@@ -1,13 +1,11 @@
 {
   "version": "freshness-v1",
-  "checked_at": "2026-12-31T20:40:26+08:00",
+  "checked_at": "2027-01-01T00:30:21+08:00",
   "market_date": "2026-12-31",
   "calendar_target": "2026-12-31",
   "calendar_verified": true,
   "date_match": true,
   "retried": [
-    "margin_split",
-    "foreign",
     "aep"
   ],
   "before": {
@@ -26,9 +24,9 @@
       "fixed_b25_complete": false,
       "official_observation": {
         "date": "2026-12-31",
-        "verified": false,
-        "state": "unverified_directory",
-        "n": 20,
+        "verified": true,
+        "state": "partial",
+        "n": 24,
         "expected": 27
       }
     },
@@ -42,21 +40,16 @@
     "margin_split": {
       "date": "2026-12-31",
       "source_market_date": "2026-12-31",
-      "complete": false,
-      "missing": [
-        "OTC balance",
-        "OTC daily change"
-      ],
+      "complete": true,
+      "missing": [],
       "state": "partial"
     },
     "foreign": {
       "date": "2026-12-31",
       "source_market_date": "2026-12-31",
-      "complete": false,
-      "missing": [
-        "OTC overview"
-      ],
-      "state": "partial",
+      "complete": true,
+      "missing": [],
+      "state": "ok",
       "institutions": {
         "date": "2026-12-31",
         "markets": {
@@ -99,9 +92,9 @@
       "fixed_b25_complete": false,
       "official_observation": {
         "date": "2026-12-31",
-        "verified": false,
-        "state": "unverified_directory",
-        "n": 20,
+        "verified": true,
+        "state": "partial",
+        "n": 24,
         "expected": 27
       }
     },
@@ -115,21 +108,16 @@
     "margin_split": {
       "date": "2026-12-31",
       "source_market_date": "2026-12-31",
-      "complete": false,
-      "missing": [
-        "OTC balance",
-        "OTC daily change"
-      ],
+      "complete": true,
+      "missing": [],
       "state": "partial"
     },
     "foreign": {
       "date": "2026-12-31",
       "source_market_date": "2026-12-31",
-      "complete": false,
-      "missing": [
-        "OTC overview"
-      ],
-      "state": "partial",
+      "complete": true,
+      "missing": [],
+      "state": "ok",
       "institutions": {
         "date": "2026-12-31",
         "markets": {
@@ -159,7 +147,7 @@
   "notes": [],
   "complete": false,
   "health_version": "public-health-v2",
-  "finalized_at": "2026-12-31T20:40:46+08:00",
+  "finalized_at": "2027-01-01T00:30:31+08:00",
   "health": {
     "rotation_TWSE": {
       "endpoint": "data/dashboard.json",
@@ -175,7 +163,7 @@
       "n": 1080,
       "expected": null,
       "complete": true,
-      "state": "complete",
+      "state": "retained_verified",
       "source_issue": "date_mismatch",
       "errors": [
         "ValueError: quote date mismatch 2026-12-30 expected 2026-12-31"
@@ -246,7 +234,7 @@
       "n": 870,
       "expected": null,
       "complete": true,
-      "state": "complete",
+      "state": "retained_verified",
       "source_issue": null,
       "errors": [],
       "research_eligible": false,
@@ -436,11 +424,11 @@
       "endpoint": "data/margin_split.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2026-12-31T20:37:13+08:00",
+      "observed_at": "2027-01-01T00:30:15+08:00",
       "scope": "official financing balance and daily change, currency TWD",
       "tier": "A",
       "source_urls": [
-        "https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261231&selectType=ALL",
+        "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261231&selectType=ALL",
         "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261231&type=ALLBUT0999"
       ],
       "n": 2,
@@ -469,23 +457,25 @@
       "endpoint": "data/margin_split.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2026-12-31T20:37:13+08:00",
+      "observed_at": "2027-01-01T00:30:15+08:00",
       "scope": "official financing balance and daily change, currency TWD",
-      "tier": null,
-      "source_urls": [],
-      "n": 0,
-      "expected": 2,
-      "complete": false,
-      "state": "partial",
-      "source_issue": "source_unavailable",
-      "errors": [
-        "2026-12-31 OTC: '2026-12-31'"
+      "tier": "A",
+      "source_urls": [
+        "https://www.tpex.org.tw/data/home/dayChart.json",
+        "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance",
+        "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes"
       ],
+      "n": 2,
+      "expected": 2,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
       "research_eligible": false,
-      "legacy_split_estimate_state": null,
+      "legacy_split_estimate_state": "reference_estimate",
       "legacy_split_ratio_not_daily_required": true,
-      "change_3d_pct": null,
-      "change_5d_pct": null,
+      "change_3d_pct": 1.870191,
+      "change_5d_pct": 1.392848,
       "verified_session_links": [
         "2026-12-31",
         "2026-12-30",
@@ -522,20 +512,20 @@
       "endpoint": "data/foreign.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2026-12-31T20:30:06+08:00",
+      "observed_at": "2027-01-01T00:30:15+08:00",
       "scope": "foreign scope TPEx overview; do not merge",
-      "tier": null,
-      "source_urls": [],
-      "n": 0,
-      "expected": 3,
-      "complete": false,
-      "state": "partial",
-      "source_issue": "source_unavailable",
-      "errors": [
-        "2026-12-31 OTC overview unavailable"
+      "tier": "A",
+      "source_urls": [
+        "https://www.tpex.org.tw/data/home/dayChart.json"
       ],
+      "n": 3,
+      "expected": 3,
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
       "research_eligible": false,
-      "precision_yuan": null,
+      "precision_yuan": 1000000,
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
     },
@@ -618,27 +608,23 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2026-12-31T20:40:26+08:00",
+      "observed_at": "2027-01-01T00:30:21+08:00",
       "scope": "official domestic equity active ETF directory",
       "tier": "A",
       "source_urls": [
-        "ISIN+SITCA provisional",
-        "ISIN+SITCA provisional"
+        "https://mopsfin.twse.com.tw/opendata/t187ap47_L.csv",
+        "https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv"
       ],
       "n": 27,
       "expected": 27,
-      "complete": false,
-      "state": "partial",
+      "complete": true,
+      "state": "retained_verified",
       "source_issue": "date_mismatch",
       "errors": [
-        "stale or mixed directory",
-        "stale or mixed directory",
-        "stale or mixed directory",
-        "來源批次日期不符，暫停異動判定",
-        "HTTPError: HTTP Error 404: Not Found"
+        "stale or mixed directory"
       ],
       "research_eligible": false,
-      "source_ref": "4dcf13b62e8bee8ae4fb3af4eae4347dd51e9051",
+      "source_ref": "9d7f165b2b3795768ac91e6bf7d7ecc3c7fbebd4",
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
     },
@@ -646,36 +632,28 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2026-12-31T20:40:26+08:00",
+      "observed_at": "2027-01-01T00:30:21+08:00",
       "scope": "official roster exact adjacent-date unit-pair estimates; PCF aggregation",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
         "https://github.com/nctuwanglin/active-etf"
       ],
-      "n": 20,
+      "n": 24,
       "expected": 27,
       "complete": false,
       "state": "partial",
       "source_issue": "access_denied",
       "errors": [
         "缺少可配對快照；未驗證全基金股數，僅有籃子資料不可替用；不在上游追蹤名單",
-        "缺少可配對快照",
-        "缺少可配對快照",
-        "缺少可配對快照",
-        "缺少可配對快照",
-        "缺少可配對快照",
+        "持股日不同或來源狀態非ok",
         "Mega PCF HTTPError HTTP Error 403: Forbidden；不在上游追蹤名單"
       ],
       "research_eligible": false,
-      "verified": false,
-      "source_ref": "4dcf13b62e8bee8ae4fb3af4eae4347dd51e9051",
+      "verified": true,
+      "source_ref": "9d7f165b2b3795768ac91e6bf7d7ecc3c7fbebd4",
       "missing_by_code": {
         "00400A": "缺少可配對快照；未驗證全基金股數，僅有籃子資料不可替用；不在上游追蹤名單",
-        "00401A": "缺少可配對快照",
-        "00404A": "缺少可配對快照",
-        "00405A": "缺少可配對快照",
-        "00419A": "缺少可配對快照",
-        "00994A": "缺少可配對快照",
+        "00405A": "持股日不同或來源狀態非ok",
         "00996A": "Mega PCF HTTPError HTTP Error 403: Forbidden；不在上游追蹤名單"
       },
       "B_state": "no_qualified_backup",
@@ -684,20 +662,21 @@
     "ETF_holdings": {
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
-      "date": "2026-12-30",
-      "observed_at": "2026-12-31T11:45:37+08:00",
+      "date": "2026-12-31",
+      "observed_at": "2027-01-01T00:30:20+08:00",
       "scope": "same-day stock holding deltas within official ETF roster",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
         "https://github.com/nctuwanglin/active-etf"
       ],
-      "n": 25,
+      "n": 24,
       "expected": 27,
       "complete": false,
-      "state": "stale",
+      "state": "partial",
       "source_issue": "source_unavailable",
       "errors": [
         "00400A",
+        "00405A",
         "00996A"
       ],
       "research_eligible": false,
@@ -707,8 +686,8 @@
     "ETF_holdings_3d": {
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
-      "date": "2026-12-30",
-      "observed_at": "2026-12-31T11:45:37+08:00",
+      "date": "2026-12-31",
+      "observed_at": "2027-01-01T00:30:20+08:00",
       "scope": "strict contiguous full official roster windows",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
@@ -717,7 +696,7 @@
       "n": 0,
       "expected": 3,
       "complete": false,
-      "state": "stale",
+      "state": "waiting_complete_window",
       "source_issue": null,
       "errors": [],
       "research_eligible": false,
@@ -727,8 +706,8 @@
     "ETF_holdings_5d": {
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
-      "date": "2026-12-30",
-      "observed_at": "2026-12-31T11:45:37+08:00",
+      "date": "2026-12-31",
+      "observed_at": "2027-01-01T00:30:20+08:00",
       "scope": "strict contiguous full official roster windows",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
@@ -737,7 +716,7 @@
       "n": 0,
       "expected": 5,
       "complete": false,
-      "state": "stale",
+      "state": "waiting_complete_window",
       "source_issue": null,
       "errors": [],
       "research_eligible": false,
@@ -806,7 +785,7 @@
       "source_issue": null,
       "errors": [],
       "research_eligible": false,
-      "last_attempt_at": "2026-12-31T20:40:45+08:00",
+      "last_attempt_at": "2027-01-01T00:30:31+08:00",
       "attempt_state": null,
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
@@ -1184,7 +1163,7 @@
     "ETF_holders",
     "high_turnover"
   ],
-  "healthy_count": 9,
+  "healthy_count": 12,
   "expected_health_count": 19,
   "scope_note": "Operational PUBLIC health only. All values preserve source scope/date; no research or trade changes."
 }

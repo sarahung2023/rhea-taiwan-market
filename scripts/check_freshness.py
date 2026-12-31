@@ -118,6 +118,15 @@ def inspect(data,day):
             if r.get('tse_net_yuan') is None:missing.append('TSE')
             if r.get('otc_net_yuan') is None:missing.append('OTC overview')
         out[k]={'date':r.get('date'),'source_market_date':x.get('market_date'),'complete':not missing,'missing':missing,'state':x.get('state')}
+        if k=='foreign':
+            inst=x.get('institutions',{})
+            daily=inst.get('daily',{})
+            windows=inst.get('windows',{})
+            markets={m:{'daily':daily.get(m,{}).get('state','missing'),
+                        'missing':daily.get(m,{}).get('missing',[]),
+                        'windows':{str(n):windows.get(str(n),{}).get('markets',{}).get(m,{}).get('state','missing') for n in (1,3,5)}} for m in ('TSE','OTC')}
+            out[k]['institutions']={'date':inst.get('date'),'markets':markets,
+                'complete':inst.get('date')==day and all(v['daily']=='complete' and all(w=='complete' for w in v['windows'].values()) for v in markets.values())}
         if k=='aep':
             out[k]['official_schema_errors']=official_schema_errors(x,day)
             out[k]['fixed_b25_complete']=r.get('state')=='complete' and r.get('n')==25 and r.get('flow_100m') is not None
@@ -140,7 +149,7 @@ def recover(data=ROOT):
     if target is not None:
         if day!=target:notes.append('market date differs from calendar target; AEP still requires verified quotes')
         for k,mod in [('credit','credit_collect'),('margin_split','margin_split_collect'),('foreign','foreign_collect'),('aep','aep_collect')]:
-            if before[k]['complete']:continue
+            if before[k]['complete'] and (k!='foreign' or before[k].get('institutions',{}).get('complete')):continue
             if k=='aep' and all(m in ('3d stock window','5d stock window') for m in before[k]['missing']):continue
             if k=='aep' and day!=target:continue
             attempted.append(k)

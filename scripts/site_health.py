@@ -37,7 +37,9 @@ CATALOG={
  'margin_OTC':catalog_entry(['https://www.tpex.org.tw/data/home/dayChart.json'],notes='Aggregate money scope; lots × price cannot substitute'),
  'foreign_TSE':catalog_entry(['https://www.twse.com.tw/rwd/zh/fund/BFI82U'],['https://wwwc.twse.com.tw/rwd/zh/fund/BFI82U'],notes='Foreign and mainland excluding foreign self dealer'),
  'foreign_OTC':catalog_entry(['https://www.tpex.org.tw/data/home/dayChart.json'],notes='Overview scope distinct from detail; do not substitute'),
- 'foreign_OTC_detail':catalog_entry(['https://www.tpex.org.tw/www/zh-tw/insti/summary'],['https://www.tpex.org.tw/openapi/v1/tpex_3insti_summary'],notes='Audit-only detail scope, never replace overview'),
+ 'foreign_OTC_detail':catalog_entry(['https://www.tpex.org.tw/www/zh-tw/insti/summary'],['https://www.tpex.org.tw/openapi/v1/tpex_3insti_summary'],notes='Official detail for institutions table; legacy overview remains separate'),
+ 'institutions_TSE':catalog_entry(['https://www.twse.com.tw/rwd/zh/fund/BFI82U'],['https://wwwc.twse.com.tw/rwd/zh/fund/BFI82U'],notes='Existing aggregate route; not T86; no new license declaration'),
+ 'institutions_OTC':catalog_entry(['https://www.tpex.org.tw/www/zh-tw/insti/summary'],['https://www.tpex.org.tw/openapi/v1/tpex_3insti_summary'],notes='Existing aggregate detail route; no overview substitution'),
  'ETF_roster':catalog_entry(['https://openapi.twse.com.tw/v1/opendata/t187ap47_L','https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv'],['https://mopsfin.twse.com.tw/opendata/t187ap47_L.csv'],OPEN,'Official domestic equity active ETF dynamic list'),
  'ETF_PCF':catalog_entry(['https://www.megafunds.com.tw/MEGA/etf/trade_pcf.aspx'],notes='Existing PCF aggregation, NOT official primary for roster; issuer PCF recovery in existing collector only; exact full-fund holdings not basket. No qualified same-scope external backup beyond verified existing source.'),
  'ETF_quotes':catalog_entry(['https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data'],['https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL'],OPEN,'#11549'),
@@ -51,7 +53,7 @@ for key,deps in [('high_turnover',('rotation_TWSE','rotation_TPEx')),('ETF_premi
         'Derived from validated component feeds, no independent/scope-substitution source')
 CATALOG['ETF_PCF']['existing_aggregation']='https://github.com/nctuwanglin/active-etf'
 EXTERNAL={
- 'indices_breadth_institutions':{'state':'external_only','entry':'scripts/premarket.py (on-demand, no writes)','official':['https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX','https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes','https://www.tpex.org.tw/data/home/dayChart.json','https://www.twse.com.tw/rwd/zh/fund/BFI82U','https://www.tpex.org.tw/www/zh-tw/insti/summary'],'reason':'Existing public site does not publish this full companion; preserve source scope, no new research ingestion.'},
+ 'indices_breadth_institutions':{'state':'external_only','entry':'scripts/premarket.py (on-demand, no writes)','official':['https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX','https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes','https://www.tpex.org.tw/data/home/dayChart.json','https://www.twse.com.tw/rwd/zh/fund/BFI82U','https://www.tpex.org.tw/www/zh-tw/insti/summary'],'reason':'Indices and breadth remain external; official institutional aggregates now in foreign.json institutions; no new research ingestion.'},
  'TX_open_interest':{'state':'external_only','official':['https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate','https://www.taifex.com.tw/data_gov/taifex_open_data.asp?data_name=MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate'],'reason':'No existing public collector/UI. Gov dataset #11596; OI not turnover.'},
  'TX_night':{'state':'external_only','official':['https://openapi.taifex.com.tw/v1/DailyMarketReportFut','https://www.taifex.com.tw/cht/3/futDailyMarketReport'],'reason':'#11319; night session belongs to next trade date; HTML reuse not established.'},
  'international_VIX_FX':{'state':'external_only','official':['https://www.cboe.com/tradable_products/vix/vix_historical_data/','https://www.cbc.gov.tw/'],'reason':'No existing PUBLIC collector, schema, or redistribution approval; obtain latest local-market session independently.'},
@@ -176,6 +178,21 @@ def finalize(data=ROOT):
             'foreign scope ' + ('TPEx overview' if k=='OTC' else k+' official detail')+'; do not merge',
             sources(z.get('source')),sum(z.get(f) is not None for f in ('buy_yuan','sell_yuan','net_yuan')),3,ok,relevant,
             extra={'precision_yuan':z.get('precision_yuan')})
+    inst=d.get('institutions',{})
+    from foreign_collect import FIELDS
+    for m,legacy in [('TSE','TSE'),('OTC','OTC_detail')]:
+        z=inst.get('daily',{}).get(m,{})
+        vals=z.get('net_yuan',{})
+        count=sum(type(vals.get(f)) is int for f in FIELDS)
+        windows=inst.get('windows',{})
+        states={str(n):windows.get(str(n),{}).get('markets',{}).get(m,{}).get('state','missing') for n in (1,3,5)}
+        missing=[f for f in FIELDS if type(vals.get(f)) is not int]
+        ok=inst.get('date')==day and count==len(FIELDS) and all(v=='complete' for v in states.values())
+        relevant=[e for e in d.get('errors',[]) if legacy+':' in e]
+        health['institutions_'+m]=entry('foreign.json',day,inst.get('date'),z.get('observed_at'),
+            'official market detail, foreign excludes foreign self dealer; independent of legacy overview',
+            sources(z.get('source')),count,len(FIELDS),ok,relevant+list(z.get('issues',{}).values()),
+            extra={'daily_complete':count==len(FIELDS) and inst.get('date')==day,'missing_fields':missing,'windows':states})
     a=docs['aep'];o=a.get('official_observation',{});sc=o.get('scope',{});st=a.get('stock_monitor',{})
     health['ETF_roster']=entry('aep.json',day,o.get('date'),o.get('observed_at'),'official domestic equity active ETF directory',
         list(o.get('roster_sources',{}).values()) or CATALOG['ETF_roster']['A'],len(o.get('roster',{})),sc.get('expected'),o.get('roster_verified') is True,
@@ -234,7 +251,7 @@ def finalize(data=ROOT):
             cat=CATALOG.get('alerts') if key.startswith('alert_') else CATALOG.get('ETF_PCF') if key.startswith('ETF_holdings') else None
         if cat:v.update(B_state=cat['B_state'],C_state=cat['C_state'])
     current=('rotation_TWSE','rotation_TPEx','credit','margin_TSE','margin_OTC',
-             'foreign_TSE','foreign_OTC','ETF_roster','ETF_PCF','ETF_holdings','ETF_holdings_3d','ETF_holdings_5d','ETF_quotes','ETF_nav','ETF_premium','ETF_holders','high_turnover')
+             'foreign_TSE','foreign_OTC','institutions_TSE','institutions_OTC','ETF_roster','ETF_PCF','ETF_holdings','ETF_holdings_3d','ETF_holdings_5d','ETF_quotes','ETF_nav','ETF_premium','ETF_holders','high_turnover')
     out.update(health_version='public-health-v2',finalized_at=stamp(),market_date=market,
                health=health,source_catalog=CATALOG,external=EXTERNAL,
                calendar_source={'existing_calendar':'https://raw.githubusercontent.com/nctuwanglin/active-etf/main/data/trading_calendar.json','official_reference':'https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule','note':'Existing exchange-calendar validation, never infer holiday from no data'},

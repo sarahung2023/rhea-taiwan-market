@@ -1,12 +1,11 @@
 {
   "version": "freshness-v1",
-  "checked_at": "2026-12-31T20:32:13+08:00",
+  "checked_at": "2026-12-31T20:40:26+08:00",
   "market_date": "2026-12-31",
   "calendar_target": "2026-12-31",
   "calendar_verified": true,
   "date_match": true,
   "retried": [
-    "credit",
     "margin_split",
     "foreign",
     "aep"
@@ -29,25 +28,24 @@
         "date": "2026-12-31",
         "verified": false,
         "state": "unverified_directory",
-        "n": 19,
+        "n": 20,
         "expected": 27
       }
     },
     "credit": {
-      "date": null,
+      "date": "2026-12-31",
       "source_market_date": "2026-12-31",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
-      "state": "error"
+      "complete": true,
+      "missing": [],
+      "state": "ok"
     },
     "margin_split": {
-      "date": null,
+      "date": "2026-12-31",
       "source_market_date": "2026-12-31",
       "complete": false,
       "missing": [
-        "same-day data unavailable"
+        "OTC balance",
+        "OTC daily change"
       ],
       "state": "partial"
     },
@@ -108,20 +106,19 @@
       }
     },
     "credit": {
-      "date": null,
+      "date": "2026-12-31",
       "source_market_date": "2026-12-31",
-      "complete": false,
-      "missing": [
-        "same-day data unavailable"
-      ],
-      "state": "error"
+      "complete": true,
+      "missing": [],
+      "state": "ok"
     },
     "margin_split": {
-      "date": null,
+      "date": "2026-12-31",
       "source_market_date": "2026-12-31",
       "complete": false,
       "missing": [
-        "same-day data unavailable"
+        "OTC balance",
+        "OTC daily change"
       ],
       "state": "partial"
     },
@@ -162,13 +159,13 @@
   "notes": [],
   "complete": false,
   "health_version": "public-health-v2",
-  "finalized_at": "2026-12-31T20:32:33+08:00",
+  "finalized_at": "2026-12-31T20:40:46+08:00",
   "health": {
     "rotation_TWSE": {
       "endpoint": "data/dashboard.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2026-12-31T20:27:33+08:00",
+      "observed_at": "2026-12-31T20:35:28+08:00",
       "scope": "official ordinary stock matched master and quotes",
       "tier": "A",
       "source_urls": [
@@ -191,16 +188,16 @@
           "tier": "A",
           "key": "TPEx_daily",
           "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
-          "attempted_at": "2026-12-31T20:27:15+08:00",
+          "attempted_at": "2026-12-31T20:35:06+08:00",
           "state": "ok",
-          "observed_at": "2026-12-31T20:27:25+08:00",
+          "observed_at": "2026-12-31T20:35:15+08:00",
           "source_date": "2026-12-31"
         },
         {
           "tier": "A",
           "key": "TWSE_daily",
           "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
-          "attempted_at": "2026-12-31T20:27:25+08:00",
+          "attempted_at": "2026-12-31T20:35:15+08:00",
           "state": "failed",
           "error": "ValueError: quote date mismatch 2026-12-30 expected 2026-12-31"
         },
@@ -208,27 +205,27 @@
           "tier": "A",
           "key": "TWSE_daily_csv",
           "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
-          "attempted_at": "2026-12-31T20:27:26+08:00",
+          "attempted_at": "2026-12-31T20:35:18+08:00",
           "state": "ok",
-          "observed_at": "2026-12-31T20:27:28+08:00",
+          "observed_at": "2026-12-31T20:35:20+08:00",
           "source_date": "2026-12-31"
         },
         {
           "key": "TWSE_companies",
           "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
           "tier": "A",
-          "attempted_at": "2026-12-31T20:27:28+08:00",
+          "attempted_at": "2026-12-31T20:35:20+08:00",
           "state": "ok",
-          "observed_at": "2026-12-31T20:27:30+08:00",
+          "observed_at": "2026-12-31T20:35:22+08:00",
           "source_date": "2026-12-30"
         },
         {
           "key": "TPEx_companies",
           "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
           "tier": "A",
-          "attempted_at": "2026-12-31T20:27:30+08:00",
+          "attempted_at": "2026-12-31T20:35:22+08:00",
           "state": "ok",
-          "observed_at": "2026-12-31T20:27:33+08:00",
+          "observed_at": "2026-12-31T20:35:28+08:00",
           "source_date": "2026-12-31"
         }
       ],
@@ -239,7 +236,7 @@
       "endpoint": "data/dashboard.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2026-12-31T20:27:33+08:00",
+      "observed_at": "2026-12-31T20:35:28+08:00",
       "scope": "official ordinary stock matched master and quotes",
       "tier": "A",
       "source_urls": [
@@ -260,16 +257,16 @@
           "tier": "A",
           "key": "TPEx_daily",
           "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
-          "attempted_at": "2026-12-31T20:27:15+08:00",
+          "attempted_at": "2026-12-31T20:35:06+08:00",
           "state": "ok",
-          "observed_at": "2026-12-31T20:27:25+08:00",
+          "observed_at": "2026-12-31T20:35:15+08:00",
           "source_date": "2026-12-31"
         },
         {
           "tier": "A",
           "key": "TWSE_daily",
           "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
-          "attempted_at": "2026-12-31T20:27:25+08:00",
+          "attempted_at": "2026-12-31T20:35:15+08:00",
           "state": "failed",
           "error": "ValueError: quote date mismatch 2026-12-30 expected 2026-12-31"
         },
@@ -277,27 +274,27 @@
           "tier": "A",
           "key": "TWSE_daily_csv",
           "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data",
-          "attempted_at": "2026-12-31T20:27:26+08:00",
+          "attempted_at": "2026-12-31T20:35:18+08:00",
           "state": "ok",
-          "observed_at": "2026-12-31T20:27:28+08:00",
+          "observed_at": "2026-12-31T20:35:20+08:00",
           "source_date": "2026-12-31"
         },
         {
           "key": "TWSE_companies",
           "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
           "tier": "A",
-          "attempted_at": "2026-12-31T20:27:28+08:00",
+          "attempted_at": "2026-12-31T20:35:20+08:00",
           "state": "ok",
-          "observed_at": "2026-12-31T20:27:30+08:00",
+          "observed_at": "2026-12-31T20:35:22+08:00",
           "source_date": "2026-12-30"
         },
         {
           "key": "TPEx_companies",
           "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
           "tier": "A",
-          "attempted_at": "2026-12-31T20:27:30+08:00",
+          "attempted_at": "2026-12-31T20:35:22+08:00",
           "state": "ok",
-          "observed_at": "2026-12-31T20:27:33+08:00",
+          "observed_at": "2026-12-31T20:35:28+08:00",
           "source_date": "2026-12-31"
         }
       ],
@@ -308,7 +305,7 @@
       "endpoint": "data/overnight_proxy.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2026-12-31T20:27:33+08:00",
+      "observed_at": "2026-12-31T20:35:28+08:00",
       "scope": "existing 5-session public descriptive high-turnover proxy",
       "tier": "A",
       "source_urls": [
@@ -333,7 +330,7 @@
       "endpoint": "data/alerts.json",
       "target": null,
       "date": null,
-      "observed_at": "2026-12-31T20:27:34+08:00",
+      "observed_at": "2026-12-31T20:35:29+08:00",
       "scope": "announcement snapshot, not active complete list",
       "tier": "A",
       "source_urls": [
@@ -354,7 +351,7 @@
       "endpoint": "data/alerts.json",
       "target": null,
       "date": null,
-      "observed_at": "2026-12-31T20:27:35+08:00",
+      "observed_at": "2026-12-31T20:35:30+08:00",
       "scope": "announcement snapshot, not active complete list",
       "tier": "A",
       "source_urls": [
@@ -375,7 +372,7 @@
       "endpoint": "data/alerts.json",
       "target": null,
       "date": null,
-      "observed_at": "2026-12-31T20:27:35+08:00",
+      "observed_at": "2026-12-31T20:35:30+08:00",
       "scope": "announcement snapshot, not active complete list",
       "tier": "A",
       "source_urls": [
@@ -396,7 +393,7 @@
       "endpoint": "data/alerts.json",
       "target": null,
       "date": null,
-      "observed_at": "2026-12-31T20:27:38+08:00",
+      "observed_at": "2026-12-31T20:35:31+08:00",
       "scope": "announcement snapshot, not active complete list",
       "tier": "A",
       "source_urls": [
@@ -416,54 +413,54 @@
     "credit": {
       "endpoint": "data/credit.json",
       "target": "2026-12-31",
-      "date": "2026-12-30",
-      "observed_at": "2026-12-31T01:21:39+08:00",
+      "date": "2026-12-31",
+      "observed_at": "2026-12-31T20:36:32+08:00",
       "scope": "TWSE all-market official account maintenance, call=belowAccNum",
       "tier": "A",
       "source_urls": [
-        "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261230"
+        "https://wwwc.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261231"
       ],
       "n": 9,
       "expected": 9,
-      "complete": false,
-      "state": "stale",
-      "source_issue": "date_mismatch",
-      "errors": [
-        "2026-12-31: https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=5&date=20261231: unexpected response date, status or window | https://wwwc.twse.com.tw/rwd/zh/marginTra"
-      ],
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
       "research_eligible": false,
-      "previous_date": "2026-12-29",
-      "keep_rate_change_pp": 0.37,
+      "previous_date": "2026-12-30",
+      "keep_rate_change_pp": 0.28,
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
     },
     "margin_TSE": {
       "endpoint": "data/margin_split.json",
       "target": "2026-12-31",
-      "date": "2026-12-30",
-      "observed_at": "2026-12-31T11:45:30+08:00",
+      "date": "2026-12-31",
+      "observed_at": "2026-12-31T20:37:13+08:00",
       "scope": "official financing balance and daily change, currency TWD",
       "tier": "A",
       "source_urls": [
-        "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261230&selectType=ALL",
-        "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261230&type=ALLBUT0999"
+        "https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261231&selectType=ALL",
+        "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261231&type=ALLBUT0999"
       ],
       "n": 2,
       "expected": 2,
-      "complete": false,
-      "state": "stale",
-      "source_issue": "source_timeout",
-      "errors": [
-        "OTC amount: The read operation timed out",
-        "2026-12-31 TSE: https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261231&selectType=ALL: source date/status mismatch | https://wwwc.twse.com.tw/rwd/zh/marginTrading/MI_MAR"
-      ],
+      "complete": true,
+      "state": "complete",
+      "source_issue": null,
+      "errors": [],
       "research_eligible": false,
       "legacy_split_estimate_state": "partial",
       "legacy_split_ratio_not_daily_required": true,
-      "change_3d_pct": null,
-      "change_5d_pct": null,
+      "change_3d_pct": 0.992793,
+      "change_5d_pct": 0.392849,
       "verified_session_links": [
-        "2026-12-31"
+        "2026-12-31",
+        "2026-12-30",
+        "2026-12-29",
+        "2026-12-28",
+        "2026-12-24",
+        "2026-12-23"
       ],
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
@@ -471,31 +468,31 @@
     "margin_OTC": {
       "endpoint": "data/margin_split.json",
       "target": "2026-12-31",
-      "date": "2026-12-30",
-      "observed_at": "2026-12-31T11:45:30+08:00",
+      "date": "2026-12-31",
+      "observed_at": "2026-12-31T20:37:13+08:00",
       "scope": "official financing balance and daily change, currency TWD",
-      "tier": "A",
-      "source_urls": [
-        "https://www.tpex.org.tw/data/home/dayChart.json",
-        "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance",
-        "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes"
-      ],
-      "n": 2,
+      "tier": null,
+      "source_urls": [],
+      "n": 0,
       "expected": 2,
       "complete": false,
-      "state": "stale",
-      "source_issue": "source_timeout",
+      "state": "partial",
+      "source_issue": "source_unavailable",
       "errors": [
-        "OTC amount: The read operation timed out",
         "2026-12-31 OTC: '2026-12-31'"
       ],
       "research_eligible": false,
-      "legacy_split_estimate_state": "reference_estimate",
+      "legacy_split_estimate_state": null,
       "legacy_split_ratio_not_daily_required": true,
       "change_3d_pct": null,
       "change_5d_pct": null,
       "verified_session_links": [
-        "2026-12-31"
+        "2026-12-31",
+        "2026-12-30",
+        "2026-12-29",
+        "2026-12-28",
+        "2026-12-24",
+        "2026-12-23"
       ],
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
@@ -621,7 +618,7 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2026-12-31T20:32:13+08:00",
+      "observed_at": "2026-12-31T20:40:26+08:00",
       "scope": "official domestic equity active ETF directory",
       "tier": "A",
       "source_urls": [
@@ -649,7 +646,7 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2026-12-31T20:32:13+08:00",
+      "observed_at": "2026-12-31T20:40:26+08:00",
       "scope": "official roster exact adjacent-date unit-pair estimates; PCF aggregation",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
@@ -809,7 +806,7 @@
       "source_issue": null,
       "errors": [],
       "research_eligible": false,
-      "last_attempt_at": "2026-12-31T20:32:33+08:00",
+      "last_attempt_at": "2026-12-31T20:40:45+08:00",
       "attempt_state": null,
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
@@ -1187,7 +1184,7 @@
     "ETF_holders",
     "high_turnover"
   ],
-  "healthy_count": 7,
+  "healthy_count": 9,
   "expected_health_count": 19,
   "scope_note": "Operational PUBLIC health only. All values preserve source scope/date; no research or trade changes."
 }

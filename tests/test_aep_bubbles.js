@@ -61,14 +61,64 @@ test('MIS never renders unqualified monetary values even for old JSON without au
  assert.doesNotMatch(el.innerHTML,/9999|00981A/);
 });
 
-test('official module displays real partial coverage and explicit missing reasons',async()=>{
+// Exercise the actual public DOM refresh, not a duplicate formatter.
+async function officialRender(result){
  const elements=[];
  const panel={prepend(el){elements.push(el)}};
  const create=()=>({style:{},children:[],append(el){this.children.push(el)}});
- const result={official_observation:{date:'2026-12-29',verified:true,roster_verified:true,observed_at:'2026-12-30T07:00:00+08:00',roster:{'00400A':{},'00419A':{}},scope:{state:'partial',n:1,expected:2,plus:0,minus:0,flat:1,partial_flow_100m:0,missing:{'00400A':'PCF unavailable'}}}};
  const ctx={document:{getElementById:()=>panel,createElement:create},fetch:async()=>({ok:true,json:async()=>result}),setInterval:()=>{}};
  vm.runInNewContext(code.slice(code.indexOf('/* Official descriptive universe')),ctx);
  await new Promise(resolve=>setImmediate(resolve));
- assert.match(elements[0].children[1].textContent,/官方名單已核.*掛牌 2 檔.*單位有效 1 檔.*部分資料.*0.00/);
- assert.match(elements[0].children[2].textContent,/00400A PCF unavailable/);
+ const [,amount,status,detail]=elements[0].children;
+ return {amount:amount.textContent,color:amount.style.color,status:status.textContent,detail:detail.textContent};
+}
+const day='2026-12-29';
+function officialFixture({expected=2,values=[0],verified=true,rosterVerified=verified,state=values.length===expected?'complete':values.length?'partial':'missing'}={}){
+ const roster=Object.fromEntries(Array.from({length:expected},(_,i)=>['E'+i,{}]));
+ const pairs=Object.fromEntries(values.map((v,i)=>['E'+i,{estimate:v*1e8,unit_delta:Math.sign(v)}]));
+ const missing=Object.fromEntries(Object.keys(roster).filter(c=>!pairs[c]).map(c=>[c,'PCF unavailable']));
+ return {market_date:day,official_observation:{date:day,observed_at:'2026-12-30T07:00:00+08:00',verified,roster_verified:rosterVerified,source_ref:'a'.repeat(40),roster,pairs,research_eligible:false,scope:{state,n:values.length,expected,plus:values.length?values.filter(v=>v>0).length:null,minus:values.length?values.filter(v=>v<0).length:null,flat:values.length?values.filter(v=>v===0).length:null,partial_flow_100m:values.length?values.reduce((a,b)=>a+b,0):null,coverage_pct:verified?Math.round(10000*values.length/expected)/100:null,missing}}};
+}
+test('official complete and partial: signed amount, color, counts, coverage, reasons',async()=>{
+ const a=await officialRender(officialFixture({values:[5.8038,0]}));
+ assert.match(a.amount,/完整母體估算淨申購：\+5.8038 億元/);
+ assert.equal(a.color,'#c74646');assert.match(a.status,/2／2 檔（100.00%）.*完整有效/);
+ assert.doesNotMatch(a.status,/完整母體淨額未知/);
+ const b=await officialRender(officialFixture({expected:3,values:[-1.25,0]}));
+ assert.match(b.amount,/有效樣本估算淨贖回：-1.2500 億元/);
+ assert.equal(b.color,'#16805b');assert.match(b.status,/2／3 檔（66.67%）.*部分有效.*完整母體淨額未知/);
+ assert.match(b.detail,/增加 0／減少 1／持平 1.*E2 PCF unavailable.*取得 2026-12-30/);
+});
+test('real zero from valid pairs is neutral; zero pairs do not invent zero',async()=>{
+ const a=await officialRender(officialFixture({values:[0]}));
+ assert.match(a.amount,/有效樣本估算淨額：0.0000/);assert.equal(a.color,'inherit');
+ const b=await officialRender(officialFixture({values:[]}));
+ assert.equal(b.amount,'');assert.match(b.status,/0／2.*無有效資料，待補/);
+ assert.match(b.detail,/增減平及估算金額待補/);
+ const c=officialFixture({values:[]});c.official_observation.scope.partial_flow_100m=0;
+ assert.equal((await officialRender(c)).amount,'');
+});
+test('unknown directory retains pinned valid sample without market ratio or complete claim',async()=>{
+ const a=await officialRender(officialFixture({expected:4,values:[2,0],verified:false,rosterVerified:false,state:'unverified_directory'}));
+ assert.match(a.amount,/有效樣本估算淨申購：\+2.0000/);
+ assert.match(a.status,/官方母體待核.*已知名單 4 檔.*不宣稱全市場覆蓋率.*整體驗證待核/);
+ assert.doesNotMatch(a.status,/50.00%|完整有效/);
+ const b=officialFixture({verified:false,rosterVerified:false,state:'unverified_directory'});b.official_observation.source_ref='main';
+ assert.equal((await officialRender(b)).amount,'');
+});
+test('date mismatch and malformed pair count suppress stale or invalid amount',async()=>{
+ const a=officialFixture();a.market_date='2026-12-30';
+ const b=await officialRender(a);assert.equal(b.amount,'');assert.match(b.status,/日期／取得時間不符/);
+ const c=officialFixture();c.official_observation.scope.n=2;
+ assert.equal((await officialRender(c)).amount,'');
+});
+test('27 listed, 25 valid: preserves exact published estimate and dynamic denominator',async()=>{
+ const x=officialFixture({expected:27,values:[5.8038,...Array(24).fill(0)]});
+ const original=JSON.stringify(x);
+ const a=await officialRender(x);
+ assert.match(a.amount,/有效樣本估算淨申購：\+5.8038 億元/);
+ assert.match(a.status,/25／27 檔（92.59%）.*部分有效.*完整母體淨額未知/);
+ assert.match(a.detail,/增加 1／減少 0／持平 24/);
+ assert.equal(JSON.stringify(x),original);
+ assert.equal(x.official_observation.research_eligible,false);
 });

@@ -24,13 +24,14 @@
   const rows=Array.isArray(dataset?.rows)?dataset.rows:[];
   const row=rows.find(x=>x.date===selected)||rows.at(-1);
   $('aepStatus').className='pill muted';
-  $('aepStatus').textContent=dataset?.state==='error'?'來源更新失敗 · 保留歷史':!row?'WAIT DATA':row.state==='complete'?'完整 · 研究觀察':'WAIT DATA · 未齊';
+  $('aepStatus').textContent=dataset?.state==='error'?'B25來源更新失敗 · 保留歷史':!row?'B25 WAIT DATA':row.state==='complete'?'B25 完整 · 歷史對照':'B25 未齊 · 研究待核';
   $('aepClock').textContent='本站市場日期：'+(dataset?.market_date||'—')+'｜最近檢查：'+(dataset?.checked_at||'—')+'｜MIS日期口徑HOLD；正式AEP只用同日PCF（含投信補抓）。'+(dataset?.last_error?'｜'+dataset.last_error:'');
   $('aepRows').innerHTML=rows.length?rows.slice().reverse().map(r=>'<tr><td>'+esc(r.date)+'</td><td>'+esc(r.n)+'/'+esc(r.expected)+'</td><td>'+[r.plus,r.minus,r.flat].map(val).join(' / ')+'</td><td>'+fmt(r.aep1,'pp')+'</td><td>'+fmt(r.flow_100m)+'</td><td>'+fmt(r.hold_breadth,'pp')+'</td><td>'+ (r.locked?'已鎖定':r.state==='complete'?'無盤前快照':'WAIT')+'</td></tr>').join(''):'<tr><td colspan="7" class="blank">等待資料</td></tr>';
   if(!row){$('aepCoverage').textContent='—';$('aepDetail').textContent='尚無可驗證資料。';return;}
   $('aepCoverage').textContent='固定B25歷史對照｜同日有效 '+row.n+'/'+row.expected+' 檔｜非全市場';
   $('aepMissing').textContent='缺漏：'+(Object.entries(row.missing||{}).map(([k,v])=>k+' '+v).join('；')||'無／尚未建立')+'｜固定排除：00996A；來源其他代號：'+(dataset.extra_codes||[]).join('、');
   if(row.state!=='complete'&&!row.locked){
+   $('aepFlowAmount').textContent=Number.isFinite(row.partial_flow_100m)&&row.n>0?'B25部分樣本 '+fmt(row.partial_flow_100m,'億')+'｜非完整母體':'B25有效金額待補';
    $('aepDetail').textContent='未齊，不能發表完整廣度或申贖比。已配對部分：單位增／減／平 '+[row.plus,row.minus,row.flat].map(val).join('/')+'；暫估淨額 '+fmt(row.partial_flow_100m,'億')+'，不可與完整母體比較。';
    $('aepCopyStatus').textContent='未完整，不提供Excel登記列。';
    return;
@@ -233,7 +234,7 @@
    dateSelect.innerHTML='<option value="">最新完整</option>'+stockIndex.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>'<option value="'+esc(x.date)+'">'+esc(x.date)+'｜'+esc(x.n)+'/'+esc(x.expected)+'</option>').join('');
    dateSelect.value=stockIndex.some(x=>x.date===oldDate)?oldDate:'';
    render();
-  }catch(e){$('aepStatus').textContent='WAIT DATA';$('aepClock').textContent='尚無可驗證ETF資料；其他市場資訊照常。';reset();}
+  }catch(e){$('aepStatus').textContent='B25 WAIT DATA';$('aepClock').textContent='尚無可驗證ETF資料；其他市場資訊照常。';reset();}
  }
  $('aepStockFilter')?.addEventListener('input',paintStockMonitor);
  $('aepStockPeriod')?.addEventListener('change',loadStockSelection);
@@ -252,12 +253,48 @@
 
 /* Official descriptive universe, independent of B25 research. */
 (()=>{'use strict';
-const panel=document.getElementById('aepPanel')||document.getElementById('aepBubbles')?.closest('section');if(!panel)return;
-const box=document.createElement('div');box.className='notice';box.style.margin='12px 0';panel.prepend(box);
-const heading=document.createElement('h3');heading.textContent='主E主要情報｜官方動態全市場';box.append(heading);
+const panel=document.getElementById('aepPanel');if(!panel)return;
+const box=document.createElement('div');box.className='notice';box.id='aepOfficialObservation';box.style.margin='12px 0';panel.prepend(box);
+const heading=document.createElement('h3');heading.textContent='主動式ETF資金動向｜官方動態母體';box.append(heading);
+const amount=document.createElement('p');amount.style.fontWeight='700';amount.style.fontSize='1.15em';box.append(amount);
 const status=document.createElement('p');status.textContent='等待官方觀察資料';box.append(status);
 const detail=document.createElement('p');box.append(detail);
-const note=document.createElement('p');note.className='footnote';note.textContent='盤前氣象優先採用本區；新掛牌立即列名，須有兩日有效配對才計算增減。B25為舊口徑對照；持股圖表依各日標示母體。';box.append(note);
-async function refresh(){try{const res=await fetch('./data/aep.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('feed');const x=await res.json(),o=x.official_observation,s=o?.scope;if(!s){status.textContent='官方全市場觀察尚未取得';detail.textContent='';return;}const n=s.expected??Object.keys(o.roster||{}).length;const fmt=v=>Number.isFinite(v)?v.toFixed(2):'待核';const rosterOK=o.roster_verified??o.verified;const label=({complete:'完整',partial:'部分資料',missing:'無有效配對',unverified_directory:'官方名單待核',unverified_sources:'資料來源待核'})[s.state]||'待核';status.textContent='資料日 '+o.date+'｜'+(rosterOK?'官方名單已核':'官方名單待核')+'｜掛牌 '+(rosterOK?n:(n||'待核')+'（已知）')+' 檔｜單位有效 '+(s.n??'待核')+' 檔｜'+label+(o.verified?'':'（未驗證）')+'｜估計淨額 '+fmt(s.partial_flow_100m??s.flow_100m)+' 億';detail.textContent='官方名單 '+Object.keys(o.roster||{}).join('、')+'｜增加 '+(s.plus??'—')+'／減少 '+(s.minus??'—')+'／不變 '+(s.flat??'—')+'｜缺漏 '+(Object.entries(s.missing||{}).map(([c,reason])=>c+' '+reason).join('；')||'無')+'｜取得 '+(o.observed_at||'—')+(o.error?'｜原因 '+o.error:'');}catch(e){status.textContent='官方觀察讀取失敗';detail.textContent='';}}
+const note=document.createElement('p');note.className='footnote';note.textContent='盤前氣象優先採用本區單日情報。單位差 × 前日NAV為估算，非實際收付；高檔數覆蓋率不代表缺額金額小。B25歷史對照、完整3／5日窗口及研究資格不變；MIS HOLD不變。';box.append(note);
+const count=v=>Number.isInteger(v)&&v>=0?v:'—';
+const signed=v=>(v>0?'+':'')+v.toLocaleString('zh-TW',{minimumFractionDigits:4,maximumFractionDigits:6});
+function paint(x){
+ const o=x?.official_observation,s=o?.scope;
+ amount.textContent='';amount.style.color='inherit';detail.textContent='';
+ if(!s){status.textContent='官方動態觀察尚未取得｜無有效資料，待補';return;}
+ const n=s.n,expected=s.expected,roster=o.roster||{},pairs=o.pairs||{},missing=s.missing||{};
+ const dateOK=/^\d{4}-\d{2}-\d{2}$/.test(o.date||'')&&o.date===x.market_date&&Boolean(o.observed_at);
+ const rosterOK=(o.roster_verified??o.verified)===true;
+ const denominatorOK=rosterOK&&Number.isInteger(expected)&&expected>0&&Object.keys(roster).length===expected;
+ const countsOK=Number.isInteger(n)&&n>0&&[s.plus,s.minus,s.flat].every(v=>Number.isInteger(v)&&v>=0)&&s.plus+s.minus+s.flat===n;
+ const pairsOK=countsOK&&Object.keys(pairs).length===n&&Object.entries(pairs).every(([c,p])=>Object.hasOwn(roster,c)&&!Object.hasOwn(missing,c)&&Number.isInteger(p?.unit_delta)&&Number.isFinite(p?.estimate));
+ // Directory/source status may be pending even though the collector has already
+ // validated exact-date pairs. Only a pinned source snapshot may be described
+ // in that case; never treat an unverified denominator as market coverage.
+ const pinned=typeof o.source_ref==='string'&&/^[0-9a-f]{40}$/i.test(o.source_ref);
+ const usable=dateOK&&pairsOK&&Number.isFinite(s.partial_flow_100m)&&(o.verified===true||pinned)&&['complete','partial','unverified_directory','unverified_sources'].includes(s.state);
+ const coverageOK=dateOK&&denominatorOK&&o.verified===true&&Number.isInteger(n)&&n>=0&&n<=expected&&s.coverage_pct===Math.round(10000*n/expected)/100;
+ const complete=usable&&coverageOK&&n===expected&&s.state==='complete'&&Object.keys(missing).length===0;
+ const coverage=coverageOK?'有效配對 '+count(n)+'／'+expected+' 檔（'+s.coverage_pct.toFixed(2)+'%）':'有效配對 '+(usable?n:'—')+' 檔｜'+(denominatorOK?'官方應有 '+expected+' 檔，覆蓋率待核':'官方母體待核'+(Number.isInteger(expected)&&expected>0?'（已知名單 '+expected+' 檔）':''))+'｜不宣稱全市場覆蓋率';
+ if(usable){
+  const v=s.partial_flow_100m;
+  amount.textContent=(complete?'完整母體':'有效樣本')+'估算'+(v>0?'淨申購':v<0?'淨贖回':'淨額')+'：'+signed(v)+' 億元';
+  amount.style.color=v>0?'#c74646':v<0?'#16805b':'inherit';
+ }
+ const quality=!usable?'無有效資料，待補':complete?'完整有效':o.verified===true?'部分有效，可供情報判讀':'有效樣本可供參考，整體驗證待核';
+ status.textContent='資料日 '+(o.date||'—')+'｜'+coverage+'｜資料狀態：'+quality+(complete?'':'｜完整母體淨額未知')+(dateOK?'':'｜日期／取得時間不符本站市場資料日 '+(x.market_date||'—'));
+ const reasons=Object.entries(missing).map(([c,reason])=>c+(reason?' '+reason:'')).join('；');
+ detail.textContent=(usable?'增加 '+s.plus+'／減少 '+s.minus+'／持平 '+s.flat+' 檔｜':'增減平及估算金額待補｜')+
+   '缺漏：'+(reasons||(coverageOK&&n===expected?'無':'待核'))+'｜取得 '+(o.observed_at||'—')+'｜來源：同日PCF彙整（含既有投信備援）'+
+   '｜官方名單'+(rosterOK?'已核':'待核')+'｜配對整體驗證'+(o.verified===true?'已核':'待核')+(o.error?'｜原因 '+o.error:'');
+}
+async function refresh(){
+ try{const res=await fetch('./data/aep.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('feed');paint(await res.json());}
+ catch(e){amount.textContent='';amount.style.color='inherit';status.textContent='官方觀察讀取失敗｜無有效資料，待補';detail.textContent='';}
+}
 refresh();setInterval(refresh,120000);
 })();

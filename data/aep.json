@@ -1,7 +1,7 @@
 {
   "version": "AEP-B25-v0.1-20261125",
   "state": "ok",
-  "checked_at": "2027-01-01T11:51:36+08:00",
+  "checked_at": "2027-01-02T00:47:59+08:00",
   "source": "https://github.com/nctuwanglin/active-etf",
   "cohort": [
     "00400A",
@@ -357,7 +357,7 @@
     "aep1": null,
     "research_only": true,
     "source_hash": "4f01b1a637d7d73c52f985575a0315a8b426b64fce7b85b801bc66a163e69256",
-    "checked_at": "2027-01-01T11:51:35+08:00",
+    "checked_at": "2027-01-02T00:47:59+08:00",
     "date_audit": {
       "status": "DATE_BASIS_HOLD",
       "eligible_for_weather": false,
@@ -384,7 +384,7 @@
   },
   "descriptive": {
     "date": "2026-12-31",
-    "observed_at": "2027-01-01T11:51:36+08:00",
+    "observed_at": "2027-01-02T00:47:59+08:00",
     "n": 23,
     "expected": 25,
     "state": "partial",
@@ -849,7 +849,7 @@
     "version": "AEP-STOCK-v2",
     "date": "2026-12-31",
     "previous_date": "2026-12-30",
-    "observed_at": "2027-01-01T11:51:38+08:00",
+    "observed_at": "2027-01-02T00:48:02+08:00",
     "n": 24,
     "expected": 27,
     "state": "partial",
@@ -7995,13 +7995,13 @@
   },
   "official_observation": {
     "date": "2026-12-31",
-    "observed_at": "2027-01-01T11:51:40+08:00",
-    "verified": true,
+    "observed_at": "2027-01-02T00:48:02+08:00",
+    "verified": false,
     "scope": {
       "n": 24,
       "expected": 27,
       "state": "partial",
-      "used_revision": true,
+      "used_revision": false,
       "missing": {
         "00400A": "缺少可配對快照；未驗證全基金股數，僅有籃子資料不可替用；不在上游追蹤名單",
         "00405A": "持股日不同或來源狀態非ok",
@@ -8009,7 +8009,7 @@
       },
       "estimate_twd": 194950000.0,
       "partial_flow_100m": 1.9495,
-      "coverage_pct": 88.89,
+      "coverage_pct": null,
       "upstream_overlap": 25,
       "plus": 1,
       "minus": 9,
@@ -8256,7 +8256,9 @@
       "TWSE": "https://openapi.twse.com.tw/v1/opendata/t187ap47_L",
       "TPEx": "https://mopsfin.twse.com.tw/opendata/t187ap47_O.csv"
     },
-    "source_errors": {},
-    "source_ref": "14e6b72ef0393d549ae5eaed03c825f53bd3ffc6"
+    "source_errors": {
+      "index": "HTTPError: HTTP Error 403: rate limit exceeded"
+    },
+    "source_ref": "main"
   }
 }

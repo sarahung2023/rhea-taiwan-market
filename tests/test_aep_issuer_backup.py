@@ -27,13 +27,13 @@ class BackupTests(unittest.TestCase):
         with self.assertRaises(ValueError):b.metadata(1000,10,20000)
     def test_production_only_dispatches_live_audited_routes(self):
         from unittest.mock import patch
-        self.assertEqual(len(b.ACTIVE_CODES),14)
-        self.assertEqual(len(a.ISSUER_CODES),21)
+        self.assertEqual(len(b.ACTIVE_CODES),15)
+        self.assertEqual(len(a.ISSUER_CODES),22)
         self.assertEqual(set(a.ISSUER_CODES)&set(b.ROUTES),b.ACTIVE_CODES)
         missing=['00403A','00404A','00995A','00401A']
         with patch.object(b,'collect',return_value=({'00403A':{'data':{'data_date':'2026-11-27'}}},{'00995A':'timeout'})) as mock:
             got,errors=a.issuer_snapshots('2026-11-27','2026-11-30',missing)
-            mock.assert_called_once_with('2026-11-27','2026-11-30',['00403A','00995A'])
+            mock.assert_called_once_with('2026-11-27','2026-11-30',['00403A','00995A','00401A'])
             self.assertEqual(set(got),{'00403A'})
             self.assertEqual(errors,{'00995A':'timeout'})
 

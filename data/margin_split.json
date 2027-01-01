@@ -1,11 +1,13 @@
 {
   "version": "margin-split-v1",
-  "checked_at": "2027-01-01T10:33:05+08:00",
+  "checked_at": "2027-01-01T10:39:33+08:00",
   "market_date": "2026-12-31",
   "latest_date": "2026-12-31",
   "state": "partial",
   "errors": [
-    "2026-12-31 TSE: unpriced lots"
+    "OTC lots: HTTP Error 520: <none>",
+    "2026-12-31 TSE: unpriced lots",
+    "2026-12-31 OTC: OTC margin lots not available for date"
   ],
   "history_count": 30,
   "rows": [

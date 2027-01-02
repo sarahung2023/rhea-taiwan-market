@@ -1,6 +1,6 @@
 {
   "version": "freshness-v1",
-  "checked_at": "2027-01-02T11:01:36+08:00",
+  "checked_at": "2027-01-02T11:32:20+08:00",
   "market_date": "2026-12-31",
   "calendar_target": "2026-12-31",
   "calendar_verified": true,
@@ -147,7 +147,7 @@
   "notes": [],
   "complete": false,
   "health_version": "public-health-v2",
-  "finalized_at": "2027-01-02T11:01:42+08:00",
+  "finalized_at": "2027-01-02T11:32:26+08:00",
   "health": {
     "rotation_TWSE": {
       "endpoint": "data/dashboard.json",
@@ -608,7 +608,7 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2027-01-02T11:01:36+08:00",
+      "observed_at": "2027-01-02T11:32:20+08:00",
       "scope": "official domestic equity active ETF directory",
       "tier": "A",
       "source_urls": [
@@ -630,7 +630,7 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2027-01-02T11:01:36+08:00",
+      "observed_at": "2027-01-02T11:32:20+08:00",
       "scope": "official roster exact adjacent-date unit-pair estimates; PCF aggregation",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
@@ -661,7 +661,7 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2027-01-02T11:01:36+08:00",
+      "observed_at": "2027-01-02T11:32:19+08:00",
       "scope": "same-day stock holding deltas within official ETF roster",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
@@ -685,7 +685,7 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2027-01-02T11:01:36+08:00",
+      "observed_at": "2027-01-02T11:32:19+08:00",
       "scope": "strict contiguous full official roster windows",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
@@ -705,7 +705,7 @@
       "endpoint": "data/aep.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2027-01-02T11:01:36+08:00",
+      "observed_at": "2027-01-02T11:32:19+08:00",
       "scope": "strict contiguous full official roster windows",
       "tier": "existing_upstream_plus_issuer",
       "source_urls": [
@@ -725,7 +725,7 @@
       "endpoint": "data/etf_secondary_open.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2027-01-02T11:01:40+08:00",
+      "observed_at": "2027-01-02T11:32:24+08:00",
       "scope": "matched same-day quotes against official roster",
       "tier": "A",
       "source_urls": [
@@ -738,7 +738,7 @@
       "source_issue": null,
       "errors": [],
       "research_eligible": false,
-      "last_attempt_at": "2027-01-02T11:01:40+08:00",
+      "last_attempt_at": "2027-01-02T11:32:24+08:00",
       "attempt_state": "ok",
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
@@ -762,7 +762,7 @@
         "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv: no B25 NAV"
       ],
       "research_eligible": false,
-      "last_attempt_at": "2027-01-02T11:01:40+08:00",
+      "last_attempt_at": "2027-01-02T11:32:24+08:00",
       "attempt_state": "error",
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
@@ -771,7 +771,7 @@
       "endpoint": "data/etf_secondary_open.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2027-01-02T11:01:40+08:00",
+      "observed_at": "2027-01-02T11:32:24+08:00",
       "scope": "matched same-day premium against official roster",
       "tier": "A",
       "source_urls": [
@@ -786,7 +786,7 @@
         "https://www.sitca.org.tw/MemberK0000/F/03/nav.csv: no B25 NAV"
       ],
       "research_eligible": false,
-      "last_attempt_at": "2027-01-02T11:01:42+08:00",
+      "last_attempt_at": "2027-01-02T11:32:25+08:00",
       "attempt_state": null,
       "B_state": "no_qualified_backup",
       "C_state": "no_qualified_backup"
@@ -795,7 +795,7 @@
       "endpoint": "data/etf_secondary_open.json",
       "target": "2026-12-31",
       "date": "2026-12-31",
-      "observed_at": "2027-01-02T11:01:42+08:00",
+      "observed_at": "2027-01-02T11:32:25+08:00",
       "scope": "TDCC weekly custody distribution (not shareholder identity)",
       "tier": "A",
       "source_urls": [
